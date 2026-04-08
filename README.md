@@ -1,112 +1,93 @@
-# Alan Turing Knowledge Graph
+# 艾伦·图灵知识图谱项目汇报
 
-A course assignment project based on Neo4j and Python, adapted from the official Neo4j Python example application.
+## 一、项目基础
 
-## Project Overview
+本项目基于 **Neo4j 图数据库** 和 **Python Web 后端** 实现，是在 Neo4j 官方 Python 示例项目基础上，结合课程作业需求改造得到的一个小型知识图谱系统。
 
-This project builds a small knowledge graph about **Alan Turing**, including:
+项目整体采用了以下技术方案：
 
-- People
-- Institutions
-- Concepts
-- Events
-- Awards
+- **Neo4j**：负责知识图谱中节点和关系的存储与查询
+- **Cypher**：用于图谱数据的定义与导入
+- **Python**：负责后端逻辑实现
+- **Flask / FastAPI**：用于提供查询接口
+- **HTML + JavaScript**：用于前端页面展示
 
-The graph models Alan Turing's education, work experience, scientific contributions, and historical connections.
+---
 
-## Tech Stack
+## 二、完成的主要工作
 
-- Neo4j
-- Python
-- Flask
-- FastAPI
-- Neo4j Python Driver
+### 1. 知识图谱建模
 
-## Project Structure
+我围绕 Alan Turing 的人物背景和学术贡献，对相关知识进行了结构化建模，将数据抽象为 **实体（Node）** 和 **关系（Edge）**。
 
-```text
-.
-├── data/
-│   └── turing.cypher
-├── docs/
-│   └── .gitkeep
-├── scripts/
-│   └── import_turing.sh
-├── static/
-│   └── index.html
-├── movies_async.py
-├── movies_sync.py
-├── README.md
-└── .gitignore
-```
+其中，实体主要包括以下几类：
 
-## Graph Entities
+- Person
+- Institution
+- Concept
+- Event
+- Award
 
-- Person: Alan Turing, Alonzo Church, John von Neumann
-- Institution: University of Cambridge, Princeton University, Bletchley Park
-- Concept: Turing Machine, Turing Test, Computability Theory
-- Event: Enigma Decryption, World War II
-- Award: OBE
+关系主要包括：
 
-## Graph Relations
+- `STUDIED_AT`
+- `WORKED_AT`
+- `PROPOSED`
+- `CONTRIBUTED_TO`
+- `AWARDED`
+- `RELATED_TO`
+- `MENTORED`
 
-- STUDIED_AT
-- WORKED_AT
-- PROPOSED
-- CONTRIBUTED_TO
-- AWARDED
-- RELATED_TO
-- MENTORED
+通过这种方式，我将图灵的教育经历、工作经历、理论贡献以及与其他人物和机构之间的联系表示为图结构。
 
-## How to Run
+---
 
-### 1. Start Neo4j
+### 2. 图谱数据构建与导入
 
-Make sure Neo4j is running locally and Bolt is enabled.
+我使用 **Cypher 脚本** 对图谱中的节点和边进行了手动构建，并将其保存为数据文件。
 
-### 2. Import the graph
+在数据导入阶段，我通过导入脚本调用 `cypher-shell`，将图谱数据写入 Neo4j 数据库，实现了知识图谱的初始化部署。
 
-```bash
-export NEO4J_URI=bolt://localhost:7687
-export NEO4J_USERNAME=neo4j
-export NEO4J_PASSWORD=your_password
-./scripts/import_turing.sh
-```
+这一部分完成了从“文本知识整理”到“图数据库落地”的过程。
 
-### 3. Run the Python project
+---
 
-Install dependencies, then start either the sync Flask app or the async FastAPI app.
+### 3. 后端查询接口实现
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-sync.txt
-python movies_sync.py
-```
+在后端部分，我基于 Python 实现了知识图谱的查询接口，主要包括以下功能：
 
-Or:
+- 首页访问
+- 图谱数据获取
+- 实体名称搜索
+- 单个实体详情查询
+- 实体关联关系返回
 
-```bash
-pip install -r requirements-async.txt
-python movies_async.py
-```
+后端通过 Neo4j Driver 与数据库通信，接收前端请求后执行对应的 Cypher 查询，并将结果以 JSON 形式返回。
 
-If you prefer explicit Neo4j settings for the app:
+---
 
-```bash
-export NEO4J_URI=bolt://localhost:7687
-export NEO4J_USER=neo4j
-export NEO4J_PASSWORD=your_password
-export NEO4J_DATABASE=neo4j
-python movies_sync.py
-```
+### 4. 前端展示实现
 
-## Assignment Note
+在前端部分，我实现了一个基础的网页展示页面，用于对图谱内容进行可视化查询。
 
-This repository is prepared for the course assignment:
-Personal Assignment 01: Build a Knowledge Graph
+前端支持：
 
-## Deliverables
+- 输入关键词搜索实体
+- 查看实体基本信息
+- 查看实体与其他节点之间的连接关系
 
-- GitHub repository URL
-- Screenshot/photo of the constructed Alan Turing knowledge graph
+这样就完成了一个从数据库到接口再到页面展示的完整小型系统。
+
+---
+
+## 三、项目结果
+
+通过本次作业，我完成了一个围绕 **艾伦·图灵** 的小型知识图谱项目，实现了以下完整流程：
+
+1. 知识整理与图谱建模  
+2. Cypher 数据构建  
+3. Neo4j 数据导入与存储  
+4. Python 后端查询接口开发  
+5. 前端页面查询与展示  
+
+该项目已经能够实现基础的知识图谱存储、检索和关系展示功能，体现了知识图谱系统从建模到实现的基本技术流程。
