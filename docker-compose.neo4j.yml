@@ -1,0 +1,35 @@
+services:
+  neo4j:
+    image: neo4j:5-community
+    container_name: turing-kg-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: ${NEO4J_AUTH:-neo4j/turing-kg-pass}
+      NEO4J_server_memory_heap_initial__size: ${NEO4J_HEAP_INITIAL:-512m}
+      NEO4J_server_memory_heap_max__size: ${NEO4J_HEAP_MAX:-1G}
+      NEO4J_server_memory_pagecache_size: ${NEO4J_PAGECACHE:-512m}
+      NEO4J_dbms_security_procedures_unrestricted: apoc.*
+      NEO4J_dbms_security_procedures_allowlist: apoc.*
+    ports:
+      - "${NEO4J_HTTP_PORT:-7474}:7474"
+      - "${NEO4J_BOLT_PORT:-7687}:7687"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - ./outputs:/kg_outputs:ro
+
+  neovis:
+    image: nginx:1.27-alpine
+    container_name: turing-kg-neovis
+    profiles: ["visualization"]
+    depends_on:
+      - neo4j
+    ports:
+      - "${NEOVIS_PORT:-8080}:80"
+    volumes:
+      - ./visualization/neovis:/usr/share/nginx/html:ro
+      - ${FRONTEND_OUTPUT_DIR:-./outputs}:/usr/share/nginx/html/data:ro
+
+volumes:
+  neo4j_data:
+  neo4j_logs:

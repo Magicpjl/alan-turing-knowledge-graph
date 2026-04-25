@@ -1,0 +1,64 @@
+metadata:
+  name: alan_turing_relation_constraints
+  version: "2026-04-20"
+
+qualifiers:
+  start_time:
+    definition: "Beginning of an interval."
+    value_type: "date"
+    accepted_formats: ["YYYY", "YYYY-MM", "YYYY-MM-DD"]
+  end_time:
+    definition: "End of an interval."
+    value_type: "date"
+    accepted_formats: ["YYYY", "YYYY-MM", "YYYY-MM-DD"]
+  point_in_time:
+    definition: "Single date or year for a claim."
+    value_type: "date"
+    accepted_formats: ["YYYY", "YYYY-MM", "YYYY-MM-DD"]
+  role:
+    definition: "Role held by a participant in the relation."
+    value_type: "string_or_concept"
+  place:
+    definition: "Place qualifier for a relation whose object is not already the place."
+    value_type: "string_or_place"
+  project:
+    definition: "Project or activity context for work and collaboration."
+    value_type: "string_or_event"
+  cause:
+    definition: "Cause or circumstance qualifier, used only when the source states it directly."
+    value_type: "string_or_concept"
+
+relation_qualifiers:
+  born_in: ["point_in_time"]
+  died_in: ["point_in_time", "cause"]
+  educated_at: ["start_time", "end_time", "role"]
+  worked_at: ["start_time", "end_time", "role", "place"]
+  collaborated_with: ["start_time", "end_time", "role", "place", "project"]
+  influenced: ["point_in_time", "role"]
+  influenced_by: ["point_in_time", "role"]
+  authored: ["point_in_time", "role"]
+  proposed: ["point_in_time", "role"]
+  developed: ["start_time", "end_time", "point_in_time", "role", "place", "project"]
+  worked_on: ["start_time", "end_time", "role", "place", "project"]
+  participated_in: ["start_time", "end_time", "role", "place"]
+  located_in: ["start_time", "end_time", "point_in_time"]
+  part_of: ["start_time", "end_time", "role"]
+  mentions: ["point_in_time", "role"]
+  same_as: ["point_in_time", "role"]
+  source_of: ["point_in_time", "role"]
+  has_time: ["point_in_time"]
+  has_role: ["start_time", "end_time", "place"]
+  related_to: ["point_in_time", "role", "place"]
+
+symmetry:
+  collaborated_with: true
+  same_as: true
+  related_to: false
+
+single_value_relations:
+  - born_in
+  - died_in
+
+inverse_relations:
+  influenced: influenced_by
+  influenced_by: influenced

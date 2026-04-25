@@ -1,0 +1,12 @@
+{"source_doc":"seed-doc-001","text":"Alan Turing","expected_type":"Person","start":0,"end":11}
+{"source_doc":"seed-doc-001","text":"Maida Vale","expected_type":"Place","start":24,"end":34}
+{"source_doc":"seed-doc-010","text":"Bletchley Park codebreaking","expected_type":"Event","start":0,"end":27}
+{"source_doc":"seed-doc-010","text":"Second World War","expected_type":"Event","start":44,"end":60}
+{"source_doc":"seed-doc-014","text":"Alan Turing","expected_type":"Person","start":0,"end":11}
+{"source_doc":"seed-doc-014","text":"Alonzo Church","expected_type":"Person","start":30,"end":43}
+{"source_doc":"seed-doc-019","text":"Turing Digital Archive","expected_type":"ArchiveItem","start":4,"end":26}
+{"source_doc":"seed-doc-019","text":"Alan Turing","expected_type":"Person","start":36,"end":47}
+{"source_doc":"seed-doc-019","text":"Automatic Computing Engine","expected_type":"MachineOrSystem","start":56,"end":82}
+{"source_doc":"seed-doc-023","text":"Alan Turing","expected_type":"Person","start":0,"end":11}
+{"source_doc":"seed-doc-023","text":"Automatic Computing Engine","expected_type":"MachineOrSystem","start":26,"end":52}
+{"source_doc":"seed-doc-023","text":"National Physical Laboratory","expected_type":"Organization","start":60,"end":88}

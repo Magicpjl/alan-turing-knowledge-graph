@@ -1,0 +1,294 @@
+nodes:
+  - canonical_name: "Alan Turing"
+    aliases: ["Alan Mathison Turing", "Turing"]
+    type: "Person"
+    parent_path: ["Alan Turing KG", "People", "Central figure"]
+    description: "British mathematician, logician, cryptanalyst, and early computer scientist."
+    source_ids:
+      local_seed: "local:alan_turing"
+      wikidata: "Q7251"
+      dbpedia: "http://dbpedia.org/resource/Alan_Turing"
+      wikipedia: "Alan_Turing"
+      turing_digital_archive: "https://turingarchive.kings.cam.ac.uk/"
+  - canonical_name: "A. M. Turing"
+    aliases: ["Alan Mathison Turing"]
+    type: "Person"
+    parent_path: ["Alan Turing KG", "People", "Multi-source duplicate record"]
+    description: "Alternate record for Alan Turing used to demonstrate sameAs fusion across surface variants."
+    node_id: "ent_alias_am_turing"
+    source_ids:
+      local_seed: "local:am_turing_record"
+      wikidata: "Q7251"
+      dbpedia: "http://dbpedia.org/resource/Alan_Turing"
+      wikipedia: "Alan_Turing"
+      turing_digital_archive: "https://turingarchive.kings.cam.ac.uk/"
+  - canonical_name: "Alonzo Church"
+    aliases: ["Church", "A. Church"]
+    type: "Person"
+    parent_path: ["Alan Turing KG", "People", "Logic and computability"]
+    description: "Logician associated with lambda calculus and computability, often discussed with Turing's work."
+    source_ids:
+      local_seed: "local:alonzo_church"
+      wikidata: "Q92760"
+      dbpedia: "http://dbpedia.org/resource/Alonzo_Church"
+      wikipedia: "Alonzo_Church"
+  - canonical_name: "Joan Clarke"
+    aliases: ["J. Clarke", "Joan Elisabeth Lowther Clarke"]
+    type: "Person"
+    parent_path: ["Alan Turing KG", "People", "Bletchley Park"]
+    description: "Cryptanalyst who worked at Bletchley Park and collaborated with Alan Turing."
+    source_ids:
+      local_seed: "local:joan_clarke"
+      wikidata: "Q46633"
+      dbpedia: "http://dbpedia.org/resource/Joan_Clarke"
+      wikipedia: "Joan_Clarke"
+  - canonical_name: "King's College, Cambridge"
+    aliases: ["King's College Cambridge", "King's College", "King's"]
+    type: "Organization"
+    parent_path: ["Alan Turing KG", "Organizations", "Education"]
+    description: "College of the University of Cambridge where Turing studied and later held a fellowship."
+    source_ids:
+      local_seed: "local:kings_college_cambridge"
+      wikidata: "Q125990"
+      dbpedia: "http://dbpedia.org/resource/King%27s_College,_Cambridge"
+      wikipedia: "King's_College,_Cambridge"
+  - canonical_name: "Sherborne School"
+    aliases: ["Sherborne"]
+    type: "Organization"
+    parent_path: ["Alan Turing KG", "Organizations", "Education"]
+    description: "School attended by Alan Turing."
+    source_ids:
+      local_seed: "local:sherborne_school"
+      wikidata: "Q7492303"
+      dbpedia: "http://dbpedia.org/resource/Sherborne_School"
+      wikipedia: "Sherborne_School"
+  - canonical_name: "Princeton University"
+    aliases: ["Princeton"]
+    type: "Organization"
+    parent_path: ["Alan Turing KG", "Organizations", "Education"]
+    description: "University where Turing completed doctoral work."
+    source_ids:
+      local_seed: "local:princeton_university"
+      wikidata: "Q21578"
+      dbpedia: "http://dbpedia.org/resource/Princeton_University"
+      wikipedia: "Princeton_University"
+  - canonical_name: "Government Code and Cypher School"
+    aliases: ["GC&CS", "Government Code & Cypher School", "Bletchley Park codebreaking organization"]
+    type: "Organization"
+    parent_path: ["Alan Turing KG", "Organizations", "Cryptanalysis"]
+    description: "British signals intelligence organization active during the Second World War."
+    source_ids:
+      local_seed: "local:gc_and_cs"
+      wikidata: "Q153445"
+      dbpedia: "http://dbpedia.org/resource/Government_Code_and_Cypher_School"
+      wikipedia: "Government_Code_and_Cypher_School"
+  - canonical_name: "National Physical Laboratory"
+    aliases: ["NPL"]
+    type: "Organization"
+    parent_path: ["Alan Turing KG", "Organizations", "Computing"]
+    description: "UK laboratory where Turing worked on the Automatic Computing Engine design."
+    source_ids:
+      local_seed: "local:national_physical_laboratory"
+      wikidata: "Q697111"
+      dbpedia: "http://dbpedia.org/resource/National_Physical_Laboratory_(United_Kingdom)"
+      wikipedia: "National_Physical_Laboratory_(United_Kingdom)"
+  - canonical_name: "University of Manchester"
+    aliases: ["Manchester"]
+    type: "Organization"
+    parent_path: ["Alan Turing KG", "Organizations", "Computing"]
+    description: "University where Turing worked after the war."
+    source_ids:
+      local_seed: "local:university_of_manchester"
+      wikidata: "Q230899"
+      dbpedia: "http://dbpedia.org/resource/University_of_Manchester"
+      wikipedia: "University_of_Manchester"
+  - canonical_name: "Manchester University"
+    aliases: ["University of Manchester"]
+    type: "Organization"
+    parent_path: ["Alan Turing KG", "Organizations", "Multi-source duplicate record"]
+    description: "Alternate record for the University of Manchester kept to demonstrate sameAs fusion."
+    node_id: "ent_alias_manchester_university"
+    source_ids:
+      local_seed: "local:manchester_university_record"
+      wikidata: "Q230899"
+      dbpedia: "http://dbpedia.org/resource/University_of_Manchester"
+      wikipedia: "University_of_Manchester"
+  - canonical_name: "Maida Vale"
+    aliases: ["Maida Vale, London"]
+    type: "Place"
+    parent_path: ["Alan Turing KG", "Places", "London"]
+    description: "District of London associated with Alan Turing's birth."
+    source_ids:
+      local_seed: "local:maida_vale"
+      wikidata: "Q210849"
+      dbpedia: "http://dbpedia.org/resource/Maida_Vale"
+      wikipedia: "Maida_Vale"
+  - canonical_name: "Wilmslow"
+    aliases: ["Wilmslow, Cheshire"]
+    type: "Place"
+    parent_path: ["Alan Turing KG", "Places", "Cheshire"]
+    description: "Town in Cheshire associated with Alan Turing's death."
+    source_ids:
+      local_seed: "local:wilmslow"
+      wikidata: "Q1027988"
+      dbpedia: "http://dbpedia.org/resource/Wilmslow"
+      wikipedia: "Wilmslow"
+  - canonical_name: "Bletchley Park"
+    aliases: ["Bletchley"]
+    type: "Place"
+    parent_path: ["Alan Turing KG", "Places", "Buckinghamshire"]
+    description: "Site of British codebreaking operations during the Second World War."
+    source_ids:
+      local_seed: "local:bletchley_park"
+      wikidata: "Q749541"
+      dbpedia: "http://dbpedia.org/resource/Bletchley_Park"
+      wikipedia: "Bletchley_Park"
+  - canonical_name: "Manchester"
+    aliases: ["Manchester, England"]
+    type: "Place"
+    parent_path: ["Alan Turing KG", "Places", "England"]
+    description: "City associated with post-war computing work and the University of Manchester."
+    source_ids:
+      local_seed: "local:manchester_place"
+      wikidata: "Q18125"
+      dbpedia: "http://dbpedia.org/resource/Manchester"
+      wikipedia: "Manchester"
+  - canonical_name: "On Computable Numbers"
+    aliases: ["On Computable Numbers, with an Application to the Entscheidungsproblem", "Turing 1936 paper"]
+    type: "Publication"
+    parent_path: ["Alan Turing KG", "Publications", "Computability"]
+    description: "Turing's 1936 paper introducing the abstract machine model now called a Turing machine."
+    source_ids:
+      local_seed: "local:on_computable_numbers"
+      wikidata: "Q775051"
+      dbpedia: "http://dbpedia.org/resource/On_Computable_Numbers,_with_an_Application_to_the_Entscheidungsproblem"
+      wikipedia: "On_Computable_Numbers,_with_an_Application_to_the_Entscheidungsproblem"
+  - canonical_name: "Computing Machinery and Intelligence"
+    aliases: ["Computing Machinery & Intelligence", "Imitation game paper", "Turing 1950 paper"]
+    type: "Publication"
+    parent_path: ["Alan Turing KG", "Publications", "Artificial intelligence"]
+    description: "Turing's 1950 paper that framed the imitation game discussion."
+    source_ids:
+      local_seed: "local:computing_machinery_and_intelligence"
+      wikidata: "Q1112685"
+      dbpedia: "http://dbpedia.org/resource/Computing_Machinery_and_Intelligence"
+      wikipedia: "Computing_Machinery_and_Intelligence"
+  - canonical_name: "Turing machine"
+    aliases: ["a-machine", "automatic machine", "Turing machines"]
+    type: "Concept"
+    parent_path: ["Alan Turing KG", "Concepts", "Computability"]
+    description: "Abstract model of computation associated with Turing's computability work."
+    source_ids:
+      local_seed: "local:turing_machine"
+      wikidata: "Q81239"
+      dbpedia: "http://dbpedia.org/resource/Turing_machine"
+      wikipedia: "Turing_machine"
+  - canonical_name: "Turing test"
+    aliases: ["imitation game", "the imitation game"]
+    type: "Concept"
+    parent_path: ["Alan Turing KG", "Concepts", "Artificial intelligence"]
+    description: "A behavioral criterion for machine intelligence associated with Turing's 1950 paper."
+    source_ids:
+      local_seed: "local:turing_test"
+      wikidata: "Q189223"
+      dbpedia: "http://dbpedia.org/resource/Turing_test"
+      wikipedia: "Turing_test"
+  - canonical_name: "morphogenesis"
+    aliases: ["chemical basis of morphogenesis", "pattern formation"]
+    type: "Concept"
+    parent_path: ["Alan Turing KG", "Concepts", "Mathematical biology"]
+    description: "Topic of Turing's mathematical biology work on pattern formation."
+    source_ids:
+      local_seed: "local:morphogenesis"
+      wikidata: "Q177928"
+      dbpedia: "http://dbpedia.org/resource/Morphogenesis"
+      wikipedia: "Morphogenesis"
+  - canonical_name: "computer science"
+    aliases: ["theoretical computer science"]
+    type: "Concept"
+    parent_path: ["Alan Turing KG", "Concepts", "Computing"]
+    description: "Field of study concerned with computation and information processing."
+    source_ids:
+      local_seed: "local:computer_science"
+      wikidata: "Q21198"
+      dbpedia: "http://dbpedia.org/resource/Computer_science"
+      wikipedia: "Computer_science"
+  - canonical_name: "Automatic Computing Engine"
+    aliases: ["ACE", "Automatic Computing Engine design"]
+    type: "MachineOrSystem"
+    parent_path: ["Alan Turing KG", "Machines and Systems", "Early computers"]
+    description: "Early stored-program computer design associated with Turing at the National Physical Laboratory."
+    source_ids:
+      local_seed: "local:automatic_computing_engine"
+      wikidata: "Q4824238"
+      dbpedia: "http://dbpedia.org/resource/Automatic_Computing_Engine"
+      wikipedia: "Automatic_Computing_Engine"
+  - canonical_name: "Bombe"
+    aliases: ["British Bombe", "cryptanalytic bombe"]
+    type: "MachineOrSystem"
+    parent_path: ["Alan Turing KG", "Machines and Systems", "Cryptanalysis"]
+    description: "Electromechanical device used in wartime cryptanalysis of Enigma traffic."
+    source_ids:
+      local_seed: "local:bombe"
+      wikidata: "Q891618"
+      dbpedia: "http://dbpedia.org/resource/Bombe"
+      wikipedia: "Bombe"
+  - canonical_name: "Manchester Mark 1"
+    aliases: ["Manchester Mark I", "Manchester computer", "Mark 1"]
+    type: "MachineOrSystem"
+    parent_path: ["Alan Turing KG", "Machines and Systems", "Early computers"]
+    description: "Early stored-program computer associated with the University of Manchester."
+    source_ids:
+      local_seed: "local:manchester_mark_1"
+      wikidata: "Q663785"
+      dbpedia: "http://dbpedia.org/resource/Manchester_Mark_1"
+      wikipedia: "Manchester_Mark_1"
+  - canonical_name: "Second World War"
+    aliases: ["World War II", "WWII", "World War 2"]
+    type: "Event"
+    parent_path: ["Alan Turing KG", "Events", "War"]
+    description: "Global war during which Bletchley Park codebreaking took place."
+    source_ids:
+      local_seed: "local:second_world_war"
+      wikidata: "Q362"
+      dbpedia: "http://dbpedia.org/resource/World_War_II"
+      wikipedia: "World_War_II"
+  - canonical_name: "Bletchley Park codebreaking"
+    aliases: ["Bletchley Park wartime codebreaking", "Enigma codebreaking"]
+    type: "Event"
+    parent_path: ["Alan Turing KG", "Events", "Cryptanalysis"]
+    description: "Wartime codebreaking work at Bletchley Park."
+    source_ids:
+      local_seed: "local:bletchley_codebreaking"
+      wikipedia: "Bletchley_Park"
+      turing_digital_archive: "https://turingarchive.kings.cam.ac.uk/"
+  - canonical_name: "Turing Digital Archive"
+    aliases: ["The Turing Digital Archive", "TDA"]
+    type: "ArchiveItem"
+    parent_path: ["Alan Turing KG", "Archive Items", "Collections"]
+    description: "Digital archive of materials related to Alan Turing."
+    source_ids:
+      local_seed: "local:turing_digital_archive"
+      turing_digital_archive: "https://turingarchive.kings.cam.ac.uk/"
+      wikipedia: "Alan_Turing"
+  - canonical_name: "ACM A.M. Turing Award"
+    aliases: ["Turing Award"]
+    type: "HonorOrLegacy"
+    parent_path: ["Alan Turing KG", "Honors and Legacy", "Awards"]
+    description: "Major computing award named after Alan Turing."
+    source_ids:
+      local_seed: "local:turing_award"
+      wikidata: "Q185667"
+      dbpedia: "http://dbpedia.org/resource/Turing_Award"
+      wikipedia: "Turing_Award"
+  - canonical_name: "A. M. Turing Award"
+    aliases: ["ACM A.M. Turing Award", "Turing Award"]
+    type: "HonorOrLegacy"
+    parent_path: ["Alan Turing KG", "Honors and Legacy", "Multi-source duplicate record"]
+    description: "Alternate record for the Turing Award kept to exercise sameAs fusion."
+    node_id: "ent_alias_am_turing_award"
+    source_ids:
+      local_seed: "local:am_turing_award_record"
+      wikidata: "Q185667"
+      dbpedia: "http://dbpedia.org/resource/Turing_Award"
+      wikipedia: "Turing_Award"

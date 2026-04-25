@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alan-turing-knowledge-graph"
+version = "0.1.0"
+description = "Ontology-constrained, RAG-grounded Alan Turing knowledge graph pipeline."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0",
+  "requests>=2.31",
+]
+
+[project.scripts]
+turing-kg = "turing_kg.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["turing_kg*"]

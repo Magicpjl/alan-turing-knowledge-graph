@@ -1,0 +1,77 @@
+metadata:
+  generated_by: "LLM-assisted ontology bootstrap with deterministic review baseline"
+  generated_on: "2026-04-20"
+  seed_topics:
+    - "Alan Turing biography"
+    - "mathematical logic and computability"
+    - "Bletchley Park and cryptanalysis"
+    - "ACE and early computers"
+    - "artificial intelligence and the imitation game"
+    - "morphogenesis"
+    - "archives and legacy"
+  method:
+    - "Generate answerable domain questions from seed topics."
+    - "Map each question to required entity types and relation candidates."
+    - "Reject questions requiring relations outside the schema unless they can be represented with qualifiers."
+
+questions:
+  - id: CQ001
+    question: "Where and when was Alan Turing born?"
+    implied_types: ["Person", "Place"]
+    implied_relations: ["born_in", "has_time"]
+  - id: CQ002
+    question: "Where and when did Alan Turing die?"
+    implied_types: ["Person", "Place"]
+    implied_relations: ["died_in", "has_time"]
+  - id: CQ003
+    question: "Which schools and universities educated Alan Turing?"
+    implied_types: ["Person", "Organization"]
+    implied_relations: ["educated_at"]
+  - id: CQ004
+    question: "Which organizations employed or hosted Alan Turing's research?"
+    implied_types: ["Person", "Organization", "Place"]
+    implied_relations: ["worked_at", "located_in", "has_role"]
+  - id: CQ005
+    question: "Which people collaborated with Turing in cryptanalysis or mathematics?"
+    implied_types: ["Person", "Event", "MachineOrSystem"]
+    implied_relations: ["collaborated_with", "worked_on", "participated_in"]
+  - id: CQ006
+    question: "Which publications did Turing author, and when?"
+    implied_types: ["Person", "Publication"]
+    implied_relations: ["authored", "has_time"]
+  - id: CQ007
+    question: "Which concepts or systems did Turing propose?"
+    implied_types: ["Person", "Concept", "MachineOrSystem", "Publication"]
+    implied_relations: ["proposed", "authored"]
+  - id: CQ008
+    question: "How did Turing's 1936 paper relate to computability and the Turing machine?"
+    implied_types: ["Publication", "Concept", "Person"]
+    implied_relations: ["proposed", "related_to", "influenced"]
+  - id: CQ009
+    question: "What systems did Turing develop or work on during and after the Second World War?"
+    implied_types: ["Person", "MachineOrSystem", "Event", "Organization"]
+    implied_relations: ["developed", "worked_on", "participated_in", "worked_at"]
+  - id: CQ010
+    question: "Which archive items are sources for claims about Turing's machines, papers, or correspondence?"
+    implied_types: ["ArchiveItem", "Publication", "MachineOrSystem", "Concept"]
+    implied_relations: ["source_of", "mentions"]
+  - id: CQ011
+    question: "Which places are associated with Bletchley Park, Manchester, Cambridge, and Wilmslow?"
+    implied_types: ["Place", "Organization", "Event"]
+    implied_relations: ["located_in", "part_of"]
+  - id: CQ012
+    question: "Which honors and legacy objects commemorate Alan Turing?"
+    implied_types: ["Person", "HonorOrLegacy", "Organization", "Place"]
+    implied_relations: ["related_to", "influenced", "located_in"]
+  - id: CQ013
+    question: "How should difficult names such as Turing, A. M. Turing, ACE, Manchester, and Church be disambiguated?"
+    implied_types: ["Person", "Place", "MachineOrSystem", "Organization", "Concept"]
+    implied_relations: ["same_as", "related_to"]
+  - id: CQ014
+    question: "Which later fields, awards, or systems were influenced by Turing's work?"
+    implied_types: ["Person", "Concept", "MachineOrSystem", "HonorOrLegacy"]
+    implied_relations: ["influenced", "influenced_by", "related_to"]
+  - id: CQ015
+    question: "Which source documents support each claim, and what text span is the evidence?"
+    implied_types: ["ArchiveItem", "Publication"]
+    implied_relations: ["source_of", "mentions"]

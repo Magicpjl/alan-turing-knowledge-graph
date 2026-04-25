@@ -1,0 +1,6 @@
+{"source_doc":"seed-doc-003","mention":"Sherborne","expected_type":"Organization","is_nil":false}
+{"source_doc":"seed-doc-003","mention":"Sherborne School.","expected_type":"Place","is_nil":true,"nil_cluster_id":"nil_cluster_328e48bc830fce7b"}
+{"source_doc":"seed-doc-004","mention":"King's","expected_type":"Organization","is_nil":false}
+{"source_doc":"seed-doc-004","mention":"King's College","expected_type":"Place","is_nil":true,"nil_cluster_id":"nil_cluster_a08d67b1cc626db0"}
+{"source_doc":"seed-doc-005","mention":"Princeton","expected_type":"Organization","is_nil":false}
+{"source_doc":"seed-doc-005","mention":"Princeton University.","expected_type":"Place","is_nil":true,"nil_cluster_id":"nil_cluster_65d6685dada251b0"}

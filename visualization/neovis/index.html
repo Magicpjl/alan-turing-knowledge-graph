@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alan Turing KG 答辩展示台</title>
+  <script src="https://unpkg.com/neovis.js@2.0.2"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #efe6d6;
+      --bg-deep: #e2d2b7;
+      --paper: rgba(255, 251, 245, 0.86);
+      --ink: #17211d;
+      --muted: #58655d;
+      --line: rgba(23, 33, 29, 0.11);
+      --accent: #0e6a60;
+      --accent-strong: #0b4d46;
+      --accent-soft: rgba(14, 106, 96, 0.12);
+      --amber: #b6682f;
+      --rose: #914c43;
+      --sky: #3d6f8f;
+      --success: #2a7d5f;
+      --shadow: 0 18px 48px rgba(40, 34, 28, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.8), transparent 28%),
+        radial-gradient(circle at top right, rgba(14, 106, 96, 0.14), transparent 24%),
+        linear-gradient(180deg, #f2eadb 0%, var(--bg) 100%);
+    }
+
+    body {
+      padding: 22px;
+    }
+
+    .app-shell {
+      max-width: 1560px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero,
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      animation: rise 560ms ease both;
+    }
+
+    .hero {
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+      gap: 22px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -5% -44% 52%;
+      height: 260px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, rgba(14, 106, 96, 0.2), rgba(61, 111, 143, 0.1));
+      transform: rotate(-10deg);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", "STSong", serif;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: 0.98;
+      max-width: 11ch;
+    }
+
+    .hero-copy {
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .artifact-chips,
+    .source-chips,
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(14, 106, 96, 0.16);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--accent-strong);
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .metric-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(23, 33, 29, 0.08);
+      min-height: 114px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .metric-value {
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .metric-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .status-stack {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(14, 106, 96, 0.1), rgba(255, 255, 255, 0.78));
+      border: 1px solid rgba(14, 106, 96, 0.18);
+      display: grid;
+      gap: 10px;
+    }
+
+    .status-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .status-line strong {
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .status-line a {
+      color: var(--accent-strong);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(14, 106, 96, 0.24);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .main-column,
+    .side-column {
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .panel {
+      padding: 20px 22px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .panel-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .panel-kicker {
+      color: var(--accent-strong);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stage-card {
+      position: relative;
+      padding: 16px 16px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(23, 33, 29, 0.08);
+      background: rgba(255, 255, 255, 0.68);
+      display: grid;
+      gap: 8px;
+    }
+
+    .stage-index {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .stage-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stage-copy {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .stage-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .stage-foot span {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(23, 33, 29, 0.06);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .quality-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quality-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quality-card {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(23, 33, 29, 0.08);
+      background: rgba(255, 255, 255, 0.68);
+      display: grid;
+      gap: 8px;
+    }
+
+    .quality-title {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .quality-number {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .quality-subtext {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .coverage-table-wrap,
+    .table-wrap {
+      overflow: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(23, 33, 29, 0.08);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(23, 33, 29, 0.07);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(23, 33, 29, 0.03);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .badge.ok {
+      background: rgba(42, 125, 95, 0.12);
+      color: var(--success);
+    }
+
+    .badge.warn {
+      background: rgba(182, 104, 47, 0.12);
+      color: var(--amber);
+    }
+
+    .badge.info {
+      background: rgba(61, 111, 143, 0.12);
+      color: var(--sky);
+    }
+
+    .fact-columns,
+    .issue-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .issue-columns.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mini-panel {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(23, 33, 29, 0.08);
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mini-panel h3 {
+      font-size: 22px;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 10px 2px;
+    }
+
+    .list-table {
+      display: grid;
+      gap: 10px;
+    }
+
+    .list-row {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(23, 33, 29, 0.03);
+      display: grid;
+      gap: 5px;
+    }
+
+    .list-row strong {
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .list-row span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .graph-panel {
+      overflow: hidden;
+    }
+
+    .graph-head {
+      display: grid;
+      gap: 14px;
+    }
+
+    .graph-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto auto auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input,
+    textarea,
+    button,
+    select {
+      font: inherit;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(23, 33, 29, 0.12);
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      min-height: 44px;
+    }
+
+    textarea {
+      min-height: 220px;
+      resize: vertical;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 14px;
+      padding: 0 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 20px rgba(14, 106, 96, 0.2);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button.secondary {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      border: 1px solid rgba(23, 33, 29, 0.12);
+      box-shadow: none;
+    }
+
+    .graph-body {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.46fr) minmax(0, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+      min-height: 640px;
+    }
+
+    .graph-sidebar {
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .graph-surface {
+      min-width: 0;
+      min-height: 0;
+      border-radius: 18px;
+      border: 1px solid rgba(23, 33, 29, 0.08);
+      background:
+        radial-gradient(circle at top, rgba(14, 106, 96, 0.12), transparent 34%),
+        rgba(255, 255, 255, 0.92);
+      overflow: hidden;
+      position: relative;
+    }
+
+    #viz {
+      width: 100%;
+      height: 100%;
+      min-height: 640px;
+    }
+
+    .graph-status {
+      min-height: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .graph-status.error {
+      color: var(--rose);
+    }
+
+    details {
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(23, 33, 29, 0.08);
+      padding: 12px 14px;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    pre {
+      margin: 12px 0 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 1280px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .graph-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 980px) {
+      body {
+        padding: 14px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 22px 18px;
+      }
+
+      .metric-board,
+      .stage-grid,
+      .fact-columns,
+      .issue-columns,
+      .quality-row {
+        grid-template-columns: 1fr;
+      }
+
+      .issue-columns.three {
+        grid-template-columns: 1fr;
+      }
+
+      .graph-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .panel {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Alan Turing Knowledge Graph</p>
+        <h1>知识图谱答辩展示台</h1>
+        <p class="hero-text">
+          这个页面面向课程验收，直接读取当前输出目录里的结构化产物，集中展示
+          抽取、链接、融合、派生补全、评测与图谱浏览结果。即使 Neo4j 暂时不可用，
+          指标、样例事实和链路说明也能完整呈现。
+        </p>
+        <div class="artifact-chips" id="artifactChips"></div>
+      </div>
+      <div class="hero-side">
+        <div class="metric-board" id="summaryCards"></div>
+        <div class="status-stack">
+          <div class="status-line"><span>当前输出目录</span><strong id="outputDirLabel">未加载</strong></div>
+          <div class="status-line"><span>数据状态</span><strong id="bundleStatus">等待读取 `/data/demo_bundle.json`</strong></div>
+          <div class="status-line"><span>Neo4j Browser</span><a id="browserLink" href="http://localhost:7474" target="_blank" rel="noreferrer">http://localhost:7474</a></div>
+          <div class="status-line"><span>图谱连接</span><strong id="graphStatusInline">尚未渲染</strong></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="main-column">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-kicker">Pipeline Story</div>
+              <h2>系统主链路</h2>
+              <p>把课程里“表示、构建、识别、消歧、融合、评测、展示”的主线，压成一个可直接答辩的工程闭环。</p>
+            </div>
+          </div>
+          <div class="stage-grid" id="stageGrid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-kicker">Coverage & Quality</div>
+              <h2>质量与覆盖</h2>
+              <p>重点看 derivation 之前和之后的 CQ 覆盖差异，以及 gold 指标支持下的质量情况。</p>
+            </div>
+            <div class="source-chips" id="sourceChips"></div>
+          </div>
+          <div class="quality-grid">
+            <div class="quality-row" id="qualityCards"></div>
+            <div class="coverage-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>CQ</th>
+                    <th>补全前</th>
+                    <th>补全后</th>
+                    <th>关键变化</th>
+                  </tr>
+                </thead>
+                <tbody id="coverageRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-kicker">Fact Samples</div>
+              <h2>显式事实与派生事实</h2>
+              <p>显式事实来自抽取和融合，派生事实来自 qualifier 物化、inverse relation 和 accepted sameAs。</p>
+            </div>
+          </div>
+          <div class="fact-columns">
+            <div class="mini-panel">
+              <h3>显式事实样例</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>关系</th>
+                      <th>主语</th>
+                      <th>宾语</th>
+                      <th>置信度</th>
+                    </tr>
+                  </thead>
+                  <tbody id="factRows"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="mini-panel">
+              <h3>派生事实样例</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>关系</th>
+                      <th>主语</th>
+                      <th>宾语</th>
+                      <th>派生方式</th>
+                    </tr>
+                  </thead>
+                  <tbody id="derivedRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="side-column">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-kicker">Fusion & Errors</div>
+              <h2>融合结果与误差面</h2>
+              <p>展示 sameAs 候选、NIL 聚类以及未解析 mention，方便答辩时解释系统边界。</p>
+            </div>
+          </div>
+          <div class="issue-columns three">
+            <div class="mini-panel">
+              <h3>sameAs</h3>
+              <div id="sameasList" class="list-table"></div>
+            </div>
+            <div class="mini-panel">
+              <h3>NIL</h3>
+              <div id="nilList" class="list-table"></div>
+            </div>
+            <div class="mini-panel">
+              <h3>Unresolved</h3>
+              <div id="unresolvedList" class="list-table"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-kicker">Relations</div>
+              <h2>关系分布</h2>
+              <p>显式关系与派生关系分开展示，便于说明“图谱增厚”不是只堆节点数量。</p>
+            </div>
+          </div>
+          <div class="fact-columns">
+            <div class="mini-panel">
+              <h3>显式关系</h3>
+              <div id="explicitRelationList" class="list-table"></div>
+            </div>
+            <div class="mini-panel">
+              <h3>派生关系</h3>
+              <div id="derivedRelationList" class="list-table"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-kicker">Report</div>
+              <h2>原始报告摘录</h2>
+              <p>保持命令行输出与前端展示的一致性，避免汇报时前后两套口径。</p>
+            </div>
+          </div>
+          <details open>
+            <summary>查看 `report.md` 摘录</summary>
+            <pre id="reportExcerpt">等待报告加载</pre>
+          </details>
+        </section>
+      </div>
+    </div>
+
+    <section class="panel graph-panel">
+      <div class="graph-head">
+        <div class="panel-head">
+          <div>
+            <div class="panel-kicker">Graph Explorer</div>
+            <h2>图谱浏览与答辩预设查询</h2>
+            <p>图谱区默认保留自定义 Cypher，同时提供几组答辩常用的预设查询。Neo4j 连接失败时不会影响上面的静态展示内容。</p>
+          </div>
+        </div>
+        <div class="graph-controls">
+          <label>
+            Bolt URL
+            <input id="serverUrl" value="bolt://localhost:7687" autocomplete="off">
+          </label>
+          <label>
+            User
+            <input id="serverUser" value="neo4j" autocomplete="username">
+          </label>
+          <label>
+            Password
+            <input id="serverPassword" value="turing-kg-pass" type="password" autocomplete="current-password">
+          </label>
+          <label>
+            Limit
+            <input id="limit" value="80" inputmode="numeric">
+          </label>
+          <button id="renderButton">渲染图谱</button>
+          <button id="stabilizeButton" class="secondary">稳定布局</button>
+          <button id="clearButton" class="secondary">清空画布</button>
+        </div>
+      </div>
+
+      <div class="graph-body">
+        <div class="graph-sidebar">
+          <div class="mini-panel">
+            <h3>预设查询</h3>
+            <div class="preset-row" id="presetButtons"></div>
+          </div>
+          <div class="mini-panel">
+            <h3>Cypher</h3>
+            <label>
+              当前查询
+              <textarea id="cypher">MATCH p=(s:Entity)-[r]->(o:Entity)
+WHERE NOT type(r) IN ['FACT_SUBJECT', 'FACT_OBJECT', 'SUPPORTED_BY']
+RETURN p
+LIMIT $limit</textarea>
+            </label>
+            <div class="graph-status" id="graphStatus">Ready</div>
+            <button id="resetButton" class="secondary">恢复默认查询</button>
+          </div>
+          <details>
+            <summary>演示提示</summary>
+            <pre id="demoNotes">1. 先看顶部指标，确认当前输出目录和质量结果。
+2. 再切到 CQ 覆盖表，说明 derivation 对 CQ004 / CQ013 的补齐。
+3. 最后用 sameAs、派生事实和图谱预设查询做讲解。</pre>
+          </details>
+          <div class="footer-note">
+            页面读取 `/data/demo_bundle.json` 和 `/data/frontend_config.json`。
+            如果你是手工起服务，需要确保输出目录已挂载到页面容器内。
+          </div>
+        </div>
+        <div class="graph-surface">
+          <div id="viz"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TYPE_COLORS = {
+      Person: "#0e6a60",
+      Organization: "#b6682f",
+      Place: "#3d6f8f",
+      Publication: "#7e4f96",
+      Concept: "#4d7857",
+      MachineOrSystem: "#914c43",
+      Event: "#7d6350",
+      ArchiveItem: "#506f78",
+      HonorOrLegacy: "#9a7a2e",
+      Entity: "#0e6a60"
+    };
+
+    const PRESET_QUERIES = [
+      {
+        id: "biography",
+        label: "核心人物与生平",
+        query: `MATCH p=(t:Person {name:'Alan Turing'})-[r:BORN_IN|DIED_IN|EDUCATED_AT|WORKED_AT|HAS_TIME]->(o)
+RETURN p
+LIMIT $limit`
+      },
+      {
+        id: "war",
+        label: "战争与机器系统",
+        query: `MATCH p=(t:Person {name:'Alan Turing'})-[r:PARTICIPATED_IN|WORKED_ON|DEVELOPED]->(o)
+RETURN p
+LIMIT $limit`
+      },
+      {
+        id: "fusion",
+        label: "融合与 sameAs",
+        query: `MATCH p=(s)-[r:SAME_AS|RELATED_TO]->(o)
+RETURN p
+LIMIT $limit`
+      },
+      {
+        id: "derived",
+        label: "派生事实",
+        query: `MATCH p=(s)-[r:HAS_TIME|HAS_ROLE|INFLUENCED_BY]->(o)
+RETURN p
+LIMIT $limit`
+      },
+      {
+        id: "evidence",
+        label: "来源证据",
+        query: `MATCH p=(a:ArchiveItem)-[r:MENTIONS|SOURCE_OF]->(o)
+RETURN p
+LIMIT $limit`
+      }
+    ];
+
+    const FALLBACK_FRONTEND_CONFIG = {
+      output_dir_label: "outputs",
+      neo4j: {
+        browser_url: "http://localhost:7474",
+        bolt_url: "bolt://localhost:7687",
+        user: "neo4j",
+        password: "turing-kg-pass"
+      }
+    };
+
+    const defaultCypher = document.getElementById("cypher").value;
+    let neoViz = null;
+    let bundle = null;
+    let frontendConfig = FALLBACK_FRONTEND_CONFIG;
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function percent(value) {
+      if (value === null || value === undefined || Number.isNaN(Number(value))) {
+        return "N/A";
+      }
+      return `${Math.round(Number(value) * 1000) / 10}%`;
+    }
+
+    function firstNumber(value, fallback = 0) {
+      const num = Number(value);
+      return Number.isFinite(num) ? num : fallback;
+    }
+
+    function valueOf(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function setGraphStatus(message, isError = false) {
+      const graphStatus = document.getElementById("graphStatus");
+      const inline = document.getElementById("graphStatusInline");
+      graphStatus.textContent = message;
+      inline.textContent = message;
+      graphStatus.classList.toggle("error", isError);
+    }
+
+    function setBundleStatus(message) {
+      document.getElementById("bundleStatus").textContent = message;
+    }
+
+    function updateBrowserLink(url) {
+      const link = document.getElementById("browserLink");
+      link.href = url;
+      link.textContent = url;
+    }
+
+    function renderSummaryCards(data) {
+      const summary = data.pipeline_summary || {};
+      const metrics = data.metrics || {};
+      const cards = [
+        {
+          label: "CQ 完整覆盖",
+          value: `${firstNumber(metrics.relation_coverage?.fully_covered_after_derivation, 0)}/${firstNumber(metrics.relation_coverage?.question_count, 0)}`,
+          note: `补全前 ${firstNumber(metrics.relation_coverage?.fully_covered_before_derivation, 0)} / ${firstNumber(metrics.relation_coverage?.question_count, 0)}`
+        },
+        {
+          label: "显式 / 派生事实",
+          value: `${summary.fused_facts || 0} / ${summary.derived_facts || 0}`,
+          note: "显式事实来自抽取与融合，派生事实来自 qualifier、inverse 和 sameAs 物化。"
+        },
+        {
+          label: "Linking Top-K",
+          value: metrics.entity_linking_topk?.topk_hit_rate !== undefined ? percent(metrics.entity_linking_topk.topk_hit_rate) : percent(metrics.entity_linking_topk?.topk_candidate_coverage),
+          note: `已评估 mentions ${metrics.entity_linking_topk?.labeled_mentions ?? metrics.entity_linking_topk?.mentions ?? 0}`
+        },
+        {
+          label: "sameAs 自动接受",
+          value: `${summary.sameas_auto_accept || 0}`,
+          note: `sameAs F1 ${metrics.sameas_quality?.f1 !== undefined ? percent(metrics.sameas_quality.f1) : "N/A"}`
+        },
+        {
+          label: "Mention Detection",
+          value: metrics.mention_detection?.f1 !== undefined ? percent(metrics.mention_detection.f1) : percent(1 - firstNumber(metrics.mention_detection?.unresolved_rate, 0)),
+          note: metrics.mention_detection?.evaluated_docs
+            ? `已标注文档 ${metrics.mention_detection.evaluated_docs.length} 个`
+            : `未解析 mentions ${metrics.mention_detection?.unresolved_mention_count ?? 0}`
+        },
+        {
+          label: "图压缩率",
+          value: percent(metrics.graph_compactness?.dedup_ratio),
+          note: `候选 ${metrics.graph_compactness?.candidate_facts ?? 0} -> 融合 ${metrics.graph_compactness?.fused_facts ?? 0}`
+        }
+      ];
+      document.getElementById("summaryCards").innerHTML = cards.map((card) => `
+        <article class="metric-card">
+          <div class="metric-label">${escapeHtml(card.label)}</div>
+          <div class="metric-value">${escapeHtml(card.value)}</div>
+          <div class="metric-note">${escapeHtml(card.note)}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderArtifactChips(data) {
+      const files = (data.artifacts?.key_files || []).slice(0, 10);
+      document.getElementById("artifactChips").innerHTML = files.length
+        ? files.map((file) => `<span class="chip">${escapeHtml(file)}</span>`).join("")
+        : `<span class="chip">等待输出产物</span>`;
+    }
+
+    function renderSourceChips(data) {
+      const sources = data.taxonomy_sources || [];
+      document.getElementById("sourceChips").innerHTML = sources.map((source) => {
+        const count = source.count ?? 0;
+        return `<span class="chip">${escapeHtml(source.source)} · ${escapeHtml(count)}</span>`;
+      }).join("");
+    }
+
+    function renderStageGrid(data) {
+      const summary = data.pipeline_summary || {};
+      const metrics = data.metrics || {};
+      const stages = [
+        {
+          title: "表示与约束",
+          copy: "用 schema、relation constraints 和 competency questions 固定住图谱边界。",
+          foot: [
+            `${summary.taxonomy_nodes || 0} taxonomy nodes`,
+            `${summary.taxonomy_aliases || 0} aliases`
+          ]
+        },
+        {
+          title: "分类体系",
+          copy: "本地 seed + alias index + 向量检索共同构成候选空间，给后续识别和链接兜底。",
+          foot: [
+            `${summary.taxonomy_proposals || 0} taxonomy proposals`,
+            `${summary.linked_entities || 0} linked entities`
+          ]
+        },
+        {
+          title: "抽取与提及识别",
+          copy: "规则约束抽取保留了事实候选和 unresolved mentions，方便解释 recall/precision 取舍。",
+          foot: [
+            `${summary.raw_extracted_facts || 0} raw facts`,
+            `${summary.unresolved_mentions || 0} unresolved mentions`
+          ]
+        },
+        {
+          title: "实体链接与 NIL",
+          copy: "候选生成、局部重排和文档一致性共同决定 linked/review/nil 状态。",
+          foot: [
+            `Top-K ${metrics.entity_linking_topk?.topk_hit_rate !== undefined ? percent(metrics.entity_linking_topk.topk_hit_rate) : percent(metrics.entity_linking_topk?.topk_candidate_coverage)}`,
+            `NIL F1 ${metrics.nil_linking_quality?.nil_f1 !== undefined ? percent(metrics.nil_linking_quality.nil_f1) : "N/A"}`
+          ]
+        },
+        {
+          title: "融合与 sameAs",
+          copy: "sameAs 候选、证据聚合和冲突保留共同决定最终 claim 的压缩与规范化。",
+          foot: [
+            `${summary.sameas_candidates || 0} sameAs candidates`,
+            `${summary.conflict_groups || 0} conflict groups`
+          ]
+        },
+        {
+          title: "派生补全",
+          copy: "把 `has_time`、`has_role`、`influenced_by`、`same_as` 物化出来，用来补齐答辩里的 CQ。",
+          foot: [
+            `${summary.derived_facts || 0} derived facts`,
+            `${summary.derived_entities || 0} derived entities`
+          ]
+        },
+        {
+          title: "评测",
+          copy: "默认 gold 会给出实数指标；缺 gold 的部分仍保留 proxy metric，但口径清楚。",
+          foot: [
+            `Triple precision ${metrics.triple_precision?.precision !== undefined ? percent(metrics.triple_precision.precision) : "N/A"}`,
+            `Mention F1 ${metrics.mention_detection?.f1 !== undefined ? percent(metrics.mention_detection.f1) : "N/A"}`
+          ]
+        },
+        {
+          title: "展示与答辩",
+          copy: "前端把结构化结果、质量分析和图谱浏览放到同一页，避免临场切来切去。",
+          foot: [
+            `${summary.fused_facts || 0} fused facts`,
+            `${firstNumber(metrics.relation_coverage?.fully_covered_after_derivation, 0)} CQ fully covered`
+          ]
+        }
+      ];
+      document.getElementById("stageGrid").innerHTML = stages.map((stage, index) => `
+        <article class="stage-card">
+          <div class="stage-index">${index + 1}</div>
+          <div class="stage-title">${escapeHtml(stage.title)}</div>
+          <div class="stage-copy">${escapeHtml(stage.copy)}</div>
+          <div class="stage-foot">${stage.foot.map((item) => `<span>${escapeHtml(item)}</span>`).join("")}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderQualityCards(data) {
+      const metrics = data.metrics || {};
+      const items = [
+        {
+          title: "CQ 完整覆盖",
+          number: `${firstNumber(metrics.relation_coverage?.fully_covered_after_derivation, 0)}/${firstNumber(metrics.relation_coverage?.question_count, 0)}`,
+          subtext: `derivation 之前为 ${firstNumber(metrics.relation_coverage?.fully_covered_before_derivation, 0)} / ${firstNumber(metrics.relation_coverage?.question_count, 0)}`
+        },
+        {
+          title: "sameAs",
+          number: metrics.sameas_quality?.f1 !== undefined ? percent(metrics.sameas_quality.f1) : `${metrics.sameas_quality?.accepted_auto ?? 0} auto`,
+          subtext: `auto accept ${metrics.sameas_quality?.predicted_auto_accept ?? metrics.sameas_quality?.accepted_auto ?? 0}`
+        },
+        {
+          title: "NIL",
+          number: metrics.nil_linking_quality?.nil_f1 !== undefined ? percent(metrics.nil_linking_quality.nil_f1) : `${metrics.nil_linking_quality?.nil_mentions ?? 0} nil`,
+          subtext: `cluster match ${metrics.nil_linking_quality?.nil_cluster_match_rate !== undefined ? percent(metrics.nil_linking_quality.nil_cluster_match_rate) : "N/A"}`
+        },
+        {
+          title: "信息保留",
+          number: percent(metrics.information_retention?.retention_rate),
+          subtext: `保留 ${metrics.information_retention?.retained_candidate_fact_count ?? 0} / ${metrics.information_retention?.candidate_fact_count ?? 0}`
+        }
+      ];
+      document.getElementById("qualityCards").innerHTML = items.map((item) => `
+        <article class="quality-card">
+          <div class="quality-title">${escapeHtml(item.title)}</div>
+          <div class="quality-number">${escapeHtml(item.number)}</div>
+          <div class="quality-subtext">${escapeHtml(item.subtext)}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderCoverageRows(data) {
+      const rows = data.relation_coverage?.details || [];
+      document.getElementById("coverageRows").innerHTML = rows.map((row) => {
+        const improved = firstNumber(row.coverage_ratio_after_derivation) > firstNumber(row.coverage_ratio_before_derivation);
+        const delta = improved
+          ? `补齐 ${escapeHtml((row.missing_before_derivation || []).join(" / ") || "-")}`
+          : "无需补齐";
+        return `
+          <tr>
+            <td><strong>${escapeHtml(row.id)}</strong></td>
+            <td><span class="badge ${improved ? "warn" : "ok"}">${escapeHtml(percent(row.coverage_ratio_before_derivation))}</span></td>
+            <td><span class="badge ok">${escapeHtml(percent(row.coverage_ratio_after_derivation))}</span></td>
+            <td>${delta}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderFactRows(targetId, rows, extraKey) {
+      const target = document.getElementById(targetId);
+      if (!rows.length) {
+        target.innerHTML = `<tr><td colspan="4" class="empty-state">暂无可展示样例</td></tr>`;
+        return;
+      }
+      target.innerHTML = rows.map((row) => `
+        <tr>
+          <td><span class="badge info">${escapeHtml(row.relation)}</span></td>
+          <td>${escapeHtml(row.subject)}</td>
+          <td>${escapeHtml(row.object)}</td>
+          <td>${escapeHtml(extraKey === "derivation_type" ? (row.derivation_type || row.fact_origin || "-") : row.confidence)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderIssueList(targetId, rows, formatter) {
+      const target = document.getElementById(targetId);
+      if (!rows.length) {
+        target.innerHTML = `<div class="empty-state">暂无相关记录</div>`;
+        return;
+      }
+      target.innerHTML = rows.map(formatter).join("");
+    }
+
+    function renderRelationList(targetId, rows) {
+      const target = document.getElementById(targetId);
+      if (!rows.length) {
+        target.innerHTML = `<div class="empty-state">暂无关系统计</div>`;
+        return;
+      }
+      target.innerHTML = rows.map((row) => `
+        <div class="list-row">
+          <strong>${escapeHtml(row.relation)}</strong>
+          <span>出现次数 ${escapeHtml(row.count)}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderReportExcerpt(data) {
+      document.getElementById("reportExcerpt").textContent = data.report_excerpt || "暂无报告内容";
+    }
+
+    function renderDashboard(data) {
+      document.getElementById("outputDirLabel").textContent = data.output_dir_label || "outputs";
+      renderSummaryCards(data);
+      renderArtifactChips(data);
+      renderSourceChips(data);
+      renderStageGrid(data);
+      renderQualityCards(data);
+      renderCoverageRows(data);
+      renderFactRows("factRows", data.examples?.facts || [], "confidence");
+      renderFactRows("derivedRows", data.examples?.derived_facts || [], "derivation_type");
+      renderIssueList("sameasList", data.examples?.sameas_candidates || [], (row) => `
+        <div class="list-row">
+          <strong>${escapeHtml(row.left_name)} ⇄ ${escapeHtml(row.right_name)}</strong>
+          <span>score ${escapeHtml(row.score)} · status ${escapeHtml(row.status)}</span>
+          <span>${escapeHtml((row.reasons || []).join(" / "))}</span>
+        </div>
+      `);
+      renderIssueList("nilList", data.examples?.nil_clusters || [], (row) => `
+        <div class="list-row">
+          <strong>${escapeHtml(row.cluster_id)}</strong>
+          <span>${escapeHtml(row.expected_type)} · mentions ${escapeHtml(row.mention_count)}</span>
+          <span>${escapeHtml((row.mentions || []).map((item) => `${item.mention} @ ${item.source_doc}`).join(" / "))}</span>
+        </div>
+      `);
+      renderIssueList("unresolvedList", data.examples?.unresolved_examples || [], (row) => `
+        <div class="list-row">
+          <strong>${escapeHtml(row.text)}</strong>
+          <span>${escapeHtml(row.expected_type)} · ${escapeHtml(row.detected_by || "-")}</span>
+          <span>${escapeHtml(row.source_doc || "-")}</span>
+        </div>
+      `);
+      renderRelationList("explicitRelationList", data.examples?.relation_counts?.explicit || []);
+      renderRelationList("derivedRelationList", data.examples?.relation_counts?.derived || []);
+      renderReportExcerpt(data);
+    }
+
+    function populatePresets() {
+      const target = document.getElementById("presetButtons");
+      target.innerHTML = PRESET_QUERIES.map((preset) => `
+        <button class="secondary" data-preset="${escapeHtml(preset.id)}">${escapeHtml(preset.label)}</button>
+      `).join("");
+      target.querySelectorAll("[data-preset]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const preset = PRESET_QUERIES.find((item) => item.id === button.dataset.preset);
+          if (!preset) {
+            return;
+          }
+          document.getElementById("cypher").value = preset.query;
+          setGraphStatus(`已切换到预设查询：${preset.label}`);
+        });
+      });
+    }
+
+    function populateConfigInputs(config) {
+      const neo4j = config.neo4j || FALLBACK_FRONTEND_CONFIG.neo4j;
+      document.getElementById("serverUrl").value = neo4j.bolt_url || FALLBACK_FRONTEND_CONFIG.neo4j.bolt_url;
+      document.getElementById("serverUser").value = neo4j.user || FALLBACK_FRONTEND_CONFIG.neo4j.user;
+      document.getElementById("serverPassword").value = neo4j.password || FALLBACK_FRONTEND_CONFIG.neo4j.password;
+      updateBrowserLink(neo4j.browser_url || FALLBACK_FRONTEND_CONFIG.neo4j.browser_url);
+    }
+
+    function buildLabelConfig() {
+      const labels = {
+        Entity: {
+          label: "name",
+          value: "mention_count",
+          group: "type",
+          color: TYPE_COLORS.Entity
+        }
+      };
+      Object.entries(TYPE_COLORS).forEach(([type, color]) => {
+        labels[type] = {
+          label: "name",
+          value: "mention_count",
+          color,
+          font: {
+            size: 15,
+            face: "Avenir Next"
+          }
+        };
+      });
+      return labels;
+    }
+
+    function relationshipsConfig() {
+      const relations = [
+        "BORN_IN",
+        "DIED_IN",
+        "EDUCATED_AT",
+        "WORKED_AT",
+        "COLLABORATED_WITH",
+        "INFLUENCED",
+        "INFLUENCED_BY",
+        "AUTHORED",
+        "PROPOSED",
+        "DEVELOPED",
+        "WORKED_ON",
+        "PARTICIPATED_IN",
+        "LOCATED_IN",
+        "PART_OF",
+        "MENTIONS",
+        "SAME_AS",
+        "SOURCE_OF",
+        "HAS_TIME",
+        "HAS_ROLE",
+        "RELATED_TO"
+      ];
+      return Object.fromEntries(relations.map((relation) => [relation, { value: "confidence" }]));
+    }
+
+    function renderGraph() {
+      const neovisCtor = window.NeoVis && (window.NeoVis.default || window.NeoVis);
+      if (!neovisCtor) {
+        setGraphStatus("Neovis.js 未成功加载，图谱区不可用。", true);
+        return;
+      }
+      const limit = Number.parseInt(valueOf("limit"), 10) || 80;
+      const cypher = valueOf("cypher").replace(/\$limit/g, String(limit));
+      const config = {
+        containerId: "viz",
+        neo4j: {
+          serverUrl: valueOf("serverUrl"),
+          serverUser: valueOf("serverUser"),
+          serverPassword: valueOf("serverPassword")
+        },
+        labels: buildLabelConfig(),
+        relationships: relationshipsConfig(),
+        initialCypher: cypher,
+        visConfig: {
+          nodes: {
+            shape: "dot",
+            scaling: { min: 14, max: 44 },
+            borderWidth: 1.5
+          },
+          edges: {
+            color: { inherit: false, color: "#8c8b84", highlight: "#0e6a60" },
+            arrows: { to: { enabled: true, scaleFactor: 0.55 } },
+            smooth: { type: "dynamic" },
+            font: { size: 11, align: "middle" }
+          },
+          physics: {
+            stabilization: true,
+            barnesHut: {
+              gravitationalConstant: -5600,
+              springLength: 150,
+              springConstant: 0.035
+            }
+          }
+        }
+      };
+
+      try {
+        if (neoViz && neoViz.clearNetwork) {
+          neoViz.clearNetwork();
+        }
+        neoViz = new neovisCtor(config);
+        if (neoViz.registerOnEvent) {
+          neoViz.registerOnEvent("completed", () => setGraphStatus("图谱已渲染。"));
+          neoViz.registerOnEvent("error", (event) => {
+            const message = event?.detail?.message || event?.message || "图谱渲染失败。";
+            setGraphStatus(message, true);
+          });
+        }
+        neoViz.render();
+        setGraphStatus("已提交图谱渲染请求。");
+      } catch (error) {
+        setGraphStatus(error.message || String(error), true);
+      }
+    }
+
+    function fetchJson(path, fallback) {
+      return fetch(`${path}?ts=${Date.now()}`)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`${path} -> ${response.status}`);
+          }
+          return response.json();
+        })
+        .catch(() => fallback);
+    }
+
+    async function bootstrap() {
+      populatePresets();
+      const [loadedBundle, loadedConfig] = await Promise.all([
+        fetchJson("./data/demo_bundle.json", null),
+        fetchJson("./data/frontend_config.json", FALLBACK_FRONTEND_CONFIG)
+      ]);
+
+      frontendConfig = loadedConfig || FALLBACK_FRONTEND_CONFIG;
+      populateConfigInputs(frontendConfig);
+
+      if (loadedBundle) {
+        bundle = loadedBundle;
+        renderDashboard(bundle);
+        setBundleStatus(`已加载 demo bundle，共 ${bundle.pipeline_summary?.fused_facts ?? 0} 条显式事实。`);
+      } else {
+        setBundleStatus("未找到 `demo_bundle.json`，仅保留图谱浏览器。");
+      }
+
+      setTimeout(renderGraph, 120);
+    }
+
+    document.getElementById("renderButton").addEventListener("click", renderGraph);
+    document.getElementById("clearButton").addEventListener("click", () => {
+      if (neoViz && neoViz.clearNetwork) {
+        neoViz.clearNetwork();
+      }
+      setGraphStatus("画布已清空。");
+    });
+    document.getElementById("stabilizeButton").addEventListener("click", () => {
+      if (neoViz && neoViz._network) {
+        neoViz._network.stabilize();
+        setGraphStatus("布局已重新稳定。");
+      }
+    });
+    document.getElementById("resetButton").addEventListener("click", () => {
+      document.getElementById("cypher").value = defaultCypher;
+      setGraphStatus("已恢复默认查询。");
+    });
+
+    bootstrap();
+  </script>
+</body>
+</html>

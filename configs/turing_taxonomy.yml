@@ -1,0 +1,50 @@
+metadata:
+  name: turing_taxonomy_plus
+  version: "2026-04-20"
+  description: "Configuration for the TuringTaxonomy+ authority, alias, and vector indexes."
+
+authority_weights:
+  local_seed: 0.95
+  wikidata: 1.0
+  dbpedia: 0.82
+  wikipedia: 0.78
+  turing_digital_archive: 0.88
+
+source_priority:
+  - wikidata
+  - turing_digital_archive
+  - dbpedia
+  - wikipedia
+  - local_seed
+
+root_paths:
+  Person: ["Alan Turing KG", "People"]
+  Organization: ["Alan Turing KG", "Organizations"]
+  Place: ["Alan Turing KG", "Places"]
+  Publication: ["Alan Turing KG", "Publications"]
+  Concept: ["Alan Turing KG", "Concepts"]
+  MachineOrSystem: ["Alan Turing KG", "Machines and Systems"]
+  Event: ["Alan Turing KG", "Events"]
+  ArchiveItem: ["Alan Turing KG", "Archive Items"]
+  HonorOrLegacy: ["Alan Turing KG", "Honors and Legacy"]
+
+remote_sources:
+  wikidata:
+    enabled_by_default: false
+    endpoint: "https://query.wikidata.org/sparql"
+    seed_qids: ["Q7251"]
+  dbpedia:
+    enabled_by_default: false
+    endpoint: "https://dbpedia.org/sparql"
+  wikipedia:
+    enabled_by_default: false
+    api: "https://en.wikipedia.org/w/api.php"
+    pages: ["Alan Turing", "Turing machine", "Automatic Computing Engine", "Bletchley Park"]
+  turing_digital_archive:
+    enabled_by_default: false
+    base_url: "https://turingarchive.kings.cam.ac.uk/"
+
+index:
+  vector_dimensions: 256
+  min_alias_score: 0.45
+  default_top_k: 8

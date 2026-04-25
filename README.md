@@ -1,93 +1,103 @@
-# 艾伦·图灵知识图谱项目汇报
+# Alan Turing Knowledge Graph
 
-## 一、项目基础
+This repository contains a modular Alan Turing thematic knowledge graph pipeline:
 
-本项目基于 **Neo4j 图数据库** 和 **Python Web 后端** 实现，是在 Neo4j 官方 Python 示例项目基础上，结合课程作业需求改造得到的一个小型知识图谱系统。
+1. ontology/schema and competency questions
+2. taxonomy construction with alias and vector indexes
+3. PreRAG-guided constrained extraction
+4. ontology validation and lightweight grounding
+5. entity linking and collective disambiguation
+6. provenance-preserving fusion
+7. derived fact materialization for `has_time`, `has_role`, `influenced_by`, and `same_as`
+8. optional agentic review for difficult low-confidence cases
+9. evaluation, graph export, and defense dashboard generation
 
-项目整体采用了以下技术方案：
+The default pipeline is deterministic and reproducible. LLM calls are optional: set the relevant environment variables or plug in a client in `turing_kg/llm.py`. Without an LLM, the system still enforces schema, taxonomy, provenance, confidence, and candidate retention.
 
-- **Neo4j**：负责知识图谱中节点和关系的存储与查询
-- **Cypher**：用于图谱数据的定义与导入
-- **Python**：负责后端逻辑实现
-- **Flask / FastAPI**：用于提供查询接口
-- **HTML + JavaScript**：用于前端页面展示
+## Quick Start
 
----
+```bash
+python3 -m turing_kg.cli run --input data/source_docs.jsonl --output-dir outputs
+```
 
-## 二、完成的主要工作
+Useful outputs:
 
-### 1. 知识图谱建模
+- `outputs/entities.jsonl`
+- `outputs/facts.jsonl`
+- `outputs/derived_facts.jsonl`
+- `outputs/candidate_facts.jsonl`
+- `outputs/evaluation.json`
+- `outputs/relation_coverage.json`
+- `outputs/demo_bundle.json`
+- `outputs/frontend_config.json`
+- `outputs/graph.cypher`
+- `outputs/report.md`
 
-我围绕 Alan Turing 的人物背景和学术贡献，对相关知识进行了结构化建模，将数据抽象为 **实体（Node）** 和 **关系（Edge）**。
+The optional agentic review path is off by default:
 
-其中，实体主要包括以下几类：
+```bash
+python3 -m turing_kg.cli run --agentic-review
+```
 
-- Person
-- Institution
-- Concept
-- Event
-- Award
+## Defense Dashboard
 
-关系主要包括：
+The recommended defense/demo path is the one-shot script:
 
-- `STUDIED_AT`
-- `WORKED_AT`
-- `PROPOSED`
-- `CONTRIBUTED_TO`
-- `AWARDED`
-- `RELATED_TO`
-- `MENTORED`
+```bash
+bash scripts/run_full_stack.sh
+```
 
-通过这种方式，我将图灵的教育经历、工作经历、理论贡献以及与其他人物和机构之间的联系表示为图结构。
+The script will:
 
----
+- create or reuse `.venv-turing-kg`
+- reuse installed Python dependencies when present, and only install `requirements.txt` when needed
+- run tests
+- generate KG outputs
+- write `demo_bundle.json` and `frontend_config.json`
+- import `graph.cypher` into Neo4j
+- start the dashboard container
+- print the actual Neo4j and dashboard URLs after automatic port conflict avoidance
 
-### 2. 图谱数据构建与导入
+The dashboard is served from:
 
-我使用 **Cypher 脚本** 对图谱中的节点和边进行了手动构建，并将其保存为数据文件。
+```text
+http://localhost:8080
+```
 
-在数据导入阶段，我通过导入脚本调用 `cypher-shell`，将图谱数据写入 Neo4j 数据库，实现了知识图谱的初始化部署。
+If `8080` is busy, the script prints the replacement port. The page still renders metrics, CQ coverage, fact samples, and error analysis even when Neo4j is not reachable; the graph area will just show a connection error.
 
-这一部分完成了从“文本知识整理”到“图数据库落地”的过程。
+If you already have a prepared virtualenv or need to run offline, the script can reuse it directly. Set `INSTALL_DEPS=0` to skip dependency installation and point `VENV_DIR` at an environment that already contains `PyYAML` and `requests`.
 
----
+## Neo4j and Visualization
 
-### 3. 后端查询接口实现
+Generate the KG outputs and import the Cypher export into Neo4j:
 
-在后端部分，我基于 Python 实现了知识图谱的查询接口，主要包括以下功能：
+```bash
+python3 -m turing_kg.cli run --input data/source_docs.jsonl --output-dir outputs
+bash scripts/neo4j_import.sh outputs/graph.cypher
+```
 
-- 首页访问
-- 图谱数据获取
-- 实体名称搜索
-- 单个实体详情查询
-- 实体关联关系返回
+Open Neo4j Browser:
 
-后端通过 Neo4j Driver 与数据库通信，接收前端请求后执行对应的 Cypher 查询，并将结果以 JSON 形式返回。
+```text
+http://localhost:7474
+```
 
----
+Run the dashboard container:
 
-### 4. 前端展示实现
+```bash
+docker compose -f docker-compose.neo4j.yml --profile visualization up -d neovis
+```
 
-在前端部分，我实现了一个基础的网页展示页面，用于对图谱内容进行可视化查询。
+Open:
 
-前端支持：
+```text
+http://localhost:8080
+```
 
-- 输入关键词搜索实体
-- 查看实体基本信息
-- 查看实体与其他节点之间的连接关系
+The dashboard reads:
 
-这样就完成了一个从数据库到接口再到页面展示的完整小型系统。
+- `outputs/demo_bundle.json`
+- `outputs/frontend_config.json`
 
----
-
-## 三、项目结果
-
-通过本次作业，我完成了一个围绕 **艾伦·图灵** 的小型知识图谱项目，实现了以下完整流程：
-
-1. 知识整理与图谱建模  
-2. Cypher 数据构建  
-3. Neo4j 数据导入与存储  
-4. Python 后端查询接口开发  
-5. 前端页面查询与展示  
-
-该项目已经能够实现基础的知识图谱存储、检索和关系展示功能，体现了知识图谱系统从建模到实现的基本技术流程。
+The default Neo4j credentials are in `configs/neo4j.env.example` and can be overridden with environment variables.

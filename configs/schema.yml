@@ -1,0 +1,232 @@
+metadata:
+  name: alan_turing_schema
+  version: "2026-04-20"
+  description: "Ontology-constrained schema for an Alan Turing thematic knowledge graph."
+  principles:
+    - "Facts must be extracted under explicit type and relation constraints."
+    - "Every stored claim must keep provenance and evidence spans."
+    - "Uncertain facts keep candidates and confidence instead of forced merges."
+
+entity_types:
+  Person:
+    definition: "A human individual relevant to Alan Turing, his work, institutions, collaborators, influences, or legacy."
+    aliases: ["human", "individual", "biographical person"]
+    examples: ["Alan Turing", "Alonzo Church", "Joan Clarke"]
+  Organization:
+    definition: "An institution, employer, academic body, laboratory, archive, government unit, or society."
+    aliases: ["institution", "employer", "university", "laboratory", "archive"]
+    examples: ["King's College, Cambridge", "Government Code and Cypher School", "National Physical Laboratory"]
+  Place:
+    definition: "A geographic location, settlement, region, building, or named site."
+    aliases: ["location", "geographic place", "site"]
+    examples: ["Maida Vale", "Wilmslow", "Manchester"]
+  Publication:
+    definition: "A written work, paper, book, article, report, lecture text, or archival manuscript treated as an intellectual object."
+    aliases: ["paper", "article", "book", "report", "manuscript"]
+    examples: ["On Computable Numbers", "Computing Machinery and Intelligence"]
+  Concept:
+    definition: "An abstract theory, mathematical idea, computational concept, research topic, or problem area."
+    aliases: ["idea", "theory", "topic", "field", "problem"]
+    examples: ["Turing machine", "Turing test", "morphogenesis"]
+  MachineOrSystem:
+    definition: "A physical or designed machine, computing system, cryptanalytic device, or software-like system."
+    aliases: ["machine", "computer", "system", "device"]
+    examples: ["Automatic Computing Engine", "Bombe", "Manchester Mark 1"]
+  Event:
+    definition: "A dated occurrence, project phase, appointment, war-time activity, award ceremony, or historical episode."
+    aliases: ["occurrence", "project", "activity", "episode"]
+    examples: ["Second World War", "Bletchley Park codebreaking", "Turing Award creation"]
+  ArchiveItem:
+    definition: "A preserved archival record, letter, notebook, image, file, collection item, or catalogued source."
+    aliases: ["record", "letter", "file", "collection item", "archive record"]
+    examples: ["Turing Digital Archive item", "King's College Archive file"]
+  HonorOrLegacy:
+    definition: "A recognition, award, memorial, naming, legacy institution, public commemoration, or posthumous honor."
+    aliases: ["honor", "award", "memorial", "commemoration", "legacy"]
+    examples: ["ACM A.M. Turing Award", "Alan Turing law", "Bank of England £50 note"]
+
+relations:
+  born_in:
+    definition: "Connects a person to the place where they were born."
+    aliases: ["birthplace", "born at", "place of birth"]
+    domain: ["Person"]
+    range: ["Place"]
+    qualifiers: ["point_in_time"]
+    examples:
+      - subject: "Alan Turing"
+        object: "Maida Vale"
+        qualifier: "point_in_time=1912-06-23"
+  died_in:
+    definition: "Connects a person to the place where they died."
+    aliases: ["deathplace", "died at", "place of death"]
+    domain: ["Person"]
+    range: ["Place"]
+    qualifiers: ["point_in_time", "cause"]
+    examples:
+      - subject: "Alan Turing"
+        object: "Wilmslow"
+        qualifier: "point_in_time=1954-06-07"
+  educated_at:
+    definition: "Connects a person to an educational organization attended by that person."
+    aliases: ["studied at", "student at", "attended"]
+    domain: ["Person"]
+    range: ["Organization"]
+    qualifiers: ["start_time", "end_time", "role"]
+    examples:
+      - subject: "Alan Turing"
+        object: "King's College, Cambridge"
+  worked_at:
+    definition: "Connects a person to an organization where they worked or held a position."
+    aliases: ["employed by", "worked for", "position at", "affiliated with"]
+    domain: ["Person"]
+    range: ["Organization"]
+    qualifiers: ["start_time", "end_time", "role", "place"]
+    examples:
+      - subject: "Alan Turing"
+        object: "National Physical Laboratory"
+        qualifier: "role=mathematician"
+  collaborated_with:
+    definition: "Connects people who collaborated intellectually, professionally, or operationally."
+    aliases: ["worked with", "collaborator", "colleague"]
+    domain: ["Person"]
+    range: ["Person"]
+    qualifiers: ["start_time", "end_time", "role", "place", "project"]
+    examples:
+      - subject: "Alan Turing"
+        object: "Joan Clarke"
+  influenced:
+    definition: "Connects an entity to a later person, concept, publication, system, event, or legacy that it influenced."
+    aliases: ["inspired", "shaped", "had influence on", "influence on"]
+    domain: ["Person", "Publication", "Concept", "MachineOrSystem", "Event"]
+    range: ["Person", "Publication", "Concept", "MachineOrSystem", "Event", "HonorOrLegacy"]
+    qualifiers: ["point_in_time", "role"]
+    examples:
+      - subject: "Alan Turing"
+        object: "computer science"
+  influenced_by:
+    definition: "Connects an entity to a prior person, publication, concept, machine, or event that influenced it."
+    aliases: ["influenced by", "drew on", "was shaped by"]
+    domain: ["Person", "Publication", "Concept", "MachineOrSystem", "Event", "HonorOrLegacy"]
+    range: ["Person", "Publication", "Concept", "MachineOrSystem", "Event"]
+    qualifiers: ["point_in_time", "role"]
+    examples:
+      - subject: "Alan Turing"
+        object: "Alonzo Church"
+  authored:
+    definition: "Connects a person or organization to a publication or archive item they authored or created."
+    aliases: ["wrote", "published", "created text", "author of"]
+    domain: ["Person", "Organization"]
+    range: ["Publication", "ArchiveItem"]
+    qualifiers: ["point_in_time", "role"]
+    examples:
+      - subject: "Alan Turing"
+        object: "Computing Machinery and Intelligence"
+        qualifier: "point_in_time=1950"
+  proposed:
+    definition: "Connects a person, organization, publication, or event to a concept or system it proposed."
+    aliases: ["introduced", "put forward", "formulated"]
+    domain: ["Person", "Organization", "Publication", "Event"]
+    range: ["Concept", "MachineOrSystem"]
+    qualifiers: ["point_in_time", "role"]
+    examples:
+      - subject: "Alan Turing"
+        object: "Turing test"
+  developed:
+    definition: "Connects a person, organization, or event to a machine, system, concept, publication, or archive item developed by it."
+    aliases: ["built", "designed", "created", "engineered"]
+    domain: ["Person", "Organization", "Event"]
+    range: ["MachineOrSystem", "Concept", "Publication", "ArchiveItem"]
+    qualifiers: ["start_time", "end_time", "point_in_time", "role", "place", "project"]
+    examples:
+      - subject: "Alan Turing"
+        object: "Automatic Computing Engine"
+  worked_on:
+    definition: "Connects a person, organization, or event to a project, concept, machine, publication, or archive item they worked on."
+    aliases: ["contributed to", "researched", "worked on"]
+    domain: ["Person", "Organization", "Event"]
+    range: ["Concept", "MachineOrSystem", "Publication", "ArchiveItem", "Event"]
+    qualifiers: ["start_time", "end_time", "role", "place", "project"]
+    examples:
+      - subject: "Alan Turing"
+        object: "Bombe"
+  participated_in:
+    definition: "Connects a person or organization to an event or project in which it participated."
+    aliases: ["took part in", "served in", "joined"]
+    domain: ["Person", "Organization"]
+    range: ["Event"]
+    qualifiers: ["start_time", "end_time", "role", "place"]
+    examples:
+      - subject: "Alan Turing"
+        object: "Bletchley Park codebreaking"
+  located_in:
+    definition: "Connects an organization, place, event, machine, archive item, or legacy to a place where it is located or took place."
+    aliases: ["in", "based in", "located at", "site"]
+    domain: ["Organization", "Place", "Event", "MachineOrSystem", "ArchiveItem", "HonorOrLegacy"]
+    range: ["Place"]
+    qualifiers: ["start_time", "end_time", "point_in_time"]
+    examples:
+      - subject: "Government Code and Cypher School"
+        object: "Bletchley Park"
+  part_of:
+    definition: "Connects an entity to a larger organization, event, collection, place, system, or concept of which it is a component."
+    aliases: ["component of", "subpart of", "within", "member of"]
+    domain: ["Organization", "Place", "Publication", "Concept", "MachineOrSystem", "Event", "ArchiveItem", "HonorOrLegacy"]
+    range: ["Organization", "Place", "Publication", "Concept", "MachineOrSystem", "Event", "ArchiveItem", "HonorOrLegacy"]
+    qualifiers: ["start_time", "end_time", "role"]
+    examples:
+      - subject: "Bletchley Park codebreaking"
+        object: "Second World War"
+  mentions:
+    definition: "Connects a source, publication, or archive item to an entity explicitly mentioned in it."
+    aliases: ["refers to", "names", "mentions"]
+    domain: ["Publication", "ArchiveItem"]
+    range: ["Person", "Organization", "Place", "Publication", "Concept", "MachineOrSystem", "Event", "ArchiveItem", "HonorOrLegacy"]
+    qualifiers: ["point_in_time", "role"]
+    examples:
+      - subject: "Turing Digital Archive item"
+        object: "Alan Turing"
+  same_as:
+    definition: "Connects two entity records judged to refer to the same real-world entity."
+    aliases: ["sameAs", "equivalent to", "identity link"]
+    domain: ["Person", "Organization", "Place", "Publication", "Concept", "MachineOrSystem", "Event", "ArchiveItem", "HonorOrLegacy"]
+    range: ["Person", "Organization", "Place", "Publication", "Concept", "MachineOrSystem", "Event", "ArchiveItem", "HonorOrLegacy"]
+    qualifiers: ["point_in_time", "role"]
+    examples:
+      - subject: "A. M. Turing"
+        object: "Alan Turing"
+  source_of:
+    definition: "Connects a publication, archive item, or organization to a fact, concept, person, system, event, or legacy for which it is a source."
+    aliases: ["evidence for", "source for", "documents"]
+    domain: ["Publication", "ArchiveItem", "Organization"]
+    range: ["Person", "Organization", "Place", "Publication", "Concept", "MachineOrSystem", "Event", "ArchiveItem", "HonorOrLegacy"]
+    qualifiers: ["point_in_time", "role"]
+    examples:
+      - subject: "Turing Digital Archive item"
+        object: "Automatic Computing Engine"
+  has_time:
+    definition: "Connects an entity or claim-like subject to a time value made explicit from source evidence or qualifiers."
+    aliases: ["date", "time", "dated"]
+    domain: ["Person", "Organization", "Place", "Publication", "Concept", "MachineOrSystem", "Event", "ArchiveItem", "HonorOrLegacy"]
+    range: ["Concept"]
+    qualifiers: ["point_in_time"]
+    examples:
+      - subject: "Computing Machinery and Intelligence"
+        object: "1950"
+  has_role:
+    definition: "Connects a person, organization, event, or claim-like node to a role concept."
+    aliases: ["role", "capacity", "served as"]
+    domain: ["Person", "Organization", "Event"]
+    range: ["Concept"]
+    qualifiers: ["start_time", "end_time", "place"]
+    examples:
+      - subject: "Alan Turing"
+        object: "mathematician"
+  related_to:
+    definition: "A weak, typed relation used only when a source explicitly states a topical relation but no more specific schema relation applies."
+    aliases: ["associated with", "connected to", "related"]
+    domain: ["Person", "Organization", "Place", "Publication", "Concept", "MachineOrSystem", "Event", "ArchiveItem", "HonorOrLegacy"]
+    range: ["Person", "Organization", "Place", "Publication", "Concept", "MachineOrSystem", "Event", "ArchiveItem", "HonorOrLegacy"]
+    qualifiers: ["point_in_time", "role", "place"]
+    examples:
+      - subject: "Alan Turing"
+        object: "morphogenesis"
