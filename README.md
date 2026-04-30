@@ -5,7 +5,7 @@
 项目目标有两条：
 
 1. 做出一条可以解释清楚的 Turing 知识图谱主线。
-2. 做出一套课程答辩可直接展示的本地 workbench 和 Neo4j 浏览路径。
+2. 做出一套课程答辩可直接展示的本地前端和 Neo4j 浏览路径。
 
 默认管线是可复现的；LLM 可按需启用。不开 LLM 时，系统也会继续执行 schema 约束、taxonomy 检索、候选保留、实体链接、事实融合和评估。
 
@@ -59,6 +59,319 @@
 - 事实层：`raw_extractions.jsonl`、`candidate_facts.jsonl`、`facts.jsonl`、`derived_facts.jsonl`
 - 实体层：`entities.jsonl`
 - 展示层：`demo_bundle.json`、`graph_snapshot.json`、`review_snapshot.json`、`graph.cypher`
+
+Schema 层当前固定定义了：
+
+- `9` 类实体类型：`Person`、`Organization`、`Place`、`Publication`、`Concept`、`MachineOrSystem`、`Event`、`ArchiveItem`、`HonorOrLegacy`
+- `20` 类关系：`born_in`、`died_in`、`educated_at`、`worked_at`、`collaborated_with`、`influenced`、`influenced_by`、`authored`、`proposed`、`developed`、`worked_on`、`participated_in`、`located_in`、`part_of`、`mentions`、`same_as`、`source_of`、`has_time`、`has_role`、`related_to`
+- `7` 类 qualifier：`start_time`、`end_time`、`point_in_time`、`role`、`place`、`project`、`cause`
+
+这些定义分别来自 [configs/schema.yml](/home/magicpjl/alan-turing-knowledge-graph/configs/schema.yml) 和 [configs/relation_constraints.yml](/home/magicpjl/alan-turing-knowledge-graph/configs/relation_constraints.yml)。
+
+## 核心数据对象
+
+项目里最重要的几个数据对象定义在 [turing_kg/models.py](/home/magicpjl/alan-turing-knowledge-graph/turing_kg/models.py)。
+
+### `SourceDoc`
+
+作用：
+
+- 统一表示一段可被抽取的文本证据。
+
+主要字段：
+
+- `id`
+- `title`
+- `text`
+- `source_type`
+- `url`
+- `retrieved_at`
+- `metadata`
+
+典型 `metadata` 内容：
+
+- `provider`
+- `content_kind`
+- `heading`
+- `snippet_kind`
+- `corpus_profile`
+
+### `Mention`
+
+作用：
+
+- 表示文本中被识别出来的一个 mention span。
+
+主要字段：
+
+- `mention_id`
+- `text`
+- `start` / `end`
+- `expected_type`
+- `sentence`
+- `source_doc`
+- `detected_by`
+- `resolved_node_id`
+- `resolution_status`
+
+### `FactCandidate`
+
+作用：
+
+- 表示一条尚未最终定稿的候选事实。
+
+主要字段：
+
+- `fact_id`
+- `subject`
+- `relation`
+- `object`
+- `subject_type`
+- `object_type`
+- `evidence_span`
+- `source_doc`
+- `confidence`
+- `provenance`
+- `subject_mention_id`
+- `object_mention_id`
+
+### `EntityLinkCandidate`
+
+作用：
+
+- 表示实体链接阶段的一个候选实体。
+
+主要字段：
+
+- `entity_id`
+- `canonical_name`
+- `type`
+- `score`
+- `matched_by`
+- `source_ids`
+- `aliases`
+- `candidate_sources`
+- `score_breakdown`
+
+## 典型数据格式示例
+
+下面这几个例子能直接对应本项目在磁盘上的真实产物格式。
+
+### `SourceDoc` 示例
+
+```json
+{
+  "id": "seed-doc-001",
+  "title": "Birth seed paragraph",
+  "text": "Alan Turing was born in Maida Vale on 1912-06-23.",
+  "source_type": "local_seed",
+  "url": "local://seed/birth",
+  "retrieved_at": "2026-04-20",
+  "metadata": {
+    "provider": "local_seed",
+    "content_kind": "seed",
+    "corpus_profile": "large"
+  }
+}
+```
+
+### `facts.jsonl` 中单条融合事实示例
+
+```json
+{
+  "fact_id": "claim_024e08fea63c0168",
+  "subject": "Alan Turing",
+  "subject_id": "ent_206133f994158017",
+  "subject_type": "Person",
+  "relation": "educated_at",
+  "object": "Princeton University",
+  "object_id": "ent_4c27e152836fd89b",
+  "object_type": "Organization",
+  "qualifiers": [],
+  "confidence": 0.7452,
+  "support_count": 1,
+  "source_docs": ["seed-doc-005"],
+  "provenance": [
+    {
+      "source_doc": "seed-doc-005",
+      "source_type": "local_seed",
+      "title": "Princeton education seed paragraph",
+      "evidence_span": "Alan Turing later studied at Princeton University."
+    }
+  ]
+}
+```
+
+### `graph_snapshot.json` 中节点与边示例
+
+```json
+{
+  "node": {
+    "id": "ent_206133f994158017",
+    "node_kind": "entity",
+    "name": "Alan Turing",
+    "type": "Person",
+    "mention_count": 91,
+    "resolution_status": "linked"
+  },
+  "edge": {
+    "id": "claim_08e6324b073379eb",
+    "edge_kind": "fact",
+    "relation": "authored",
+    "source": "ent_206133f994158017",
+    "target": "ent_477c424817a8502e",
+    "derived": false,
+    "support_count": 2,
+    "provenance_count": 2
+  }
+}
+```
+
+也就是说，前端读取的不是一份“只有实体名称”的简图，而是一份同时保留类型、支持文档数、派生状态和来源线索的结构化快照。
+
+## 关键实现类与调用链
+
+主流程入口在 [turing_kg/pipeline.py](/home/magicpjl/alan-turing-knowledge-graph/turing_kg/pipeline.py) 的 `TuringKGPipeline.run()`。
+
+调用链按顺序是：
+
+1. `build_taxonomy()`
+2. `extract()`
+3. `validate()`
+4. `link()`
+5. `fuse()`
+6. `evaluate_outputs()`
+7. `write_demo_artifacts()`
+
+每一步对应的核心实现类是：
+
+- 语料编译：`refresh_turing_corpus()` in [turing_kg/corpus.py](/home/magicpjl/alan-turing-knowledge-graph/turing_kg/corpus.py)
+- Taxonomy：`build_taxonomy()` in [turing_kg/taxonomy/builder.py](/home/magicpjl/alan-turing-knowledge-graph/turing_kg/taxonomy/builder.py)
+- 抽取：`ConstrainedExtractor` in [turing_kg/extraction/constrained_extractor.py](/home/magicpjl/alan-turing-knowledge-graph/turing_kg/extraction/constrained_extractor.py)
+- 验证：`OntologyValidator` in [turing_kg/validation/ontology_validator.py](/home/magicpjl/alan-turing-knowledge-graph/turing_kg/validation/ontology_validator.py)
+- 候选生成：`CandidateGenerator` in [turing_kg/entity_linking/candidate_generator.py](/home/magicpjl/alan-turing-knowledge-graph/turing_kg/entity_linking/candidate_generator.py)
+- 集体链接：`CollectiveLinker` in [turing_kg/entity_linking/collective_linker.py](/home/magicpjl/alan-turing-knowledge-graph/turing_kg/entity_linking/collective_linker.py)
+- 融合：`Corroborator` / `ConflictResolver`
+- 派生：`DerivedFactBuilder` / `SameAsMatcher`
+- 展示聚合：`build_demo_bundle()`、`build_graph_snapshot()`、`build_review_snapshot()` in [turing_kg/demo.py](/home/magicpjl/alan-turing-knowledge-graph/turing_kg/demo.py)
+
+## 关键技术细节
+
+### 1. Taxonomy 检索机制
+
+Taxonomy 不是只做字符串精确匹配，而是三路并行：
+
+- alias exact match
+- fuzzy alias match
+- vector retrieval
+
+其中 authority score 由 [configs/turing_taxonomy.yml](/home/magicpjl/alan-turing-knowledge-graph/configs/turing_taxonomy.yml) 中的 `authority_weights` 控制，当前权重大致是：
+
+- `wikidata = 1.0`
+- `local_seed = 0.95`
+- `turing_digital_archive = 0.88`
+- `dbpedia = 0.82`
+- `wikipedia = 0.78`
+
+### 2. 实体链接打分公式
+
+`CandidateGenerator` 会为每个候选生成 `score_breakdown`，当前核心分量是：
+
+- `alias_prior = 0.35 * alias_raw`
+- `context_similarity = 0.25 * context_raw`
+- `type_match = 0.15 * type_score`
+- `authority = 0.10 * authority_raw`
+- `document_coherence = 0.15 * coherence_raw`
+
+这里的 `document_coherence` 由 `CollectiveLinker` 在同一文档内做二次加分，也就是如果同一份文档里多个 mention 倾向于指向同一实体簇，会提高候选得分。
+
+### 3. 链接状态判定
+
+当前默认阈值来自 CLI 和 `TuringKGPipeline`：
+
+- `nil_threshold = 0.65`
+- `review_threshold = 0.80`
+- 自动 `linked` 还要求 `top_score - second_score >= 0.08`
+
+因此链接状态是三分的：
+
+- `linked`
+- `review`
+- `nil`
+
+这三态都会完整保留在 `linked_facts.jsonl` 和 `entity_linking.jsonl` 里。
+
+### 4. 融合与 provenance 结构
+
+融合后每条事实会保留：
+
+- `support_count`
+- `source_docs`
+- `provenance`
+- `fact_origin`
+- `derivation_type`
+
+因此最终图不仅有“这条边是什么”，还有“这条边来自哪些文档、哪些 span、是否是派生出来的”。
+
+### 5. Neo4j 导出结构
+
+Cypher 导出逻辑在 [turing_kg/exporter.py](/home/magicpjl/alan-turing-knowledge-graph/turing_kg/exporter.py)。
+
+导出的节点类型主要有三类：
+
+- `(:Entity)`
+- `(:Fact)`
+- `(:SourceDoc)`
+
+导出的边分两层：
+
+1. 语义层
+   - `(:Entity)-[:WORKED_AT|DEVELOPED|AUTHORED|...]->(:Entity)`
+2. 事实与证据层
+   - `(:Entity)-[:FACT_SUBJECT]->(:Fact)`
+   - `(:Fact)-[:FACT_OBJECT]->(:Entity)`
+   - `(:Fact)-[:SUPPORTED_BY]->(:SourceDoc)`
+
+也就是说，Neo4j 中既能看“实体到实体”的语义边，也能下钻到中间 `Fact` 节点和来源文档节点。
+
+### 6. 展示层 API 结构
+
+只读 demo server 在 [turing_kg/demo_server.py](/home/magicpjl/alan-turing-knowledge-graph/turing_kg/demo_server.py)，前端默认读取：
+
+- `GET /health`
+- `GET /api/demo`
+- `GET /api/review`
+- `GET /api/graph-snapshot`
+- `GET /api/report`
+
+这些 API 分别承载：
+
+- 基本输出摘要
+- 抽取 / 链接复查摘要
+- 图快照
+- 评估与报告摘要
+
+前端本身是 `React + TypeScript + Vite`，代码在 [frontend/](/home/magicpjl/alan-turing-knowledge-graph/frontend)。
+
+### 7. 双层终图的计数口径
+
+`graph_snapshot.json` 采用的是双层图统计口径：
+
+- 节点层：
+  - `entity_node_count = 60`
+  - `source_doc_node_count = 542`
+  - `node_count = 602`
+- 边层：
+  - `fact_edge_count = 91`
+  - `evidence_edge_count = 935`
+  - `edge_count = 1026`
+
+这里的 `fact_edge_count = explicit_edge_count + derived_edge_count`，当前对应：
+
+- `explicit_edge_count = 69`
+- `derived_edge_count = 22`
+
+这套口径的意义是：默认主视图仍然讲实体关系，但全量统计会把“文档如何支持实体关系”一起纳入终图，因此 README 中的 `500+` 规模指的是最终展示图，而不是只算实体主图。
 
 ## 各阶段的方法、数据来源与结果
 
@@ -131,7 +444,7 @@
 当前结果：
 
 - 81 个 taxonomy 节点，157 个 aliases。
-- 来源构成是 `local_seed 43` 和 `runtime_discovered 65`。
+- 节点来源构成是 `seed 43` 和 `runtime_discovered 38`。
 
 阶段结果：
 
@@ -366,7 +679,7 @@
 目标：
 
 - 导出 `graph.cypher`、`demo_bundle.json`、`graph_snapshot.json`、`review_snapshot.json`、`frontend_config.json`。
-- 支持本地 workbench 和 Neo4j 双路径展示。
+- 支持本地展示前端和 Neo4j 双路径展示。
 
 使用的方法：
 
@@ -393,7 +706,7 @@
 
 当前结果：
 
-- 双层终图统计是 `602 nodes / 1026 edges`。
+- 双层终图统计是 `602 nodes / 1026 edges`，其中包括 `60` 个实体节点、`542` 个文档节点、`91` 条事实边和 `935` 条证据边。
 - 默认主视角是 `Alan Turing`，同时保留全量证据图。
 - Neo4j 可直接导入，前端也可以直接吃已有输出目录。
 
