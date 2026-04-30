@@ -62,7 +62,7 @@ class CandidateGenerator:
                 "source_ids": hit.get("source_ids", {}),
                 "authority_score": float(hit.get("authority_score", 0.0)),
                 "candidate_sources": ["taxonomy"],
-                "entity_origin": "seed",
+                "entity_origin": hit.get("entity_origin", "seed"),
             }
             self._upsert(
                 candidates,
@@ -92,7 +92,7 @@ class CandidateGenerator:
             "source_ids": node.source_ids,
             "authority_score": node.authority_score,
             "candidate_sources": ["taxonomy", *sorted(node.source_ids.keys())],
-            "entity_origin": "seed",
+            "entity_origin": node.entity_origin,
         }
 
     def _context_similarity(self, context: str, row: dict[str, Any]) -> float:

@@ -15,6 +15,9 @@ env/
 
 *.log
 configs/neo4j.env
+.turing-kg-demo-server.pid
+frontend/node_modules/
+frontend/dist/
 
 outputs/
 outputs_agentic/

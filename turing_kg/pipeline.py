@@ -5,6 +5,7 @@ from typing import Any
 
 from turing_kg.agents import ArchiveReaderAgent, EvidenceCheckerAgent, LinkReviewAgent, SameAsReviewAgent
 from turing_kg.config import SchemaManager, load_taxonomy_config
+from turing_kg.corpus import corpus_summary_from_docs
 from turing_kg.demo import write_demo_artifacts
 from turing_kg.entity_linking import CandidateGenerator, CollectiveLinker, LLMReranker
 from turing_kg.entity_linking.external_resolver import ExternalEntityResolver
@@ -12,7 +13,7 @@ from turing_kg.evaluate import evaluate_outputs
 from turing_kg.exporter import export_cypher, export_entities, export_facts, write_report
 from turing_kg.extraction import ConstrainedExtractor
 from turing_kg.fusion import ConflictResolver, Corroborator, DerivedFactBuilder, SameAsMatcher
-from turing_kg.io_utils import ensure_dir, read_jsonl, write_jsonl
+from turing_kg.io_utils import ensure_dir, read_json, read_jsonl, write_json, write_jsonl
 from turing_kg.llm import llm_from_env
 from turing_kg.models import FactCandidate, SourceDoc
 from turing_kg.taxonomy import TaxonomyIndex, build_taxonomy
@@ -53,12 +54,19 @@ class TuringKGPipeline:
         ensure_dir(self.output_dir)
         self.schema = SchemaManager.from_files(self.schema_path, self.relation_constraints_path)
 
-    def build_taxonomy(self) -> tuple[TaxonomyIndex, dict[str, Any]]:
+    def build_taxonomy(
+        self,
+        *,
+        runtime_source_docs: list[SourceDoc] | None = None,
+        enable_runtime_nodes: bool = False,
+    ) -> tuple[TaxonomyIndex, dict[str, Any]]:
         return build_taxonomy(
             self.taxonomy_config_path,
             self.seed_path,
             self.output_dir,
             refresh_remote=self.refresh_remote,
+            runtime_source_docs=runtime_source_docs,
+            enable_runtime_nodes=enable_runtime_nodes,
         )
 
     def extract(self, docs: list[SourceDoc], taxonomy: TaxonomyIndex) -> tuple[list[FactCandidate], list[dict[str, Any]]]:
@@ -169,20 +177,24 @@ class TuringKGPipeline:
             "derived_entities": derived_entities,
         }
 
-    def run(self, input_path: str | Path = "data/source_docs.jsonl") -> dict[str, Any]:
-        taxonomy, taxonomy_report = self.build_taxonomy()
-        docs = read_source_docs(input_path)
-        raw_facts, _ = self.extract(docs, taxonomy)
-        candidate_facts, rejected_facts = self.validate(raw_facts, taxonomy)
-        self.maybe_agentic_review(candidate_facts)
-        linked_facts, entities, proposals = self.link(candidate_facts, taxonomy)
-        fused_facts, entities, derived_facts, fusion_artifacts = self.fuse(linked_facts, entities)
+    def bundle_from_disk(self, *, metrics: dict[str, Any] | None = None) -> dict[str, Any]:
+        taxonomy_report = read_json(self.output_dir / "taxonomy_report.json", default={}) or {}
+        raw_facts = read_jsonl(self.output_dir / "raw_extractions.jsonl")
+        candidate_facts = read_jsonl(self.output_dir / "candidate_facts.jsonl")
+        rejected_facts = read_jsonl(self.output_dir / "rejected_facts.jsonl")
+        entities = read_jsonl(self.output_dir / "entities.jsonl")
+        fused_facts = read_jsonl(self.output_dir / "facts.jsonl")
+        derived_facts = read_jsonl(self.output_dir / "derived_facts.jsonl")
+        sameas_candidates = read_jsonl(self.output_dir / "sameas_candidates.jsonl")
+        conflicts = read_jsonl(self.output_dir / "conflicts.jsonl")
+        taxonomy_proposals = read_jsonl(self.output_dir / "taxonomy_proposals.jsonl")
+
         export_entities(self.output_dir / "entities.jsonl", entities)
         export_facts(self.output_dir / "facts.jsonl", fused_facts)
         export_facts(self.output_dir / "derived_facts.jsonl", derived_facts)
-        export_facts(self.output_dir / "candidate_facts.jsonl", [fact.to_dict() for fact in candidate_facts])
         export_cypher(self.output_dir / "graph.cypher", entities, [*fused_facts, *derived_facts])
-        metrics = evaluate_outputs(self.output_dir)
+
+        metrics = metrics or evaluate_outputs(self.output_dir)
         write_report(
             self.output_dir / "report.md",
             taxonomy_report=taxonomy_report,
@@ -192,8 +204,8 @@ class TuringKGPipeline:
             entity_count=len(entities),
             fused_count=len(fused_facts),
             derived_count=len(derived_facts),
-            sameas_count=len(fusion_artifacts["sameas_candidates"]),
-            conflict_count=len(fusion_artifacts["conflicts"]),
+            sameas_count=len(sameas_candidates),
+            conflict_count=len(conflicts),
             metrics=metrics,
             agentic_review_enabled=self.agentic_review,
         )
@@ -206,9 +218,33 @@ class TuringKGPipeline:
             "entity_count": len(entities),
             "fused_count": len(fused_facts),
             "derived_count": len(derived_facts),
-            "taxonomy_proposal_count": len(proposals),
+            "taxonomy_proposal_count": len(taxonomy_proposals),
             "metrics": metrics,
         }
+
+    def run(self, input_path: str | Path = "data/source_docs.jsonl") -> dict[str, Any]:
+        docs = read_source_docs(input_path)
+        write_jsonl(self.output_dir / "source_docs.jsonl", docs)
+        input_summary = read_json(Path(input_path).with_suffix(".summary.json"), default=None)
+        if input_summary:
+            write_json(self.output_dir / "corpus_summary.json", input_summary)
+        corpus_summary = input_summary or corpus_summary_from_docs(docs)
+        profile = str(corpus_summary.get("profile") or "")
+        taxonomy, _taxonomy_report = self.build_taxonomy(
+            runtime_source_docs=docs,
+            enable_runtime_nodes=profile == "large",
+        )
+        raw_facts, _ = self.extract(docs, taxonomy)
+        candidate_facts, _rejected_facts = self.validate(raw_facts, taxonomy)
+        self.maybe_agentic_review(candidate_facts)
+        linked_facts, entities, _proposals = self.link(candidate_facts, taxonomy)
+        fused_facts, entities, derived_facts, _fusion_artifacts = self.fuse(linked_facts, entities)
+        export_entities(self.output_dir / "entities.jsonl", entities)
+        export_facts(self.output_dir / "facts.jsonl", fused_facts)
+        export_facts(self.output_dir / "derived_facts.jsonl", derived_facts)
+        export_facts(self.output_dir / "candidate_facts.jsonl", [fact.to_dict() for fact in candidate_facts])
+        metrics = evaluate_outputs(self.output_dir)
+        return self.bundle_from_disk(metrics=metrics)
 
 
 def load_taxonomy_from_outputs(output_dir: str | Path = "outputs") -> TaxonomyIndex:

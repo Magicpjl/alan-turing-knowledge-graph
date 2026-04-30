@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from typing import Any
 
@@ -89,11 +90,17 @@ class CollectiveLinker:
             return
         candidate_counts: Counter[str] = Counter()
         for entry in entries:
+            seen_clusters: set[str] = set()
             for candidate in entry.get("_candidates", []):
-                candidate_counts[candidate.entity_id] += 1
+                cluster_key = self._candidate_cluster_key(candidate)
+                if cluster_key in seen_clusters:
+                    continue
+                seen_clusters.add(cluster_key)
+                candidate_counts[cluster_key] += 1
         for entry in entries:
             for candidate in entry.get("_candidates", []):
-                raw = max(0.0, (candidate_counts[candidate.entity_id] - 1) / max(len(entries) - 1, 1))
+                cluster_key = self._candidate_cluster_key(candidate)
+                raw = max(0.0, (candidate_counts[cluster_key] - 1) / max(len(entries) - 1, 1))
                 candidate.score_breakdown["document_coherence"] = round(0.15 * raw, 4)
                 candidate.recalculate_score()
 
@@ -105,8 +112,8 @@ class CollectiveLinker:
             expected_type=entry["expected_type"],
             relation=entry["relation"],
         )[: self.top_k]
-        top = reranked[0] if reranked else None
-        second_score = reranked[1].score if len(reranked) > 1 else 0.0
+        top_cluster, second_score = self._top_cluster_decision(reranked)
+        top = top_cluster["top_candidate"] if top_cluster else None
         gap = round((top.score - second_score), 4) if top else 0.0
         status = self._link_status(top, second_score)
         final_link = top.to_dict() if top and status in {"linked", "review"} else None
@@ -126,6 +133,93 @@ class CollectiveLinker:
         entry.pop("_candidates", None)
         entry.pop("context", None)
         entry.pop("relation", None)
+
+    def _top_cluster_decision(
+        self,
+        candidates: list[EntityLinkCandidate],
+    ) -> tuple[dict[str, Any] | None, float]:
+        clusters: dict[str, dict[str, Any]] = {}
+        for candidate in candidates:
+            cluster_key = self._candidate_cluster_key(candidate)
+            cluster = clusters.setdefault(
+                cluster_key,
+                {
+                    "cluster_key": cluster_key,
+                    "top_candidate": candidate,
+                    "score": candidate.score,
+                },
+            )
+            if candidate.score > cluster["score"]:
+                cluster["top_candidate"] = candidate
+                cluster["score"] = candidate.score
+        if not clusters:
+            return None, 0.0
+        ranked_clusters = sorted(
+            clusters.values(),
+            key=lambda item: (
+                -float(item["score"]),
+                str(item["top_candidate"].canonical_name),
+                str(item["cluster_key"]),
+            ),
+        )
+        top_cluster = ranked_clusters[0]
+        second_score = float(ranked_clusters[1]["score"]) if len(ranked_clusters) > 1 else 0.0
+        return top_cluster, second_score
+
+    def _candidate_cluster_key(self, candidate: EntityLinkCandidate) -> str:
+        return self._cluster_key_from_parts(
+            candidate.type,
+            candidate.canonical_name,
+            candidate.aliases,
+            candidate.source_ids,
+        )
+
+    def _candidate_cluster_key_from_row(self, row: dict[str, Any]) -> str:
+        return self._cluster_key_from_parts(
+            str(row.get("type", "")),
+            str(row.get("canonical_name", "")),
+            list(row.get("aliases", [])),
+            dict(row.get("source_ids", {})),
+        )
+
+    def _cluster_key_from_parts(
+        self,
+        entity_type: str,
+        canonical_name: str,
+        aliases: list[str],
+        source_ids: dict[str, str],
+    ) -> str:
+        authority_key = self._candidate_authority_key(source_ids)
+        if authority_key:
+            return f"{entity_type}|authority|{authority_key}"
+        name_keys = {
+            key
+            for key in (
+                self._normalized_cluster_name(canonical_name, entity_type),
+                *[self._normalized_cluster_name(alias, entity_type) for alias in aliases],
+            )
+            if key
+        }
+        cluster_name = min(name_keys) if name_keys else normalize_name(canonical_name)
+        return f"{entity_type}|name|{cluster_name}"
+
+    def _candidate_authority_key(self, source_ids: dict[str, str]) -> str:
+        for source_name in ("wikidata", "wikipedia", "wikipedia_url", "dbpedia", "turing_digital_archive"):
+            value = str(source_ids.get(source_name, "")).strip()
+            if value:
+                return f"{source_name}:{normalize_name(value)}"
+        return ""
+
+    def _normalized_cluster_name(self, value: str, candidate_type: str) -> str:
+        normalized = normalize_name(value)
+        normalized = re.sub(r"^the\s+", "", normalized)
+        normalized = normalized.replace(" centre", " center")
+        if candidate_type == "Organization":
+            if normalized.endswith(" university") and " of " not in normalized:
+                prefix = normalized[: -len(" university")].strip()
+                if prefix:
+                    normalized = f"university of {prefix}"
+        return normalized
 
     def _link_status(self, top: EntityLinkCandidate | None, second_score: float) -> str:
         if not top or top.score < self.nil_threshold:
@@ -247,6 +341,32 @@ class CollectiveLinker:
                     entity["link_confidence_max"] = max(entity["link_confidence_max"], link.get("confidence", 0.0))
                     if link_status == "linked" or entity["resolution_status"] != "linked":
                         entity["resolution_status"] = link_status
+                    final_cluster_key = self._candidate_cluster_key_from_row(final)
+                    for candidate in link.get("top_k_candidates", []):
+                        candidate_entity_id = candidate.get("entity_id")
+                        if not candidate_entity_id or candidate_entity_id == entity_id:
+                            continue
+                        if self._candidate_cluster_key_from_row(candidate) != final_cluster_key:
+                            continue
+                        shadow = entities.setdefault(
+                            candidate_entity_id,
+                            {
+                                "entity_id": candidate_entity_id,
+                                "canonical_name": candidate.get("canonical_name", candidate_entity_id),
+                                "type": candidate.get("type", final["type"]),
+                                "aliases": set(candidate.get("aliases", []) or [candidate.get("canonical_name", candidate_entity_id)]),
+                                "source_ids": dict(candidate.get("source_ids", {})),
+                                "mentions": [],
+                                "link_confidence_max": 0.0,
+                                "entity_origin": candidate.get("entity_origin", final.get("entity_origin", "seed")),
+                                "resolution_status": "cluster_alias",
+                            },
+                        )
+                        shadow["aliases"].update(candidate.get("aliases", []))
+                        if candidate.get("canonical_name"):
+                            shadow["aliases"].add(candidate["canonical_name"])
+                        shadow["source_ids"].update(candidate.get("source_ids", {}))
+                        shadow["link_confidence_max"] = max(shadow["link_confidence_max"], link.get("confidence", 0.0))
                 else:
                     entity = entities.setdefault(
                         entity_id,

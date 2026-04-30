@@ -1,0 +1,55 @@
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aura-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(18px, 14px, 0) scale(1.06);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.brand-block,
+.rail-panel,
+.hero-card,
+.section-card,
+.state-card {
+  animation: rise-in 520ms ease both;
+}
+
+.page-aura--one {
+  animation: aura-drift 18s ease-in-out infinite;
+}
+
+.page-aura--two {
+  animation: aura-drift 22s ease-in-out infinite reverse;
+}
+
+.primary-button,
+.ghost-button,
+.stage-pill,
+.filter-chip,
+.segment-button,
+.graph-inline-button {
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}

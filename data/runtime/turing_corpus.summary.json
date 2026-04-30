@@ -1,0 +1,808 @@
+{
+  "allowed_domains": [
+    "awards.acm.org",
+    "bletchleypark.org.uk",
+    "britannica.com",
+    "computerhistory.org",
+    "en.wikipedia.org",
+    "kings.cam.ac.uk",
+    "manchester.ac.uk",
+    "npl.co.uk",
+    "turingarchive.kings.cam.ac.uk"
+  ],
+  "content_kind_counts": [
+    {
+      "content_kind": "seed",
+      "count": 23
+    },
+    {
+      "content_kind": "wikipedia",
+      "count": 15
+    }
+  ],
+  "doc_count": 38,
+  "failure_count": 84,
+  "failures": [
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Alan Turing",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Joan Clarke",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Alonzo Church",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Max Newman",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Dilly Knox",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Tommy Flowers",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "William Tutte",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "I. J. Good",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Robin Gandy",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Christopher Strachey",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Claude Shannon",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "John von Neumann",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Emil Post",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Kurt Gödel",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "David Gawen Champernowne",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Hugh Alexander",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Ada Lovelace",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Bletchley Park",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Government Code and Cypher School",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "GCHQ",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "National Physical Laboratory (United Kingdom)",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "University of Manchester",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "King's College, Cambridge",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out.",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Princeton University",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Sherborne School",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Cambridge",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Manchester",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Wilmslow",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Hut 8",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out.",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Turing machine",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Universal Turing machine",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Church–Turing thesis",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Lambda calculus",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Computability theory",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Turing completeness",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out.",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Oracle machine",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Turing test",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Imitation game",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Artificial intelligence",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "On Computable Numbers, with an Application to the Entscheidungsproblem",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Computing Machinery and Intelligence",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Intelligent Machinery",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "The Chemical Basis of Morphogenesis",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out.",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Reaction–diffusion system",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Automatic Computing Engine",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Pilot ACE",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out.",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Manchester Mark 1",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Colossus computer",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Bombe",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Enigma machine",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Banburismus",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "Wikipedia page not found for Delilah (cipher machine)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Delilah (cipher machine)",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Turing Award",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Alan Turing law",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "provider": "wikipedia",
+      "reason": "HTTPSConnectionPool(host='en.wikipedia.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Alan Turing Institute",
+      "url": ""
+    },
+    {
+      "content_kind": "html",
+      "provider": "official_page",
+      "reason": "HTTPSConnectionPool(host='awards.acm.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "ACM A.M. Turing Award",
+      "url": "https://awards.acm.org/turing"
+    },
+    {
+      "content_kind": "html",
+      "provider": "official_page",
+      "reason": "HTTPSConnectionPool(host='www.npl.co.uk', port=443): Read timed out. (read timeout=30)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL: Alan Turing and ACE",
+      "url": "https://www.npl.co.uk/about-us/history/famous/alan-turing"
+    },
+    {
+      "content_kind": "html",
+      "provider": "official_page",
+      "reason": "HTTPSConnectionPool(host='www.npl.co.uk', port=443): Read timed out. (read timeout=30)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL: Pilot ACE",
+      "url": "https://www.npl.co.uk/news/alan-turing-npls-pilot-ace-new-50-note"
+    },
+    {
+      "content_kind": "html",
+      "provider": "official_page",
+      "reason": "HTTPSConnectionPool(host='www.manchester.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "University of Manchester: Heritage Heroes",
+      "url": "https://www.manchester.ac.uk/about/heritage-and-history/heritage-heroes/alan-turing/"
+    },
+    {
+      "content_kind": "html",
+      "provider": "official_page",
+      "reason": "HTTPSConnectionPool(host='www.manchester.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "University of Manchester: Turing Test 75th Anniversary",
+      "url": "https://www.manchester.ac.uk/about/news/turing-test-university-of-manchester-75-anniversary/"
+    },
+    {
+      "content_kind": "html",
+      "provider": "official_page",
+      "reason": "HTTPSConnectionPool(host='www.bletchleypark.org.uk', port=443): Read timed out. (read timeout=30)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Bletchley Park: 10 Things to Know About Alan Turing",
+      "url": "https://www.bletchleypark.org.uk/our-story/10-things-to-know-about-alan-turing/"
+    },
+    {
+      "content_kind": "html",
+      "provider": "official_page",
+      "reason": "HTTPSConnectionPool(host='www.bletchleypark.org.uk', port=443): Read timed out. (read timeout=30)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Bletchley Park: Who Were the Codebreakers?",
+      "url": "https://www.bletchleypark.org.uk/our-story/who-were-the-codebreakers/"
+    },
+    {
+      "content_kind": "html",
+      "provider": "official_page",
+      "reason": "HTTPSConnectionPool(host='www.kings.cam.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "King's College: Alan Mathison Turing",
+      "url": "https://www.kings.cam.ac.uk/alan-mathison-turing-1912-54"
+    },
+    {
+      "content_kind": "html",
+      "provider": "official_page",
+      "reason": "HTTPSConnectionPool(host='turingarchive.kings.cam.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Publications, Lectures and Talks",
+      "url": "https://turingarchive.kings.cam.ac.uk/publications-lectures-and-talks-amtb"
+    },
+    {
+      "content_kind": "html",
+      "provider": "archive_page",
+      "reason": "HTTPSConnectionPool(host='turingarchive.kings.cam.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive",
+      "url": "https://turingarchive.kings.cam.ac.uk/"
+    },
+    {
+      "content_kind": "html",
+      "provider": "archive_page",
+      "reason": "HTTPSConnectionPool(host='turingarchive.kings.cam.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: About Alan Turing",
+      "url": "https://turingarchive.kings.cam.ac.uk/about-alan-turing"
+    },
+    {
+      "content_kind": "html",
+      "provider": "archive_page",
+      "reason": "HTTPSConnectionPool(host='turingarchive.kings.cam.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: About the Archive",
+      "url": "https://turingarchive.kings.cam.ac.uk/about-the-archive"
+    },
+    {
+      "content_kind": "html",
+      "provider": "archive_page",
+      "reason": "HTTPSConnectionPool(host='turingarchive.kings.cam.ac.uk', port=443): Read timed out. (read timeout=30)",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Working Papers",
+      "url": "https://turingarchive.kings.cam.ac.uk/computer-design-and-intelligence"
+    },
+    {
+      "content_kind": "html",
+      "provider": "reference_page",
+      "reason": "HTTPSConnectionPool(host='www.britannica.com', port=443): Read timed out. (read timeout=30)",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Alan Turing",
+      "url": "https://www.britannica.com/biography/Alan-Turing"
+    },
+    {
+      "content_kind": "html",
+      "provider": "reference_page",
+      "reason": "HTTPSConnectionPool(host='www.britannica.com', port=443): Read timed out.",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Turing Machine",
+      "url": "https://www.britannica.com/technology/Turing-machine"
+    },
+    {
+      "content_kind": "html",
+      "provider": "reference_page",
+      "reason": "HTTPSConnectionPool(host='www.computerhistory.org', port=443): Read timed out.",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Computer History Museum: Alan Turing",
+      "url": "https://www.computerhistory.org/revolution/birth-of-the-computer/4/96/379"
+    },
+    {
+      "content_kind": "html",
+      "provider": "reference_page",
+      "reason": "HTTPSConnectionPool(host='www.computerhistory.org', port=443): Read timed out. (read timeout=30)",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Computer History Museum: Bletchley and Colossus",
+      "url": "https://www.computerhistory.org/collections/catalog/102653986"
+    },
+    {
+      "content_kind": "pdf",
+      "provider": "official_pdf",
+      "reason": "HTTPSConnectionPool(host='www.npl.co.uk', port=443): Read timed out. (read timeout=45)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL: ACE Proposal",
+      "url": "https://www.npl.co.uk/getattachment/about-us/history/famous/AlanTuring/ACE%20Proposal.pdf?lang=en-GB"
+    },
+    {
+      "content_kind": "pdf",
+      "provider": "official_pdf",
+      "reason": "HTTPSConnectionPool(host='www.npl.co.uk', port=443): Read timed out. (read timeout=45)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL: Intelligent Machinery",
+      "url": "https://www.npl.co.uk/getattachment/about-us/history/famous/AlanTuring/Intelligent-Machinery-A-Heretical-Theory-by-A-M-Turing.pdf?lang=en-GB"
+    },
+    {
+      "content_kind": "pdf",
+      "provider": "official_pdf",
+      "reason": "HTTPSConnectionPool(host='www.npl.co.uk', port=443): Read timed out. (read timeout=45)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL: Progress Report on the ACE",
+      "url": "https://www.npl.co.uk/getattachment/about-us/history/famous/AlanTuring/AMT-B-6-Progress-report-on-the-ACE-4.2.47.pdf?lang=en-GB"
+    },
+    {
+      "content_kind": "pdf",
+      "provider": "official_pdf",
+      "reason": "HTTPSConnectionPool(host='www.npl.co.uk', port=443): Read timed out. (read timeout=45)",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL: Newspaper Reports on the ACE Machine",
+      "url": "https://www.npl.co.uk/getattachment/about-us/history/famous/AlanTuring/Newspaper-reports-on-the-ACE-machine-(1948-1950).pdf?lang=en-GB"
+    },
+    {
+      "content_kind": "pdf",
+      "provider": "official_pdf",
+      "reason": "HTTPSConnectionPool(host='resource.npl.co.uk', port=443): Max retries exceeded with url: /history/history_of_npl.pdf (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)')))",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL: History of NPL",
+      "url": "https://resource.npl.co.uk/history/history_of_npl.pdf"
+    },
+    {
+      "content_kind": "pdf",
+      "provider": "official_pdf",
+      "reason": "HTTPSConnectionPool(host='curation.cs.manchester.ac.uk', port=443): Max retries exceeded with url: /computer50/www.computer50.org/kgill/mark1/manual.pdf (Caused by NameResolutionError(\"HTTPSConnection(host='curation.cs.manchester.ac.uk', port=443): Failed to resolve 'curation.cs.manchester.ac.uk' ([Errno -5] No address associated with hostname)\"))",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Manchester: Mark 1 Manual",
+      "url": "http://curation.cs.manchester.ac.uk/computer50/www.computer50.org/kgill/mark1/manual.pdf"
+    },
+    {
+      "content_kind": "pdf",
+      "provider": "archive_pdf",
+      "reason": "HTTPSConnectionPool(host='mediadepot.kings.cam.ac.uk', port=443): Read timed out. (read timeout=45)",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Archive: On Computable Numbers",
+      "url": "https://mediadepot.kings.cam.ac.uk/web/ems/amp/amts/AMT-A-36.pdf"
+    },
+    {
+      "content_kind": "pdf",
+      "provider": "archive_pdf",
+      "reason": "HTTPSConnectionPool(host='mediadepot.kings.cam.ac.uk', port=443): Read timed out. (read timeout=45)",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Archive: Computing Machinery and Intelligence",
+      "url": "https://mediadepot.kings.cam.ac.uk/web/ems/amp/amts/AMT-B-32.pdf"
+    },
+    {
+      "content_kind": "pdf",
+      "provider": "reference_pdf",
+      "reason": "404 Client Error: The requested content does not exist. for url: https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-6-pdf/k-6-u219-Computing_Machinery_and_Intelligence.pdf",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "CHM: Computing Machinery and Intelligence",
+      "url": "https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-6-pdf/k-6-u219-Computing_Machinery_and_Intelligence.pdf"
+    },
+    {
+      "content_kind": "pdf",
+      "provider": "reference_pdf",
+      "reason": "404 Client Error: The requested content does not exist. for url: https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-6-pdf/k-6-u225-Ferranti_Mark_I_Manual.pdf",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "CHM: Ferranti Mark I Manual",
+      "url": "https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-6-pdf/k-6-u225-Ferranti_Mark_I_Manual.pdf"
+    },
+    {
+      "content_kind": "pdf",
+      "provider": "reference_pdf",
+      "reason": "404 Client Error: The requested content does not exist. for url: https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-6-pdf/k-6-u226-Programmers_Handbook_for_Manchester_Electronic_Computer.pdf",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "CHM: Programmer's Handbook for Manchester Electronic Computer",
+      "url": "https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-6-pdf/k-6-u226-Programmers_Handbook_for_Manchester_Electronic_Computer.pdf"
+    },
+    {
+      "content_kind": "pdf",
+      "provider": "reference_pdf",
+      "reason": "404 Client Error: The requested content does not exist. for url: https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-6-pdf/k-6-u215-Lecture_to_London_Mathematical_Society_on_27_Feb_1947.pdf",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "CHM: Turing's ACE Lecture Notes",
+      "url": "https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-6-pdf/k-6-u215-Lecture_to_London_Mathematical_Society_on_27_Feb_1947.pdf"
+    }
+  ],
+  "generated_at": "2026-04-28T11:19:19.403448+00:00",
+  "output_path": "data/runtime/turing_corpus.jsonl",
+  "profile": "large",
+  "provider_counts": [
+    {
+      "count": 23,
+      "provider": "local_seed"
+    },
+    {
+      "count": 15,
+      "provider": "wikipedia"
+    }
+  ],
+  "remote_doc_count": 15,
+  "seed_only": false,
+  "source_type_counts": [
+    {
+      "count": 23,
+      "source_type": "local_seed"
+    },
+    {
+      "count": 15,
+      "source_type": "wikipedia"
+    }
+  ]
+}

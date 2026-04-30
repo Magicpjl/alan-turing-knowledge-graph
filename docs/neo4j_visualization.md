@@ -1,17 +1,32 @@
-# Neo4j 与答辩展示页
+# Workbench 与 Neo4j 可视化
 
-当前展示层不再只是一个裸 Neovis 查询页，而是一个“答辩仪表盘 + 图谱浏览器”单页前端。
+当前默认展示路径已经从单独的 `visualization/neovis/` 切到本地 workbench：
 
-## 1. 页面读什么
+- `frontend/`
+  React + TypeScript + Vite 前端，负责四阶段答辩界面
+- `python3 -m turing_kg.cli serve-demo`
+  Python 只读服务，托管 `frontend/dist` 与 `/api/*`
+- `graph_snapshot.json`
+  主图谱视图的数据来源，不依赖 Neo4j 才能渲染
+- `review_snapshot.json`
+  抽取、链接、sameAs、NIL、unresolved 的聚合视图
 
-展示页默认从当前输出目录读取两份文件：
+Neo4j 现在是附加浏览能力，而不是页面能否打开的必要条件。
+
+## 1. 展示层读什么
+
+默认 workbench 主要消费以下输出文件：
 
 - `demo_bundle.json`
-  结构化汇总指标、CQ 覆盖、样例事实、sameAs、NIL 和未解析 mention。
+  答辩概览、样例事实、CQ coverage、关键指标
+- `graph_snapshot.json`
+  图谱 pane 的节点/边快照
+- `review_snapshot.json`
+  mention / linking / sameAs / NIL 的 review 数据
 - `frontend_config.json`
-  Neo4j Browser URL、Bolt URL、默认用户名/密码，以及当前输出目录标签。
+  Neo4j Browser/Bolt 地址、默认账号、输出目录标签
 
-这两份文件都放在 `OUT_DIR/` 下。`python3 -m turing_kg.cli run` 会生成默认版本，`bash scripts/run_full_stack.sh` 会进一步把实际端口写进 `frontend_config.json`。
+这些文件都位于 `OUT_DIR/` 下。`python3 -m turing_kg.cli run` 或 `bundle` 会生成默认版本，`bash scripts/run_full_stack.sh` 会进一步把实际端口写进 `frontend_config.json`。
 
 ## 2. 推荐启动方式
 
@@ -22,18 +37,29 @@ bash scripts/run_full_stack.sh
 脚本会自动完成：
 
 1. 运行 KG pipeline
-2. 生成 `evaluation.json`、`relation_coverage.json`、`demo_bundle.json`
-3. 导入 `graph.cypher` 到 Neo4j
-4. 启动展示页容器
-5. 打印 Neo4j Browser、Bolt、展示页的实际地址
+2. 生成 `evaluation.json`、`relation_coverage.json`
+3. 写出 `demo_bundle.json`、`graph_snapshot.json`、`review_snapshot.json`
+4. 构建 `frontend/`
+5. 启动 `serve-demo` 到 `http://localhost:8080`
+6. 如果 Docker 可用，再导入 `graph.cypher` 并打印 Neo4j 地址
 
-脚本默认会复用 `.venv-turing-kg` 里的现成依赖。只有缺少 `PyYAML`、`requests` 时才会尝试安装 `requirements.txt`。如果你已经准备好虚拟环境，或者当前机器不能联网，可以加：
+如果 Docker 不可用，脚本仍然会把 workbench 起起来，只是 Neo4j Browser 入口不可用。
+
+如果默认端口 `8080`、`7474`、`7687` 被占用，脚本会自动改用空闲端口，并把实际端口打印出来。
+
+如果要先做一次更厚的图灵语料构建，再在那份固定输出上持续改前端，推荐这样用：
 
 ```bash
-INSTALL_DEPS=0 VENV_DIR=.venv-turing-kg bash scripts/run_full_stack.sh
+bash scripts/run_full_stack.sh --corpus-profile large
 ```
 
-如果默认端口 `7474`、`7687`、`8080` 被占用，脚本会自动选空闲端口，并把它们写入 `frontend_config.json`。
+然后后续复用已有输出：
+
+```bash
+bash scripts/run_full_stack.sh --reuse-output outputs_20260427_local_refresh --skip-tests --skip-neo4j
+```
+
+`--reuse-output` 会直接复用现有 `OUT_DIR/`，跳过远程语料刷新和 KG pipeline，只更新 demo 产物、重建前端并启动 workbench。
 
 ## 3. 手工启动
 
@@ -44,51 +70,70 @@ python3 -m turing_kg.cli run --input data/source_docs.jsonl --output-dir outputs
 python3 -m turing_kg.cli evaluate --output-dir outputs
 ```
 
-再起 Neo4j 和展示页：
+构建前端并启动本地服务：
+
+```bash
+npm --prefix frontend install
+npm --prefix frontend run build
+python3 -m turing_kg.cli serve-demo --output-dir outputs --host 127.0.0.1 --port 8080
+```
+
+可选地，再把图导入 Neo4j：
 
 ```bash
 bash scripts/neo4j_import.sh outputs/graph.cypher
-docker compose -f docker-compose.neo4j.yml --profile visualization up -d neovis
 ```
 
 打开：
 
 ```text
+Workbench:     http://localhost:8080
 Neo4j Browser: http://localhost:7474
-Dashboard:     http://localhost:8080
 ```
 
-## 4. 页面里有什么
+## 4. API 约定
 
-- 顶部概览：输出目录、关键指标、链路摘要
-- 系统主链路：表示、分类体系、抽取、链接、融合、派生、评测、展示
-- 质量与覆盖：CQ 补全前后对比、gold 指标、sameAs / NIL / unresolved 分析
-- 事实样例：显式事实与派生事实分开展示
-- 图谱浏览：预设 Cypher 查询 + 自定义查询输入框
+`serve-demo` 暴露以下只读端点：
 
-## 5. Neo4j 不可用时会怎样
+- `GET /health`
+- `GET /api/demo`
+  返回 `demo_bundle.json`、`frontend_config.json`、输出目录标签和 Neo4j URL
+- `GET /api/review`
+  返回 review snapshot：link status、sameAs、NIL、unresolved、代表性 linked facts
+- `GET /api/graph-snapshot`
+  返回图谱 pane 需要的节点/边 JSON
+- `GET /api/report`
+  返回 report excerpt、关键指标、预设答辩查询和结论摘要
+
+v1 没有任何 `POST` 写接口。展示层只消费现有输出，不会在页面里重新跑 pipeline。
+
+## 5. 页面里有什么
+
+workbench 分成四个阶段：
+
+1. `语料与范围`
+   输出目录、taxonomy/source 概况、artifact 健康状态、主链路说明
+2. `抽取与链接`
+   mentions、unresolved、linked/review/nil 分布、sameAs 与 top-k candidate
+3. `图谱与证据`
+   `@antv/g6` 渲染的 JSON graph snapshot，支持类型/关系/显式-派生过滤与 Neo4j Browser 跳转
+4. `结果与质量`
+   CQ coverage、precision/F1、显式/派生事实样例、report excerpt、答辩用结论
+
+## 6. Neo4j 不可用时会怎样
 
 页面不会白屏。
 
-- 静态内容仍然可看：指标卡、CQ 覆盖、样例事实、误差分析都来自 `demo_bundle.json`
-- 图谱区会显示连接失败信息
-- 你可以在页面里手工修改 Bolt URL、用户名、密码后重新渲染
+- 前 3 个非 Neo4j 区域仍然完整可看
+- 图谱 pane 继续使用 `graph_snapshot.json` 正常渲染
+- “打开 Neo4j Browser” 只是额外入口；没起 Neo4j 时不影响本地 workbench
 
-## 6. 常用答辩查询
+## 7. Legacy Neovis
 
-页面内置以下预设查询：
+旧的 `visualization/neovis/` 与 `docker-compose.neo4j.yml` 里的 `neovis` 服务仍然保留，便于对比或回退：
 
-- 核心人物与生平
-- 战争与机器系统
-- 融合与 sameAs
-- 派生事实
-- 来源证据
-
-如果要手工查全图：
-
-```cypher
-MATCH p=(s:Entity)-[r]->(o:Entity)
-WHERE NOT type(r) IN ['FACT_SUBJECT', 'FACT_OBJECT', 'SUPPORTED_BY']
-RETURN p
-LIMIT 80;
+```bash
+docker compose -f docker-compose.neo4j.yml --profile visualization up -d neovis
 ```
+
+但它已经不是默认展示路径。默认路径是 `serve-demo` 提供的本地 workbench。

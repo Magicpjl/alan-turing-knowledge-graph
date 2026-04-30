@@ -1,0 +1,122 @@
+{
+  "allowed_domains": [
+    "awards.acm.org",
+    "bletchleypark.org.uk",
+    "britannica.com",
+    "computerhistory.org",
+    "en.wikipedia.org",
+    "kings.cam.ac.uk",
+    "manchester.ac.uk",
+    "npl.co.uk",
+    "turingarchive.kings.cam.ac.uk"
+  ],
+  "content_kind_counts": [
+    {
+      "content_kind": "wikipedia",
+      "count": 141
+    },
+    {
+      "content_kind": "html",
+      "count": 36
+    },
+    {
+      "content_kind": "seed",
+      "count": 23
+    }
+  ],
+  "discovered_page_count": 0,
+  "doc_count": 200,
+  "failure_count": 4,
+  "failures": [
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "filtered_or_empty",
+      "source_type": "wikipedia",
+      "status": "skipped",
+      "title": "Hugh Alexander",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "Wikipedia page not found for Intelligent Machinery",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Intelligent Machinery",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "Wikipedia page not found for Delilah (cipher machine)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Delilah (cipher machine)",
+      "url": ""
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "official_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "University of Manchester: Heritage Heroes",
+      "url": "https://www.manchester.ac.uk/about/heritage-and-history/heritage-heroes/alan-turing/"
+    }
+  ],
+  "generated_at": "2026-04-30T03:20:34.495639+00:00",
+  "output_path": "data/runtime/turing_corpus_large_current_env_v3.jsonl",
+  "profile": "large",
+  "provider_counts": [
+    {
+      "count": 141,
+      "provider": "wikipedia"
+    },
+    {
+      "count": 23,
+      "provider": "local_seed"
+    },
+    {
+      "count": 19,
+      "provider": "official_page"
+    },
+    {
+      "count": 11,
+      "provider": "reference_page"
+    },
+    {
+      "count": 6,
+      "provider": "archive_page"
+    }
+  ],
+  "remote_doc_count": 178,
+  "seed_only": false,
+  "skipped_page_count": 1,
+  "source_type_counts": [
+    {
+      "count": 141,
+      "source_type": "wikipedia"
+    },
+    {
+      "count": 23,
+      "source_type": "local_seed"
+    },
+    {
+      "count": 19,
+      "source_type": "official_page"
+    },
+    {
+      "count": 11,
+      "source_type": "reference_page"
+    },
+    {
+      "count": 6,
+      "source_type": "archive_page"
+    }
+  ]
+}

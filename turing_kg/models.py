@@ -16,6 +16,9 @@ class SourceDoc:
     retrieved_at: str | None = None
     metadata: dict[str, Any] = field(default_factory=dict)
 
+    def __post_init__(self) -> None:
+        self.metadata = self._hydrate_metadata(self.metadata)
+
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "SourceDoc":
         return cls(
@@ -27,6 +30,26 @@ class SourceDoc:
             retrieved_at=data.get("retrieved_at"),
             metadata=data.get("metadata", {}),
         )
+
+    def _hydrate_metadata(self, metadata: dict[str, Any] | None) -> dict[str, Any]:
+        hydrated = dict(metadata or {})
+        hydrated.setdefault("provider", self._default_provider())
+        hydrated.setdefault("content_kind", self._default_content_kind())
+        return hydrated
+
+    def _default_provider(self) -> str:
+        if self.source_type == "local_seed":
+            return "local_seed"
+        if self.source_type == "wikipedia":
+            return "wikipedia"
+        return self.source_type or "unknown"
+
+    def _default_content_kind(self) -> str:
+        if self.source_type == "local_seed":
+            return "seed"
+        if self.source_type == "wikipedia":
+            return "wikipedia"
+        return "html"
 
     def provenance(self, evidence_span: str) -> dict[str, Any]:
         return {
@@ -48,6 +71,7 @@ class TaxonomyNode:
     description: str
     source_ids: dict[str, str] = field(default_factory=dict)
     authority_score: float = 0.0
+    entity_origin: str = "seed"
     node_id: str | None = None
 
     def __post_init__(self) -> None:
@@ -66,6 +90,7 @@ class TaxonomyNode:
             description=data.get("description", ""),
             source_ids=dict(data.get("source_ids", {})),
             authority_score=float(data.get("authority_score", 0.0)),
+            entity_origin=data.get("entity_origin", "seed"),
             node_id=data.get("node_id"),
         )
 
@@ -79,6 +104,7 @@ class TaxonomyNode:
             "description": self.description,
             "source_ids": self.source_ids,
             "authority_score": self.authority_score,
+            "entity_origin": self.entity_origin,
         }
 
     def index_text(self) -> str:

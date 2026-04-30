@@ -20,6 +20,19 @@ ORG_RE = re.compile(
 PERSON_RE = re.compile(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2}\b")
 SYSTEM_RE = re.compile(r"\b(?:[A-Z][A-Za-z0-9.'&-]*\s+){0,4}(?:Engine|Machine|System|Bombe)\b(?:\s+[A-Z0-9]+)?|\b[A-Z]{2,}\b")
 QUOTED_RE = re.compile(r"[\"“](?P<text>[^\"”]{2,120})[\"”]")
+NAME_TOKEN_RE = re.compile(r"^[A-Z][a-z]+(?:[-'][A-Z][a-z]+)?$")
+WORKED_AT_CAPTURE_RE = re.compile(
+    r"\bworked (?:at|for)\s+(?:the\s+)?(?P<value>[A-Z][A-Za-z0-9.'&()-]*(?:[\s,]+[A-Z][A-Za-z0-9.'&()-]*){0,6})"
+    r"(?=(?:\s+(?:from|between|during|while|where|which|who|that|on|for|to|as|in|and)\b|[.;]|$))",
+    re.IGNORECASE,
+)
+JOINED_ORG_CAPTURE_RE = re.compile(
+    r"\bjoined\s+(?:the\s+)?(?P<value>[A-Z][A-Za-z0-9.'&()-]*(?:[\s,]+[A-Z][A-Za-z0-9.'&()-]*){0,8})"
+    r"(?=(?:\s+(?:from|between|during|while|where|which|who|that|on|for|to|as|in|with|and|when)\b|[.;]|$))",
+    re.IGNORECASE,
+)
+EXPLICIT_LOCATION_ASSERTION_RE = re.compile(r"\b(?:is|was)\s+located in\b|\bbased in\b", re.IGNORECASE)
+ROMAN_NUMERAL_RE = re.compile(r"^[IVXLCDM]{1,6}$")
 NON_PERSON_HINTS = {
     "archive",
     "award",
@@ -39,6 +52,54 @@ NON_PERSON_HINTS = {
     "system",
     "university",
     "war",
+}
+PERSON_BLACKLIST_TOKENS = NON_PERSON_HINTS | {
+    "act",
+    "british",
+    "code",
+    "digital",
+    "empire",
+    "office",
+    "george",
+    "government",
+    "king",
+    "mark",
+    "official",
+    "post",
+    "secrets",
+    "the",
+    "turing",
+}
+GENERIC_ORG_TOKENS = {
+    "academy",
+    "agency",
+    "archive",
+    "center",
+    "centre",
+    "college",
+    "committee",
+    "department",
+    "division",
+    "institute",
+    "lab",
+    "laboratory",
+    "school",
+    "service",
+    "society",
+    "university",
+}
+STRUCTURAL_SUBJECT_TYPES = ("Organization", "Place", "ArchiveItem")
+MENTION_TRIM_CHARS = " ,.;:)"
+TYPE_PREFERENCE = {
+    "Person": 0,
+    "Organization": 1,
+    "Place": 2,
+    "Event": 3,
+    "Publication": 4,
+    "Concept": 5,
+    "MachineOrSystem": 6,
+    "ArchiveItem": 7,
+    "HonorOrLegacy": 8,
 }
 
 
@@ -77,13 +138,13 @@ class RuleBasedExtractor:
             facts.extend(self._extract_collaboration_events_systems(sentence, sentence_start))
             facts.extend(self._extract_alignment_and_source_relations(sentence, sentence_start))
             facts.extend(self._extract_legacy(sentence, sentence_start))
-        return self._dedupe(facts), sorted(self._mentions.values(), key=lambda item: (item.start, item.end, item.expected_type))
+        return self._dedupe(facts), self._sorted_preferred_mentions(self._mentions.values())
 
     def scan_mentions(self, doc: SourceDoc) -> list[Mention]:
         self._current_doc = doc
         self._mentions = {}
         self._scan_local_mentions(doc)
-        return sorted(self._mentions.values(), key=lambda item: (item.start, item.end, item.expected_type))
+        return self._sorted_preferred_mentions(self._mentions.values())
 
     def mentions_from_facts(self, doc: SourceDoc, facts: list[FactCandidate]) -> list[Mention]:
         mentions = {mention.mention_id: mention for mention in self.scan_mentions(doc)}
@@ -94,7 +155,7 @@ class RuleBasedExtractor:
             ):
                 mention = self._mention_from_surface(doc, surface, expected_type, detected_by="llm_fact_surface")
                 mentions[mention.mention_id] = mention
-        return sorted(mentions.values(), key=lambda item: (item.start, item.end, item.expected_type))
+        return self._sorted_preferred_mentions(mentions.values())
 
     def _dedupe(self, facts: list[FactCandidate]) -> list[FactCandidate]:
         seen: set[tuple[Any, ...]] = set()
@@ -122,7 +183,20 @@ class RuleBasedExtractor:
     def _node_by_mention(self, mention: str, expected_type: str | None = None) -> TaxonomyNode | None:
         matches = self.taxonomy.lookup_alias(mention, expected_type=expected_type)
         if matches:
-            return self.taxonomy.get(matches[0]["node_id"])
+            mention_key = normalize_name(mention)
+            ranked = [self.taxonomy.get(match["node_id"]) for match in matches]
+            ranked = [node for node in ranked if node]
+            ranked.sort(
+                key=lambda node: (
+                    0 if normalize_name(node.canonical_name) == mention_key else 1,
+                    -float(node.authority_score),
+                    -len(node.source_ids),
+                    TYPE_PREFERENCE.get(node.type, 99),
+                    str(node.node_id),
+                )
+            )
+            if ranked:
+                return ranked[0]
         mention_key = normalize_name(mention)
         for node in self.taxonomy.nodes:
             if expected_type and node.type != expected_type:
@@ -150,7 +224,6 @@ class RuleBasedExtractor:
                             node=node,
                         )
                     )
-                    break
         return mentions
 
     def _heuristic_mentions(self, sentence: str, sentence_start: int, expected_type: str) -> list[Mention]:
@@ -167,13 +240,16 @@ class RuleBasedExtractor:
         for match in pattern.finditer(sentence):
             text = match.group(0)
             node = self._node_by_mention(text, expected_type)
-            if expected_type == "Person" and not node:
+            if not node:
                 typed_elsewhere = self._node_by_mention(text)
-                if typed_elsewhere and typed_elsewhere.type != "Person":
+                if typed_elsewhere and typed_elsewhere.type != expected_type:
                     continue
-                tokens = set(normalize_name(text).split())
-                if tokens & NON_PERSON_HINTS:
-                    continue
+            if expected_type == "Person" and not self._is_viable_person_text(text, sentence=sentence, node=node):
+                continue
+            if expected_type == "Organization" and not self._is_viable_organization_text(text, node=node):
+                continue
+            if expected_type == "MachineOrSystem" and not self._is_viable_machine_text(text, node=node):
+                continue
             mentions.append(
                 self._register_mention(
                     text=text,
@@ -192,17 +268,176 @@ class RuleBasedExtractor:
         mentions.extend(self._heuristic_mentions(sentence, sentence_start, expected_type))
         deduped: dict[tuple[int, int, str], Mention] = {}
         for mention in mentions:
-            deduped[(mention.start, mention.end, mention.expected_type)] = mention
+            key = (mention.start, mention.end, mention.expected_type)
+            current = deduped.get(key)
+            if current is None or self._mention_preference_key(mention) > self._mention_preference_key(current):
+                deduped[key] = mention
         return sorted(deduped.values(), key=lambda item: (item.start, item.end))
 
     def _mentions_for_types(self, sentence: str, sentence_start: int, expected_types: Iterable[str]) -> list[Mention]:
         mentions: list[Mention] = []
         for expected_type in expected_types:
             mentions.extend(self._mentions_for_type(sentence, sentence_start, expected_type))
+        return self._sorted_preferred_mentions(mentions)
+
+    def _sorted_preferred_mentions(self, mentions: Iterable[Mention]) -> list[Mention]:
         deduped: dict[tuple[int, int, str], Mention] = {}
         for mention in mentions:
-            deduped[(mention.start, mention.end, mention.expected_type)] = mention
-        return sorted(deduped.values(), key=lambda item: (item.start, item.end, item.expected_type))
+            key = (mention.start, mention.end, normalize_name(mention.text))
+            current = deduped.get(key)
+            if current is None or self._mention_preference_key(mention) > self._mention_preference_key(current):
+                deduped[key] = mention
+        return sorted(deduped.values(), key=lambda item: (item.start, item.end, TYPE_PREFERENCE.get(item.expected_type, 99), item.expected_type))
+
+    def _is_viable_person_text(self, text: str, *, sentence: str, node: TaxonomyNode | None = None) -> bool:
+        if node and node.type == "Person":
+            return True
+        normalized = normalize_name(text)
+        tokens = normalized.split()
+        raw_tokens = re.findall(r"[A-Za-z]+(?:['-][A-Za-z]+)?", text)
+        if not 2 <= len(tokens) <= 3 or len(raw_tokens) != len(tokens):
+            return False
+        if tokens[0] == "the":
+            return False
+        if any(token in PERSON_BLACKLIST_TOKENS for token in tokens):
+            return False
+        if not all(NAME_TOKEN_RE.fullmatch(token) for token in raw_tokens):
+            return False
+        return self._context_type_score(text, sentence, "Person") >= 1.5
+
+    def _is_viable_organization_text(self, text: str, *, node: TaxonomyNode | None = None) -> bool:
+        if node and node.type == "Organization":
+            return True
+        normalized = re.sub(r"^the\s+", "", normalize_name(text))
+        if not normalized or normalized in GENERIC_ORG_TOKENS:
+            return False
+        significant = [
+            token
+            for token in normalized.split()
+            if token not in {"a", "an", "and", "at", "for", "in", "of", "on", "the", "to"}
+        ]
+        if not significant:
+            return False
+        if len(significant) == 1 and significant[0] in GENERIC_ORG_TOKENS:
+            return False
+        if len(significant) == 1 and not any(token in GENERIC_ORG_TOKENS for token in significant):
+            return False
+        if len(significant) < 2 and not any(token in GENERIC_ORG_TOKENS for token in significant):
+            return False
+        return True
+
+    def _is_viable_machine_text(self, text: str, *, node: TaxonomyNode | None = None) -> bool:
+        if node and node.type == "MachineOrSystem":
+            return True
+        normalized = normalize_name(text)
+        stripped = text.strip()
+        if not normalized:
+            return False
+        if normalized in {"ii", "iii", "iv", "vi", "vii", "viii"}:
+            return False
+        if ROMAN_NUMERAL_RE.fullmatch(stripped):
+            return False
+        if len(normalized) <= 2 and normalized not in {"ai", "ace"}:
+            return False
+        return True
+
+    def _sanitize_captured_text(self, text: str) -> str:
+        value = text.strip(MENTION_TRIM_CHARS)
+        value = re.sub(
+            r"\s+(?:from|between|during|while|where|which|who|that|on|for|to|as|and)\b.*$",
+            "",
+            value,
+            flags=re.IGNORECASE,
+        )
+        value = re.sub(r"\s*,\s*(?:where|which|who|that)\b.*$", "", value, flags=re.IGNORECASE)
+        return value.strip(MENTION_TRIM_CHARS)
+
+    def _mention_preference_key(self, mention: Mention) -> tuple[float, float, float, float, float, float]:
+        node = self.taxonomy.get(mention.resolved_node_id) if mention.resolved_node_id else None
+        mention_key = normalize_name(mention.text)
+        exact_alias = 0.0
+        authority = 0.0
+        source_count = 0.0
+        if node:
+            if mention_key == normalize_name(node.canonical_name):
+                exact_alias = 2.0
+            elif any(normalize_name(alias) == mention_key for alias in node.aliases):
+                exact_alias = 1.0
+            authority = float(node.authority_score)
+            source_count = float(len(node.source_ids))
+        detected_by_score = self._detected_by_score(mention.detected_by)
+        context_score = self._context_type_score(mention.text, mention.sentence, mention.expected_type)
+        resolved_bonus = 1.0 if node else 0.0
+        type_bias = float(100 - TYPE_PREFERENCE.get(mention.expected_type, 99))
+        return (exact_alias, context_score, detected_by_score, authority, source_count, resolved_bonus + type_bias / 1000.0)
+
+    def _detected_by_score(self, detected_by: str) -> float:
+        if detected_by == "taxonomy_alias":
+            return 3.0
+        if detected_by.endswith("_capture"):
+            return 2.5
+        if detected_by == "llm_fact_surface":
+            return 2.0
+        if detected_by.startswith("heuristic_"):
+            return 1.0
+        return 1.5
+
+    def _context_type_score(self, text: str, sentence: str, expected_type: str) -> float:
+        normalized_text = normalize_name(text)
+        tokens = set(normalized_text.split())
+        normalized_sentence = normalize_name(sentence)
+        score = 0.0
+
+        if expected_type == "Person":
+            if re.fullmatch(r"[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2}", text.strip()) and not tokens & NON_PERSON_HINTS:
+                score += 1.5
+            if any(keyword in normalized_sentence for keyword in ("born", "died", "educated", "worked", "collaborated", "authored")):
+                score += 0.25
+        elif expected_type == "Organization":
+            if any(keyword in normalized_text for keyword in ("university", "college", "school", "laboratory", "institute", "agency", "service", "society", "department")):
+                score += 1.5
+            if any(
+                phrase in normalized_sentence
+                for phrase in (
+                    f"educated at {normalized_text}",
+                    f"worked at {normalized_text}",
+                    f"at {normalized_text}",
+                )
+            ):
+                score += 2.0
+        elif expected_type == "Place":
+            if any(keyword in normalized_text for keyword in ("park", "city", "town", "village", "cambridge", "manchester", "princeton", "london", "wilmslow")):
+                score += 1.1
+            if any(
+                phrase in normalized_sentence
+                for phrase in (
+                    f"born in {normalized_text}",
+                    f"died in {normalized_text}",
+                    f"located in {normalized_text}",
+                    f"in {normalized_text}",
+                )
+            ):
+                score += 2.0
+        elif expected_type == "Event":
+            if any(keyword in normalized_text for keyword in ("war", "conference", "codebreaking", "campaign", "event")):
+                score += 1.0
+        elif expected_type == "Publication":
+            if any(keyword in normalized_text for keyword in ("paper", "article", "essay", "book", "publication", "numbers", "intelligence", "morphogenesis")):
+                score += 1.3
+        elif expected_type == "Concept":
+            if any(keyword in normalized_text for keyword in ("intelligence", "logic", "computability", "problem", "calculus", "morphogenesis", "science")):
+                score += 1.0
+        elif expected_type == "MachineOrSystem":
+            if any(keyword in normalized_text for keyword in ("engine", "machine", "system", "bombe", "computer", "mark", "colossus", "ace")):
+                score += 1.4
+        elif expected_type == "ArchiveItem":
+            if any(keyword in normalized_text for keyword in ("archive", "letter", "file", "manuscript", "papers", "collection", "item", "document")):
+                score += 1.25
+        elif expected_type == "HonorOrLegacy":
+            if any(keyword in normalized_text for keyword in ("award", "prize", "medal", "memorial", "legacy", "honor")):
+                score += 1.2
+
+        return score
 
     def _register_mention(
         self,
@@ -215,10 +450,10 @@ class RuleBasedExtractor:
         detected_by: str,
         node: TaxonomyNode | None = None,
     ) -> Mention:
-        text = text.strip(" ,")
-        while absolute_start < absolute_end and self._current_doc and self._current_doc.text[absolute_start] in {" ", ","}:
+        text = text.strip(MENTION_TRIM_CHARS)
+        while absolute_start < absolute_end and self._current_doc and self._current_doc.text[absolute_start] in set(MENTION_TRIM_CHARS):
             absolute_start += 1
-        while absolute_end > absolute_start and self._current_doc and self._current_doc.text[absolute_end - 1] in {" ", ","}:
+        while absolute_end > absolute_start and self._current_doc and self._current_doc.text[absolute_end - 1] in set(MENTION_TRIM_CHARS):
             absolute_end -= 1
         mention = Mention(
             text=text,
@@ -266,10 +501,16 @@ class RuleBasedExtractor:
     ) -> list[Mention]:
         mentions: list[Mention] = []
         for match in pattern.finditer(sentence):
-            text = match.group(group_name).strip(" ,")
+            text = self._sanitize_captured_text(match.group(group_name))
             if not text:
                 continue
             node = self._node_by_mention(text, expected_type)
+            if expected_type == "Person" and not self._is_viable_person_text(text, sentence=sentence, node=node):
+                continue
+            if expected_type == "Organization" and not self._is_viable_organization_text(text, node=node):
+                continue
+            if expected_type == "MachineOrSystem" and not self._is_viable_machine_text(text, node=node):
+                continue
             mentions.append(
                 self._register_mention(
                     text=text,
@@ -337,11 +578,65 @@ class RuleBasedExtractor:
         return qualifiers
 
     def _turing_person(self, sentence: str, sentence_start: int) -> Mention | TaxonomyNode | None:
-        people = self._mentions_for_type(sentence, sentence_start, "Person")
+        people = self._sorted_preferred_mentions(self._local_mentions(sentence, sentence_start, "Person"))
         for mention in people:
-            if "turing" in normalize_name(mention.text).split():
+            node = self.taxonomy.get(mention.resolved_node_id) if mention.resolved_node_id else None
+            candidate_name = node.canonical_name if node else mention.text
+            if "turing" in normalize_name(candidate_name).split():
                 return mention
-        return self._node_by_mention("Alan Turing", "Person")
+        title_mentions_turing = bool(self._current_doc and "alan turing" in normalize_name(self._current_doc.title))
+        if title_mentions_turing and re.search(r"\b(?:he|his)\b", sentence, flags=re.IGNORECASE):
+            return self._node_by_mention("Alan Turing", "Person")
+        return None
+
+    def _entity_name(self, value: Mention | TaxonomyNode | str) -> str:
+        if isinstance(value, Mention):
+            node = self.taxonomy.get(value.resolved_node_id) if value.resolved_node_id else None
+            return node.canonical_name if node else value.text
+        if isinstance(value, TaxonomyNode):
+            return value.canonical_name
+        return str(value)
+
+    def _context_person(self, sentence: str, sentence_start: int, *, exclude_turing: bool = True) -> Mention | None:
+        if not re.search(r"\b(?:he|his|she|her)\b", sentence, flags=re.IGNORECASE):
+            return None
+        people = [
+            mention
+            for mention in self._sorted_preferred_mentions(self._mentions.values())
+            if mention.expected_type == "Person" and mention.end <= sentence_start
+        ]
+        if exclude_turing:
+            people = [
+                mention
+                for mention in people
+                if "turing" not in normalize_name(self._entity_name(mention)).split()
+            ]
+        if not people:
+            return None
+        return max(
+            people,
+            key=lambda mention: (
+                mention.end,
+                mention.end - mention.start,
+                self._mention_preference_key(mention),
+            ),
+        )
+
+    def _page_entity(self, expected_types: str | Iterable[str]) -> TaxonomyNode | None:
+        if isinstance(expected_types, str):
+            expected_types = [expected_types]
+        if not self._current_doc:
+            return None
+        page_title = str(self._current_doc.metadata.get("page_title", "")).strip()
+        if not page_title:
+            page_title = self._current_doc.title.split("/", 1)[0].strip()
+        if not page_title:
+            return None
+        for expected_type in expected_types:
+            node = self._node_by_mention(page_title, expected_type)
+            if node:
+                return node
+        return None
 
     def _mention_pair_around_phrase(
         self,
@@ -362,7 +657,31 @@ class RuleBasedExtractor:
             for mention in mentions
             if mention.start >= phrase_end and (not object_types or mention.expected_type in object_types)
         ]
-        return (left[-1] if left else None, right[0] if right else None)
+        left_best = (
+            max(
+                left,
+                key=lambda mention: (
+                    mention.end,
+                    mention.end - mention.start,
+                    -TYPE_PREFERENCE.get(mention.expected_type, 99),
+                ),
+            )
+            if left
+            else None
+        )
+        right_best = (
+            min(
+                right,
+                key=lambda mention: (
+                    mention.start,
+                    -(mention.end - mention.start),
+                    TYPE_PREFERENCE.get(mention.expected_type, 99),
+                ),
+            )
+            if right
+            else None
+        )
+        return left_best, right_best
 
     def _entity_ref(self, value: Mention | TaxonomyNode | str, fallback_type: str | None) -> tuple[str, str | None, str | None, str, dict[str, str]]:
         if isinstance(value, Mention):
@@ -452,14 +771,38 @@ class RuleBasedExtractor:
         lower = sentence.casefold()
         facts: list[FactCandidate] = []
         person = self._turing_person(sentence, sentence_start)
+        context_person = self._context_person(sentence, sentence_start, exclude_turing=False)
         orgs = self._mentions_for_type(sentence, sentence_start, "Organization")
         places = self._mentions_for_type(sentence, sentence_start, "Place")
+        systems = self._mentions_for_type(sentence, sentence_start, "MachineOrSystem")
+        page_org = self._page_entity("Organization")
+        hut8 = next((org for org in self._sorted_preferred_mentions(orgs) if normalize_name(org.text) == "hut 8"), None)
+        if not hut8 and page_org and normalize_name(page_org.canonical_name) == "hut 8":
+            hut8 = page_org
 
-        if person and "worked at" in lower:
-            if not orgs:
-                pattern = re.compile(r"\bworked at\s+(?P<value>[^,.]+(?:,\s*[^,.]+)?)", re.IGNORECASE)
-                orgs = self._capture_mentions(sentence, sentence_start, pattern, expected_type="Organization", detected_by="worked_at_capture")
-            for org in orgs:
+        if person and any(cue in lower for cue in ("worked at", "worked for", "joined")):
+            org_candidates = list(orgs)
+            if "joined" in lower:
+                org_candidates.extend(
+                    self._capture_mentions(
+                        sentence,
+                        sentence_start,
+                        JOINED_ORG_CAPTURE_RE,
+                        expected_type="Organization",
+                        detected_by="joined_org_capture",
+                    )
+                )
+            if ("worked at" in lower or "worked for" in lower) and not org_candidates:
+                org_candidates.extend(
+                    self._capture_mentions(
+                        sentence,
+                        sentence_start,
+                        WORKED_AT_CAPTURE_RE,
+                        expected_type="Organization",
+                        detected_by="worked_at_capture",
+                    )
+                )
+            for org in self._sorted_preferred_mentions(org_candidates):
                 qualifiers = self._merge_qualifiers(
                     [{"name": "role", "value": "mathematician"}] if "mathematician" in lower else [],
                     self._role_qualifiers(sentence),
@@ -470,31 +813,138 @@ class RuleBasedExtractor:
                 if fact:
                     facts.append(fact)
 
-        if (" at " in lower or " in " in lower or "located" in lower) and orgs:
-            if not places:
-                location_re = re.compile(r"\b(?:in|at)\s+(?P<value>[A-Z][A-Za-z0-9.'&-]+(?:\s+[A-Z][A-Za-z0-9.'&-]+){0,4})")
-                places = self._capture_mentions(sentence, sentence_start, location_re, expected_type="Place", detected_by="located_in_capture")
-            for org in orgs:
-                for place in places:
-                    if normalize_name(org.text) == normalize_name(place.text):
-                        continue
-                    fact = self._fact(org, "located_in", place, None, None, sentence, 0.72, [])
+        if person and hut8 and any(
+            cue in lower
+            for cue in (
+                "led initially by alan turing",
+                "section known as hut 8",
+                "with alan turing",
+            )
+        ):
+            qualifiers = self._merge_qualifiers(self._interval_qualifiers(sentence), self._place_qualifiers(places))
+            fact = self._fact(person, "worked_at", hut8, None, None, sentence, 0.82, qualifiers)
+            if fact:
+                facts.append(fact)
+
+        if hut8 and "enigma" in lower and any(cue in lower for cue in ("tasked with solving", "attacked naval enigma")):
+            enigma = self._node_by_mention("Enigma machine", "MachineOrSystem")
+            if enigma:
+                qualifiers = self._merge_qualifiers(self._interval_qualifiers(sentence), self._place_qualifiers(places))
+                fact = self._fact(hut8, "worked_on", enigma, None, None, sentence, 0.79, qualifiers)
+                if fact:
+                    facts.append(fact)
+
+        if context_person and "involved with" in lower:
+            org_candidates = [
+                org
+                for org in self._sorted_preferred_mentions(orgs)
+                if normalize_name(org.text) in {"gc cs", "gc&cs", "government code and cypher school"}
+            ]
+            for org in org_candidates:
+                qualifiers = self._merge_qualifiers(
+                    self._interval_qualifiers(sentence),
+                    self._place_qualifiers(places, exclude={normalize_name(org.text)}),
+                )
+                fact = self._fact(context_person, "worked_at", org, None, None, sentence, 0.79, qualifiers)
+                if fact:
+                    facts.append(fact)
+            if "bombes" in lower:
+                bombe = self._node_by_mention("Bombe", "MachineOrSystem")
+                if bombe:
+                    qualifiers = self._merge_qualifiers(self._interval_qualifiers(sentence), self._place_qualifiers(places))
+                    fact = self._fact(context_person, "worked_on", bombe, None, None, sentence, 0.77, qualifiers)
                     if fact:
                         facts.append(fact)
 
-        if person and "developed" in lower:
-            systems = self._mentions_for_type(sentence, sentence_start, "MachineOrSystem")
-            if not systems:
+        if ("located in" in lower or "based in" in lower) and places:
+            location_mentions = self._mentions_for_types(sentence, sentence_start, STRUCTURAL_SUBJECT_TYPES)
+            for match in EXPLICIT_LOCATION_ASSERTION_RE.finditer(sentence):
+                subject, place = self._mention_pair_around_phrase(
+                    location_mentions,
+                    phrase_start=sentence_start + match.start(),
+                    phrase_end=sentence_start + match.end(),
+                    subject_types=set(STRUCTURAL_SUBJECT_TYPES),
+                    object_types={"Place"},
+                )
+                if not subject or not place:
+                    continue
+                if normalize_name(subject.text) == normalize_name(place.text):
+                    continue
+                fact = self._fact(subject, "located_in", place, None, None, sentence, 0.82, [])
+                if fact:
+                    facts.append(fact)
+
+        if person and any(cue in lower for cue in ("developed", "designed")):
+            concepts = self._mentions_for_type(sentence, sentence_start, "Concept")
+            if not systems and "developed" in lower and "developed by" not in lower:
                 pattern = re.compile(r"\bdeveloped\s+(?P<value>[^,.]+?(?:Engine|Machine|System|Bombe|Mark\s+[0-9I]+|design))", re.IGNORECASE)
                 systems = self._capture_mentions(sentence, sentence_start, pattern, expected_type="MachineOrSystem", detected_by="developed_capture")
-            for system in systems:
+            if not systems and "designed" in lower and "designed by" not in lower:
+                pattern = re.compile(r"\bdesigned\s+(?P<value>[^,.]+?(?:Engine|Machine|System|Bombe|Mark\s+[0-9I]+|ACE))", re.IGNORECASE)
+                systems = self._capture_mentions(sentence, sentence_start, pattern, expected_type="MachineOrSystem", detected_by="designed_capture")
+            if "developed by" in lower or "designed by" in lower:
+                for match in re.finditer(r"\b(?:developed|designed)\s+by\b", sentence, flags=re.IGNORECASE):
+                    phrase_start = sentence_start + match.start()
+                    left_systems = [mention for mention in systems if mention.end <= phrase_start]
+                    if not left_systems:
+                        continue
+                    system = max(left_systems, key=lambda mention: (mention.end, mention.end - mention.start))
+                    qualifiers = self._merge_qualifiers(self._interval_qualifiers(sentence), self._place_qualifiers(places))
+                    fact = self._fact(person, "developed", system, None, None, sentence, 0.84, qualifiers)
+                    if fact:
+                        facts.append(fact)
+            else:
+                for system in systems:
+                    qualifiers = self._merge_qualifiers(self._interval_qualifiers(sentence), self._place_qualifiers(places))
+                    fact = self._fact(person, "developed", system, None, None, sentence, 0.86, qualifiers)
+                    if fact:
+                        facts.append(fact)
+            if "developed by alan turing" in lower or "developed by turing" in lower:
+                for match in re.finditer(r"\bdeveloped\s+by\b", sentence, flags=re.IGNORECASE):
+                    phrase_start = sentence_start + match.start()
+                    left_concepts = [mention for mention in concepts if mention.end <= phrase_start]
+                    if not left_concepts:
+                        page_concept = self._page_entity("Concept")
+                        if not page_concept:
+                            continue
+                        fact = self._fact(person, "developed", page_concept, None, None, sentence, 0.82, self._merge_qualifiers(self._interval_qualifiers(sentence), self._place_qualifiers(places)))
+                        if fact:
+                            facts.append(fact)
+                        continue
+                    concept = max(left_concepts, key=lambda mention: (mention.end, mention.end - mention.start))
+                    qualifiers = self._merge_qualifiers(self._interval_qualifiers(sentence), self._place_qualifiers(places))
+                    fact = self._fact(person, "developed", concept, None, None, sentence, 0.82, qualifiers)
+                    if fact:
+                        facts.append(fact)
+
+        if not person and "was designed by" in lower and systems:
+            for match in re.finditer(r"\bwas designed by\b", sentence, flags=re.IGNORECASE):
+                phrase_start = sentence_start + match.start()
+                phrase_end = sentence_start + match.end()
+                left_systems = [mention for mention in systems if mention.end <= phrase_start]
+                right_people = [
+                    mention
+                    for mention in self._mentions_for_type(sentence, sentence_start, "Person")
+                    if mention.start >= phrase_end and "turing" not in normalize_name(self._entity_name(mention)).split()
+                ]
+                if not left_systems or not right_people:
+                    continue
+                system = max(left_systems, key=lambda mention: (mention.end, mention.end - mention.start))
+                actor = max(
+                    right_people,
+                    key=lambda mention: (
+                        1 if mention.resolved_node_id else 0,
+                        -mention.start,
+                        mention.end - mention.start,
+                        self._mention_preference_key(mention),
+                    ),
+                )
                 qualifiers = self._merge_qualifiers(self._interval_qualifiers(sentence), self._place_qualifiers(places))
-                fact = self._fact(person, "developed", system, None, None, sentence, 0.86, qualifiers)
+                fact = self._fact(actor, "developed", system, None, None, sentence, 0.82, qualifiers)
                 if fact:
                     facts.append(fact)
 
         if person and "worked on" in lower:
-            systems = self._mentions_for_type(sentence, sentence_start, "MachineOrSystem")
             if not systems:
                 pattern = re.compile(r"\bworked on\s+(?P<value>[^,.]+?(?:Engine|Machine|System|Bombe|Mark\s+[0-9I]+))", re.IGNORECASE)
                 systems = self._capture_mentions(sentence, sentence_start, pattern, expected_type="MachineOrSystem", detected_by="worked_on_capture")
@@ -506,15 +956,30 @@ class RuleBasedExtractor:
                 fact = self._fact(person, "worked_on", system, None, None, sentence, 0.84, qualifiers)
                 if fact:
                     facts.append(fact)
+        if person and "enigma" in lower and any(cue in lower for cue in ("break", "breaking", "crack", "decipher", "decrypt", "cryptanalysis")):
+            enigma = self._page_entity("MachineOrSystem") if self._page_entity("MachineOrSystem") and normalize_name(self._page_entity("MachineOrSystem").canonical_name) == "enigma machine" else None
+            if not enigma:
+                enigma = self._node_by_mention("Enigma machine", "MachineOrSystem")
+            if enigma:
+                qualifiers = self._merge_qualifiers(self._interval_qualifiers(sentence), self._place_qualifiers(places))
+                fact = self._fact(person, "worked_on", enigma, None, None, sentence, 0.78, qualifiers)
+                if fact:
+                    facts.append(fact)
         return facts
 
     def _extract_publications_and_concepts(self, sentence: str, sentence_start: int) -> list[FactCandidate]:
         facts: list[FactCandidate] = []
         person = self._turing_person(sentence, sentence_start)
         publications = self._mentions_for_type(sentence, sentence_start, "Publication")
+        page_publication = self._page_entity("Publication")
+        page_concept = self._page_entity("Concept")
         if not publications and "authored" in sentence.casefold():
             pattern = re.compile(r"\bauthored\s+(?P<value>[^,.]+?)(?:\sin\s+\d{4}|\.)", re.IGNORECASE)
             publications = self._capture_mentions(sentence, sentence_start, pattern, expected_type="Publication", detected_by="authored_capture")
+        if not publications and page_publication and any(
+            cue in sentence.casefold() for cue in ("written by", "alan turing wrote", " turing wrote", "authored")
+        ):
+            publications = [page_publication]
 
         concepts = self._mentions_for_type(sentence, sentence_start, "Concept")
         if not concepts and "proposed" in sentence.casefold():
@@ -538,7 +1003,7 @@ class RuleBasedExtractor:
                         )
                     )
 
-        if person and "authored" in sentence.casefold():
+        if person and any(cue in sentence.casefold() for cue in ("authored", "written by", " turing wrote")):
             for publication in publications:
                 fact = self._fact(person, "authored", publication, None, None, sentence, 0.88, self._date_qualifier(sentence))
                 if fact:
@@ -549,6 +1014,29 @@ class RuleBasedExtractor:
                 fact = self._fact(subject_publication or person, "proposed", concept, None, None, sentence, 0.8 if subject_publication else 0.74, self._date_qualifier(sentence))
                 if fact:
                     facts.append(fact)
+        if person and page_concept and normalize_name(page_concept.canonical_name) == "turing test" and any(
+            cue in sentence.casefold()
+            for cue in (
+                "called the imitation game by alan turing",
+                "introduced his concept of what is now known as the turing test",
+                "established the turing test",
+            )
+        ):
+            fact = self._fact(person, "proposed", page_concept, None, None, sentence, 0.82, self._date_qualifier(sentence))
+            if fact:
+                facts.append(fact)
+        if person and any(
+            cue in sentence.casefold()
+            for cue in (
+                "founder of theoretical computer science and artificial intelligence",
+                "founder of theoretical computer science",
+            )
+        ):
+            ai_concepts = [concept for concept in concepts if normalize_name(concept.text) == "artificial intelligence"]
+            for concept in ai_concepts:
+                fact = self._fact(person, "influenced", concept, None, None, sentence, 0.76, [])
+                if fact:
+                    facts.append(fact)
         return facts
 
     def _extract_collaboration_events_systems(self, sentence: str, sentence_start: int) -> list[FactCandidate]:
@@ -557,6 +1045,7 @@ class RuleBasedExtractor:
         person = self._turing_person(sentence, sentence_start)
         if not person:
             return facts
+        page_person = self._page_entity("Person") or self._context_person(sentence, sentence_start)
         if "during" in lower:
             events = self._mentions_for_type(sentence, sentence_start, "Event")
             for event in events:
@@ -585,6 +1074,32 @@ class RuleBasedExtractor:
                 fact = self._fact(person, "collaborated_with", other, None, None, sentence, 0.86, qualifiers)
                 if fact:
                     facts.append(fact)
+        if any(cue in lower for cue in ("with alan turing", "with turing")) and page_person and "turing" not in normalize_name(self._entity_name(page_person)).split():
+            qualifiers = self._merge_qualifiers(
+                self._interval_qualifiers(sentence),
+                self._place_qualifiers(self._mentions_for_type(sentence, sentence_start, "Place")),
+                self._role_qualifiers(sentence),
+            )
+            fact = self._fact(person, "collaborated_with", page_person, None, None, sentence, 0.78, qualifiers)
+            if fact:
+                facts.append(fact)
+        if page_person and "turing" not in normalize_name(self._entity_name(page_person)).split() and any(
+            cue in lower
+            for cue in (
+                "others being alan turing",
+                "friend of alan turing",
+                "contemporary and friend of alan turing",
+                "accepted newman's offer",
+                "recommended to max newman by alan turing",
+            )
+        ):
+            qualifiers = self._merge_qualifiers(
+                self._interval_qualifiers(sentence),
+                self._place_qualifiers(self._mentions_for_type(sentence, sentence_start, "Place")),
+            )
+            fact = self._fact(person, "related_to", page_person, None, None, sentence, 0.74, qualifiers)
+            if fact:
+                facts.append(fact)
         if "worked on" in lower:
             systems = self._mentions_for_type(sentence, sentence_start, "MachineOrSystem")
             for system in systems:
@@ -615,8 +1130,8 @@ class RuleBasedExtractor:
             for match in re.finditer(r"\b(?:is|was)\s+part of\b", sentence, flags=re.IGNORECASE):
                 subject, object_ = self._mention_pair_around_phrase(
                     mentions,
-                    phrase_start=match.start(),
-                    phrase_end=match.end(),
+                    phrase_start=sentence_start + match.start(),
+                    phrase_end=sentence_start + match.end(),
                     subject_types=structural_types,
                     object_types=structural_types,
                 )
@@ -630,8 +1145,8 @@ class RuleBasedExtractor:
             for match in re.finditer(r"\binfluenced by\b", sentence, flags=re.IGNORECASE):
                 subject, object_ = self._mention_pair_around_phrase(
                     mentions,
-                    phrase_start=match.start(),
-                    phrase_end=match.end(),
+                    phrase_start=sentence_start + match.start(),
+                    phrase_end=sentence_start + match.end(),
                     subject_types=influence_subject_types,
                     object_types=influence_object_types,
                 )
@@ -686,6 +1201,12 @@ class RuleBasedExtractor:
         if honors and person and ("related to" in lower or "honors" in lower):
             for honor in honors:
                 fact = self._fact(honor, "related_to", person, None, None, sentence, 0.8, [])
+                if fact:
+                    facts.append(fact)
+        if person and "named after" in lower:
+            subject_entity = self._page_entity(("HonorOrLegacy", "Organization", "Publication", "ArchiveItem"))
+            if subject_entity:
+                fact = self._fact(subject_entity, "related_to", person, None, None, sentence, 0.82, self._date_qualifier(sentence))
                 if fact:
                     facts.append(fact)
         if person and "influence on" in lower:

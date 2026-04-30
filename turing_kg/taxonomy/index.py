@@ -110,6 +110,7 @@ class TaxonomyIndex:
                         "parent_path": node.parent_path,
                         "source_ids": node.source_ids,
                         "authority_score": round(node.authority_score, 4),
+                        "entity_origin": node.entity_origin,
                         "retrieval_score": round(score, 4),
                     }
                 )

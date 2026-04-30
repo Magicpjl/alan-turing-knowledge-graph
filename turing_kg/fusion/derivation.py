@@ -37,8 +37,10 @@ class DerivedFactBuilder:
                 value = str(qualifier.get("value", "")).strip()
                 if not value:
                     continue
+                object_id: str | None = None
+                created_entity: dict[str, Any] | None = None
                 if name in TIME_QUALIFIERS:
-                    object_id, entity = self._value_entity(
+                    object_id, created_entity = self._value_entity(
                         value_index,
                         derived_entities,
                         value=value,
@@ -57,7 +59,7 @@ class DerivedFactBuilder:
                     )
                     self._append_fact(row, derived_facts, existing_keys, derived_keys)
                 if name == "role":
-                    object_id, entity = self._value_entity(
+                    object_id, created_entity = self._value_entity(
                         value_index,
                         derived_entities,
                         value=value,
@@ -75,7 +77,7 @@ class DerivedFactBuilder:
                         reason=f"Materialized from qualifier {name}={value}.",
                     )
                     self._append_fact(row, derived_facts, existing_keys, derived_keys)
-                if entity:
+                if created_entity and object_id:
                     value_index[(normalize_name(value), "Concept")] = object_id
 
             if fact.get("relation") == "influenced":

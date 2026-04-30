@@ -1,0 +1,19 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "pages": [
+      {
+        "canonicalurl": "https://en.wikipedia.org/wiki/Intelligent_Machinery",
+        "contentmodel": "wikitext",
+        "editurl": "https://en.wikipedia.org/w/index.php?title=Intelligent_Machinery&action=edit",
+        "fullurl": "https://en.wikipedia.org/wiki/Intelligent_Machinery",
+        "missing": true,
+        "ns": 0,
+        "pagelanguage": "en",
+        "pagelanguagedir": "ltr",
+        "pagelanguagehtmlcode": "en",
+        "title": "Intelligent Machinery"
+      }
+    ]
+  }
+}

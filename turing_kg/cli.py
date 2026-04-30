@@ -4,7 +4,9 @@ import argparse
 from pathlib import Path
 
 from turing_kg.config import SchemaManager
+from turing_kg.corpus import DEFAULT_CORPUS_PROFILE, refresh_turing_corpus
 from turing_kg.demo import write_demo_artifacts
+from turing_kg.demo_server import serve_demo
 from turing_kg.evaluate import evaluate_outputs
 from turing_kg.io_utils import load_yaml, read_jsonl, write_jsonl
 from turing_kg.models import FactCandidate
@@ -107,6 +109,11 @@ def cmd_fuse(args: argparse.Namespace) -> None:
     )
 
 
+def cmd_bundle(args: argparse.Namespace) -> None:
+    pipeline = pipeline_from_args(args)
+    print(pipeline.bundle_from_disk())
+
+
 def cmd_evaluate(args: argparse.Namespace) -> None:
     metrics = evaluate_outputs(
         args.output_dir,
@@ -125,6 +132,26 @@ def cmd_run(args: argparse.Namespace) -> None:
     pipeline = pipeline_from_args(args)
     result = pipeline.run(args.input)
     print(result)
+
+
+def cmd_refresh_turing_corpus(args: argparse.Namespace) -> None:
+    summary = refresh_turing_corpus(
+        output_path=args.output,
+        config_path=args.config,
+        profile=args.profile,
+        merge_seed=args.merge_seed,
+        seed_path=args.seed_input,
+    )
+    print(summary)
+
+
+def cmd_serve_demo(args: argparse.Namespace) -> None:
+    serve_demo(
+        host=args.host,
+        port=args.port,
+        output_dir=args.output_dir,
+        static_root=args.static_root,
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -157,6 +184,10 @@ def build_parser() -> argparse.ArgumentParser:
     add_common_args(fuse_parser)
     fuse_parser.set_defaults(func=cmd_fuse)
 
+    bundle_parser = subparsers.add_parser("bundle", help="Build graph/report/demo artifacts from existing stage outputs")
+    add_common_args(bundle_parser)
+    bundle_parser.set_defaults(func=cmd_bundle)
+
     eval_parser = subparsers.add_parser("evaluate", help="Evaluate KG outputs")
     eval_parser.add_argument("--output-dir", default="outputs")
     eval_parser.add_argument("--precision-labels")
@@ -171,6 +202,21 @@ def build_parser() -> argparse.ArgumentParser:
     add_common_args(run_parser)
     run_parser.add_argument("--input", default="data/source_docs.jsonl")
     run_parser.set_defaults(func=cmd_run)
+
+    refresh_corpus_parser = subparsers.add_parser("refresh-turing-corpus", help="Fetch and cache whitelisted Turing corpus snippets")
+    refresh_corpus_parser.add_argument("--output", default="data/runtime/turing_corpus.jsonl")
+    refresh_corpus_parser.add_argument("--config")
+    refresh_corpus_parser.add_argument("--profile", choices=["standard", "large"], default=DEFAULT_CORPUS_PROFILE)
+    refresh_corpus_parser.add_argument("--seed-input", default="data/source_docs.jsonl")
+    refresh_corpus_parser.add_argument("--merge-seed", action="store_true")
+    refresh_corpus_parser.set_defaults(func=cmd_refresh_turing_corpus)
+
+    serve_parser = subparsers.add_parser("serve-demo", help="Serve the demo workbench and read-only API")
+    serve_parser.add_argument("--output-dir", default="outputs")
+    serve_parser.add_argument("--host", default="127.0.0.1")
+    serve_parser.add_argument("--port", type=int, default=8080)
+    serve_parser.add_argument("--static-root")
+    serve_parser.set_defaults(func=cmd_serve_demo)
 
     return parser
 

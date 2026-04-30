@@ -107,15 +107,89 @@ class OntologyValidator:
                 aliases.extend(node.aliases)
         return aliases
 
-    def _heuristic_ground_fact(self, fact: FactCandidate) -> dict[str, Any]:
-        evidence = normalize_name(fact.evidence_span)
-        subject_seen = any(normalize_name(alias) in evidence for alias in self._aliases_for(fact.subject, fact.subject_type))
-        object_seen = any(normalize_name(alias) in evidence for alias in self._aliases_for(fact.object, fact.object_type))
+    def _title_contexts_for(self, fact: FactCandidate) -> list[str]:
+        contexts: list[str] = []
+        for provenance in fact.provenance:
+            title = str(provenance.get("title", "")).strip()
+            if not title:
+                continue
+            variants = [title]
+            if "/" in title:
+                variants.append(title.split("/", 1)[0].strip())
+            if "|" in title:
+                variants.append(title.split("|", 1)[0].strip())
+            for value in variants:
+                normalized = normalize_name(value)
+                if normalized and normalized not in contexts:
+                    contexts.append(normalized)
+        return contexts
+
+    def _relation_cue_seen(self, fact: FactCandidate, evidence: str) -> bool:
         relation_seen = fact.relation.replace("_", " ") in evidence
         aliases = self.schema.relation_spec(fact.relation).get("aliases", [])
         relation_seen = relation_seen or any(normalize_name(alias) in evidence for alias in aliases)
+
         if fact.relation == "participated_in" and "during" in evidence:
             relation_seen = True
+        if fact.relation == "collaborated_with" and any(
+            cue in evidence
+            for cue in (
+                "worked with",
+                "with alan turing",
+                "with turing",
+                "friend of alan turing",
+                "contemporary and friend of alan turing",
+            )
+        ):
+            relation_seen = True
+        if fact.relation == "related_to" and any(
+            cue in evidence
+            for cue in (
+                "named after",
+                "related to",
+                "honors",
+                "honours",
+                "associated with",
+            )
+        ):
+            relation_seen = True
+        if fact.relation == "worked_on" and fact.object_type == "MachineOrSystem" and any(
+            cue in evidence
+            for cue in (
+                "breaking enigma",
+                "cryptanalysis of the enigma",
+                "driving force behind the bombe",
+                "key contributor to the allied cryptanalysis of the enigma",
+            )
+        ):
+            relation_seen = True
+        if fact.relation == "influenced" and any(
+            cue in evidence
+            for cue in (
+                "founder of theoretical computer science and artificial intelligence",
+                "founder of artificial intelligence",
+                "credited as being the founder of",
+                "credited as the founder of",
+                "key figure in artificial intelligence",
+            )
+        ):
+            relation_seen = True
+        return relation_seen
+
+    def _heuristic_ground_fact(self, fact: FactCandidate) -> dict[str, Any]:
+        evidence = normalize_name(fact.evidence_span)
+        title_contexts = self._title_contexts_for(fact)
+
+        def seen_in_evidence_or_title(aliases: list[str]) -> bool:
+            normalized_aliases = [normalize_name(alias) for alias in aliases if normalize_name(alias)]
+            return any(
+                alias in evidence or any(alias in title_context for title_context in title_contexts)
+                for alias in normalized_aliases
+            )
+
+        subject_seen = seen_in_evidence_or_title(self._aliases_for(fact.subject, fact.subject_type))
+        object_seen = seen_in_evidence_or_title(self._aliases_for(fact.object, fact.object_type))
+        relation_seen = self._relation_cue_seen(fact, evidence)
         supported = subject_seen and object_seen and (relation_seen or fact.relation in {"born_in", "died_in", "located_in", "related_to"})
         if not supported and subject_seen and object_seen:
             supported = fact.confidence >= 0.8

@@ -1,0 +1,72 @@
+:root {
+  color-scheme: light;
+  --font-sans: "IBM Plex Sans", "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Iowan Old Style", "Baskerville", "Songti SC", "STSong", serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", "Fira Code", monospace;
+
+  --ink-strong: #18313b;
+  --ink-soft: #52636a;
+  --ink-faint: #7a8a90;
+  --paper: rgba(255, 249, 238, 0.84);
+  --paper-strong: rgba(255, 251, 244, 0.96);
+  --paper-muted: rgba(250, 242, 230, 0.72);
+  --line-soft: rgba(37, 65, 85, 0.12);
+  --line-strong: rgba(37, 65, 85, 0.22);
+  --accent-blue: #285b9e;
+  --accent-green: #2f7649;
+  --accent-gold: #9a6b2d;
+  --accent-coral: #a24f33;
+  --accent-teal: #2f6f76;
+  --accent-violet: #695185;
+  --accent-rose: #8e4a5e;
+  --ok: #2f7649;
+  --warn: #9a6b2d;
+  --risk: #a24f33;
+  --shadow-soft: 0 22px 64px rgba(92, 67, 40, 0.11);
+  --shadow-card: 0 18px 48px rgba(88, 60, 35, 0.12);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(214, 231, 246, 0.9), transparent 34%),
+    radial-gradient(circle at 85% 10%, rgba(243, 218, 181, 0.85), transparent 28%),
+    linear-gradient(180deg, #f3ecdf 0%, #efe4d4 52%, #e8dbc7 100%);
+  color: var(--ink-strong);
+  font-family: var(--font-sans);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}

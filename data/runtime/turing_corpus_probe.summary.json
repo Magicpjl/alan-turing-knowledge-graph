@@ -1,0 +1,95 @@
+{
+  "allowed_domains": [
+    "en.wikipedia.org",
+    "npl.co.uk"
+  ],
+  "content_kind_counts": [
+    {
+      "content_kind": "html",
+      "count": 2
+    }
+  ],
+  "discovered_page_count": 4,
+  "doc_count": 2,
+  "failure_count": 6,
+  "failures": [
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Alan Turing",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Alan Turing",
+      "url": ""
+    },
+    {
+      "content_kind": "pdf",
+      "discovered_from": "",
+      "provider": "official_pdf",
+      "reason": "no_extractable_text",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL PDF: ACE Proposal",
+      "url": "https://www.npl.co.uk/getattachment/ea5c6585-0929-4713-962c-2306f8dcf1f2/turing-proposal-Alan-LR.pdf?lang=en-US"
+    },
+    {
+      "content_kind": "pdf",
+      "discovered_from": "NPL: Alan Turing and ACE",
+      "provider": "official_pdf",
+      "reason": "no_extractable_text",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Progress report on the ACE A report from April 1948, which gives an introduction to some of the work carried out by Alan Turing and his collaborators at NPL.",
+      "url": "https://www.npl.co.uk/getattachment/9ca58e00-339b-4e0c-b2a4-7c4d1c937e7c/100510714-Progress-Report-on-the-ACE.pdf?lang=en-US"
+    },
+    {
+      "content_kind": "pdf",
+      "discovered_from": "NPL: Alan Turing and ACE",
+      "provider": "official_pdf",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Press coverage Newspaper reports from 1950 about the ACE computer.",
+      "url": "https://www.npl.co.uk/getattachment/f3796e80-b190-414d-82d8-4ff505e90e14/Newspaper-reports-from-1950-about-the-ACE-computer.pdf?lang=en-US"
+    },
+    {
+      "content_kind": "pdf",
+      "discovered_from": "NPL: Alan Turing and ACE",
+      "provider": "official_pdf",
+      "reason": "no_extractable_text",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "'Intelligent machinery' A report by Turing on the possibility of a machine possessing the intelligence of man.",
+      "url": "https://www.npl.co.uk/getattachment/84156b8e-1b00-45b7-9f5e-3179cfa458c5/80916595-Intelligent-Machinery.pdf?lang=en-US"
+    }
+  ],
+  "generated_at": "2026-04-29T16:38:49.075856+00:00",
+  "output_path": "data/runtime/turing_corpus_probe.jsonl",
+  "profile": "large",
+  "provider_counts": [
+    {
+      "count": 2,
+      "provider": "official_page"
+    }
+  ],
+  "remote_doc_count": 2,
+  "seed_only": false,
+  "skipped_page_count": 0,
+  "source_type_counts": [
+    {
+      "count": 2,
+      "source_type": "official_page"
+    }
+  ]
+}

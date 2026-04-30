@@ -42,6 +42,38 @@ nodes:
       wikidata: "Q46633"
       dbpedia: "http://dbpedia.org/resource/Joan_Clarke"
       wikipedia: "Joan_Clarke"
+  - canonical_name: "I. J. Good"
+    aliases: ["Irving John Good", "Jack Good"]
+    type: "Person"
+    parent_path: ["Alan Turing KG", "People", "Bletchley Park"]
+    description: "Mathematician and cryptologist who worked with Alan Turing at Bletchley Park and later on computer design."
+    source_ids:
+      local_seed: "local:ij_good"
+      wikipedia: "I._J._Good"
+  - canonical_name: "Max Newman"
+    aliases: ["Maxwell Herman Alexander Newman", "M. H. A. Newman"]
+    type: "Person"
+    parent_path: ["Alan Turing KG", "People", "Manchester computing"]
+    description: "Mathematician associated with wartime codebreaking and the Computing Machine Laboratory at Manchester."
+    source_ids:
+      local_seed: "local:max_newman"
+      wikipedia: "Max_Newman"
+  - canonical_name: "Gordon Welchman"
+    aliases: ["William Gordon Welchman"]
+    type: "Person"
+    parent_path: ["Alan Turing KG", "People", "Bletchley Park"]
+    description: "Mathematician and codebreaker who worked at Bletchley Park alongside Alan Turing."
+    source_ids:
+      local_seed: "local:gordon_welchman"
+      wikipedia: "Gordon_Welchman"
+  - canonical_name: "Tommy Flowers"
+    aliases: ["Thomas Harold Flowers"]
+    type: "Person"
+    parent_path: ["Alan Turing KG", "People", "Bletchley Park"]
+    description: "Engineer associated with Colossus and wartime codebreaking work connected to Alan Turing's network."
+    source_ids:
+      local_seed: "local:tommy_flowers"
+      wikipedia: "Tommy_Flowers"
   - canonical_name: "King's College, Cambridge"
     aliases: ["King's College Cambridge", "King's College", "King's"]
     type: "Organization"
@@ -102,6 +134,29 @@ nodes:
       wikidata: "Q230899"
       dbpedia: "http://dbpedia.org/resource/University_of_Manchester"
       wikipedia: "University_of_Manchester"
+  - canonical_name: "Max Newman's Computing Machine Laboratory"
+    aliases: ["Computing Machine Laboratory", "Newman's Computing Machine Laboratory"]
+    type: "Organization"
+    parent_path: ["Alan Turing KG", "Organizations", "Manchester computing"]
+    description: "Computing laboratory at Manchester that Alan Turing joined in 1948."
+    source_ids:
+      local_seed: "local:max_newman_computing_machine_laboratory"
+  - canonical_name: "Hut 8"
+    aliases: ["Hut Eight"]
+    type: "Organization"
+    parent_path: ["Alan Turing KG", "Organizations", "Bletchley Park"]
+    description: "GC&CS section at Bletchley Park associated with naval Enigma work and Alan Turing."
+    source_ids:
+      local_seed: "local:hut_8"
+      wikipedia: "Hut_8"
+  - canonical_name: "Alan Turing Institute"
+    aliases: ["The Alan Turing Institute"]
+    type: "Organization"
+    parent_path: ["Alan Turing KG", "Organizations", "Legacy"]
+    description: "UK national institute for data science and artificial intelligence named after Alan Turing."
+    source_ids:
+      local_seed: "local:alan_turing_institute"
+      wikipedia: "Alan_Turing_Institute"
   - canonical_name: "Manchester University"
     aliases: ["University of Manchester"]
     type: "Organization"
@@ -173,6 +228,14 @@ nodes:
       wikidata: "Q1112685"
       dbpedia: "http://dbpedia.org/resource/Computing_Machinery_and_Intelligence"
       wikipedia: "Computing_Machinery_and_Intelligence"
+  - canonical_name: "The Chemical Basis of Morphogenesis"
+    aliases: ["Chemical Basis of Morphogenesis"]
+    type: "Publication"
+    parent_path: ["Alan Turing KG", "Publications", "Mathematical biology"]
+    description: "Alan Turing's 1952 publication on reaction-diffusion pattern formation."
+    source_ids:
+      local_seed: "local:chemical_basis_of_morphogenesis"
+      wikipedia: "The_Chemical_Basis_of_Morphogenesis"
   - canonical_name: "Turing machine"
     aliases: ["a-machine", "automatic machine", "Turing machines"]
     type: "Concept"
@@ -213,6 +276,22 @@ nodes:
       wikidata: "Q21198"
       dbpedia: "http://dbpedia.org/resource/Computer_science"
       wikipedia: "Computer_science"
+  - canonical_name: "artificial intelligence"
+    aliases: ["AI"]
+    type: "Concept"
+    parent_path: ["Alan Turing KG", "Concepts", "Artificial intelligence"]
+    description: "Field concerned with machine intelligence and reasoning, closely associated with Turing's later work."
+    source_ids:
+      local_seed: "local:artificial_intelligence"
+      wikipedia: "Artificial_intelligence"
+  - canonical_name: "Banburismus"
+    aliases: ["Banburismus method"]
+    type: "Concept"
+    parent_path: ["Alan Turing KG", "Concepts", "Cryptanalysis"]
+    description: "Cryptanalytic process developed by Alan Turing for naval Enigma traffic."
+    source_ids:
+      local_seed: "local:banburismus"
+      wikipedia: "Banburismus"
   - canonical_name: "Automatic Computing Engine"
     aliases: ["ACE", "Automatic Computing Engine design"]
     type: "MachineOrSystem"
@@ -224,7 +303,7 @@ nodes:
       dbpedia: "http://dbpedia.org/resource/Automatic_Computing_Engine"
       wikipedia: "Automatic_Computing_Engine"
   - canonical_name: "Bombe"
-    aliases: ["British Bombe", "cryptanalytic bombe"]
+    aliases: ["British Bombe", "cryptanalytic bombe", "Bombes"]
     type: "MachineOrSystem"
     parent_path: ["Alan Turing KG", "Machines and Systems", "Cryptanalysis"]
     description: "Electromechanical device used in wartime cryptanalysis of Enigma traffic."
@@ -233,6 +312,14 @@ nodes:
       wikidata: "Q891618"
       dbpedia: "http://dbpedia.org/resource/Bombe"
       wikipedia: "Bombe"
+  - canonical_name: "Colossus computer"
+    aliases: ["Colossus", "Colossus Mark 2", "Colossus Mark II"]
+    type: "MachineOrSystem"
+    parent_path: ["Alan Turing KG", "Machines and Systems", "Cryptanalysis"]
+    description: "Programmable electronic codebreaking computer associated with Bletchley Park and Tommy Flowers."
+    source_ids:
+      local_seed: "local:colossus_computer"
+      wikipedia: "Colossus_computer"
   - canonical_name: "Manchester Mark 1"
     aliases: ["Manchester Mark I", "Manchester computer", "Mark 1"]
     type: "MachineOrSystem"
@@ -243,6 +330,22 @@ nodes:
       wikidata: "Q663785"
       dbpedia: "http://dbpedia.org/resource/Manchester_Mark_1"
       wikipedia: "Manchester_Mark_1"
+  - canonical_name: "Enigma machine"
+    aliases: ["Enigma", "Enigma cipher"]
+    type: "MachineOrSystem"
+    parent_path: ["Alan Turing KG", "Machines and Systems", "Cryptanalysis"]
+    description: "Cipher machine central to wartime cryptanalysis at Bletchley Park."
+    source_ids:
+      local_seed: "local:enigma_machine"
+      wikipedia: "Enigma_machine"
+  - canonical_name: "Pilot ACE"
+    aliases: ["Pilot Automatic Computing Engine"]
+    type: "MachineOrSystem"
+    parent_path: ["Alan Turing KG", "Machines and Systems", "Early computers"]
+    description: "Early British computer built as a smaller implementation of the ACE design."
+    source_ids:
+      local_seed: "local:pilot_ace"
+      wikipedia: "Pilot_ACE"
   - canonical_name: "Second World War"
     aliases: ["World War II", "WWII", "World War 2"]
     type: "Event"
@@ -270,7 +373,6 @@ nodes:
     source_ids:
       local_seed: "local:turing_digital_archive"
       turing_digital_archive: "https://turingarchive.kings.cam.ac.uk/"
-      wikipedia: "Alan_Turing"
   - canonical_name: "ACM A.M. Turing Award"
     aliases: ["Turing Award"]
     type: "HonorOrLegacy"
@@ -292,3 +394,11 @@ nodes:
       wikidata: "Q185667"
       dbpedia: "http://dbpedia.org/resource/Turing_Award"
       wikipedia: "Turing_Award"
+  - canonical_name: "Alan Turing law"
+    aliases: ["Turing law", "Alan Turing's law"]
+    type: "HonorOrLegacy"
+    parent_path: ["Alan Turing KG", "Honors and Legacy", "Legal legacy"]
+    description: "Informal name for the legal provision associated with posthumous pardons and named after Alan Turing."
+    source_ids:
+      local_seed: "local:alan_turing_law"
+      wikipedia: "Alan_Turing_law"

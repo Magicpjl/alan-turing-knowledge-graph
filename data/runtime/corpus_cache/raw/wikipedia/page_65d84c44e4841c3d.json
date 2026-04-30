@@ -1,0 +1,1511 @@
+{
+  "batchcomplete": true,
+  "limits": {
+    "categories": 500,
+    "links": 500
+  },
+  "query": {
+    "pages": [
+      {
+        "canonicalurl": "https://en.wikipedia.org/wiki/Turing_Award",
+        "categories": [
+          {
+            "ns": 14,
+            "title": "Category:Alan Turing"
+          },
+          {
+            "ns": 14,
+            "title": "Category:Awards established in 1966"
+          },
+          {
+            "ns": 14,
+            "title": "Category:Awards of the Association for Computing Machinery"
+          },
+          {
+            "ns": 14,
+            "title": "Category:Computer science awards"
+          },
+          {
+            "ns": 14,
+            "title": "Category:International science and technology awards"
+          },
+          {
+            "ns": 14,
+            "title": "Category:Systems sciences awards"
+          }
+        ],
+        "contentmodel": "wikitext",
+        "editurl": "https://en.wikipedia.org/w/index.php?title=Turing_Award&action=edit",
+        "extract": "The ACM A. M. Turing Award is an annual prize given by the Association for Computing Machinery (ACM) for contributions of lasting and major technical importance to computer science. It is generally recognized as the highest distinction in the field of computer science and is often referred to as the \"Nobel Prize of Computing\". As of 2026, 81 people have been awarded the prize, with the most recent recipients being Charles H. Bennett and Gilles Brassard, who won in 2025.\nThe award is named after Alan Turing, also referred as \"Father of Computer Science\", who was a British mathematician and reader in mathematics at the University of Manchester. Turing is often credited as being the founder of theoretical computer science and artificial intelligence, and a key contributor to the Allied cryptanalysis of the Enigma cipher during World War II. From 2007 to 2013, the award was accompanied by a prize of US$250,000, with financial support provided by Intel and Google. Since 2014, the award has been accompanied by a prize of US$1 million, with financial support provided by Google.\nThe first recipient, in 1966, was Alan Perlis. The youngest recipient was Donald Knuth, who won in 1974 at the age of 36, while the oldest recipient was Alfred Aho, who won in 2020 at the age of 79. Three women have been awarded the prize: Frances Allen (in 2006), Barbara Liskov (in 2008), and Shafi Goldwasser (in 2012).\n\n\n== Recipients ==\n\n\n== See also ==\n\n\n== References ==\n\n\n== Further reading ==\nAkmut, Camille (June 12, 2018). \"Social conditions of outstanding contributions to computer science : a prosopography of Turing Award laureates (1966-2016)\". hal.science. Retrieved December 12, 2024.\n\n\n== External links ==\n\nACM Chronological listing of Turing Laureates\nACM A.M. Turing Award Centenary Celebration\nACM A.M. Turing Award Laureate Interviews\nCelebration of 50 Years of the ACM A.M. Turing Award",
+        "fullurl": "https://en.wikipedia.org/wiki/Turing_Award",
+        "lastrevid": 1351320014,
+        "length": 81110,
+        "links": [
+          {
+            "ns": 0,
+            "title": "3D computer graphics"
+          },
+          {
+            "ns": 0,
+            "title": "AAAI/ACM Conference on AI, Ethics, and Society"
+          },
+          {
+            "ns": 0,
+            "title": "ACM-AAAI Allen Newell Award"
+          },
+          {
+            "ns": 0,
+            "title": "ACM-W"
+          },
+          {
+            "ns": 0,
+            "title": "ACM/IEEE Supercomputing Conference"
+          },
+          {
+            "ns": 0,
+            "title": "ACM/IEEE Virtual Reality International Conference"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Computing Surveys"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Conference on Fairness, Accountability, and Transparency"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Conference on Recommender Systems"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Digital Library"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Doctoral Dissertation Award"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Eugene L. Lawler Award"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Fellow"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Interactions"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Multimedia"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Prize in Computing"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Queue"
+          },
+          {
+            "ns": 0,
+            "title": "ACM SIGACT"
+          },
+          {
+            "ns": 0,
+            "title": "ACM SIGARCH"
+          },
+          {
+            "ns": 0,
+            "title": "ACM SIGEVO"
+          },
+          {
+            "ns": 0,
+            "title": "ACM SIGGRAPH"
+          },
+          {
+            "ns": 0,
+            "title": "ACM SIGHPC"
+          },
+          {
+            "ns": 0,
+            "title": "ACM SIGLOG"
+          },
+          {
+            "ns": 0,
+            "title": "ACM SIGOPS"
+          },
+          {
+            "ns": 0,
+            "title": "ACM SIGWEB"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Software System Award"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Student Research Competition"
+          },
+          {
+            "ns": 0,
+            "title": "ACM Symposium on User Interface Software and Technology"
+          },
+          {
+            "ns": 0,
+            "title": "ALGOL"
+          },
+          {
+            "ns": 0,
+            "title": "ALGOL W"
+          },
+          {
+            "ns": 0,
+            "title": "APL (programming language)"
+          },
+          {
+            "ns": 0,
+            "title": "Adi Shamir"
+          },
+          {
+            "ns": 0,
+            "title": "Alan Kay"
+          },
+          {
+            "ns": 0,
+            "title": "Alan Perlis"
+          },
+          {
+            "ns": 0,
+            "title": "Alan Turing"
+          },
+          {
+            "ns": 0,
+            "title": "Alfred Aho"
+          },
+          {
+            "ns": 0,
+            "title": "Algebraic computation"
+          },
+          {
+            "ns": 0,
+            "title": "Allen Newell"
+          },
+          {
+            "ns": 0,
+            "title": "Alonzo Church Award"
+          },
+          {
+            "ns": 0,
+            "title": "Amii (research institute)"
+          },
+          {
+            "ns": 0,
+            "title": "Amir Pnueli"
+          },
+          {
+            "ns": 0,
+            "title": "Analysis of algorithms"
+          },
+          {
+            "ns": 0,
+            "title": "Andrew Barto"
+          },
+          {
+            "ns": 0,
+            "title": "Andrew Yao"
+          },
+          {
+            "ns": 0,
+            "title": "ArXiv (identifier)"
+          },
+          {
+            "ns": 0,
+            "title": "Artificial intelligence"
+          },
+          {
+            "ns": 0,
+            "title": "Association for Computing Machinery"
+          },
+          {
+            "ns": 0,
+            "title": "Atos"
+          },
+          {
+            "ns": 0,
+            "title": "Automatic parallelization"
+          },
+          {
+            "ns": 0,
+            "title": "Automatic programming"
+          },
+          {
+            "ns": 0,
+            "title": "Avi Wigderson"
+          },
+          {
+            "ns": 0,
+            "title": "Barbara Liskov"
+          },
+          {
+            "ns": 0,
+            "title": "Bell Labs"
+          },
+          {
+            "ns": 0,
+            "title": "Bibcode (identifier)"
+          },
+          {
+            "ns": 0,
+            "title": "Butler Lampson"
+          },
+          {
+            "ns": 0,
+            "title": "CHI Academy"
+          },
+          {
+            "ns": 0,
+            "title": "CNRI"
+          },
+          {
+            "ns": 0,
+            "title": "CNRS"
+          },
+          {
+            "ns": 0,
+            "title": "Cache coherence"
+          },
+          {
+            "ns": 0,
+            "title": "Calculus of communicating systems"
+          },
+          {
+            "ns": 0,
+            "title": "Carnegie Mellon University"
+          },
+          {
+            "ns": 0,
+            "title": "Charles Bachman"
+          },
+          {
+            "ns": 0,
+            "title": "Charles H. Bennett (physicist)"
+          },
+          {
+            "ns": 0,
+            "title": "Charles P. Thacker"
+          },
+          {
+            "ns": 0,
+            "title": "Christos Papadimitriou"
+          },
+          {
+            "ns": 0,
+            "title": "CiteSeerX (identifier)"
+          },
+          {
+            "ns": 0,
+            "title": "Cognition"
+          },
+          {
+            "ns": 0,
+            "title": "Columbia University"
+          },
+          {
+            "ns": 0,
+            "title": "Combinatorial optimization"
+          },
+          {
+            "ns": 0,
+            "title": "Common subexpression elimination"
+          },
+          {
+            "ns": 0,
+            "title": "Communication complexity"
+          },
+          {
+            "ns": 0,
+            "title": "Communications of the ACM"
+          },
+          {
+            "ns": 0,
+            "title": "Compatible Time-Sharing System"
+          },
+          {
+            "ns": 0,
+            "title": "Compiler"
+          },
+          {
+            "ns": 0,
+            "title": "Computational complexity theory"
+          },
+          {
+            "ns": 0,
+            "title": "Computer-generated imagery"
+          },
+          {
+            "ns": 0,
+            "title": "Computer architecture"
+          },
+          {
+            "ns": 0,
+            "title": "Computer graphics"
+          },
+          {
+            "ns": 0,
+            "title": "Computer monitor"
+          },
+          {
+            "ns": 0,
+            "title": "Computer network"
+          },
+          {
+            "ns": 0,
+            "title": "Computer program"
+          },
+          {
+            "ns": 0,
+            "title": "Computer programming"
+          },
+          {
+            "ns": 0,
+            "title": "Computer science"
+          },
+          {
+            "ns": 0,
+            "title": "Computer security"
+          },
+          {
+            "ns": 0,
+            "title": "Computers in Entertainment"
+          },
+          {
+            "ns": 0,
+            "title": "Conference on Human Factors in Computing Systems"
+          },
+          {
+            "ns": 0,
+            "title": "Conference on Hypertext and Hypermedia"
+          },
+          {
+            "ns": 0,
+            "title": "Constant propagation"
+          },
+          {
+            "ns": 0,
+            "title": "Cornell University"
+          },
+          {
+            "ns": 0,
+            "title": "Cryptanalysis"
+          },
+          {
+            "ns": 0,
+            "title": "Cryptography"
+          },
+          {
+            "ns": 0,
+            "title": "Dana Scott"
+          },
+          {
+            "ns": 0,
+            "title": "Data abstraction"
+          },
+          {
+            "ns": 0,
+            "title": "Database"
+          },
+          {
+            "ns": 0,
+            "title": "David Patterson (computer scientist)"
+          },
+          {
+            "ns": 0,
+            "title": "David Wheeler (computer scientist)"
+          },
+          {
+            "ns": 0,
+            "title": "Dead code elimination"
+          },
+          {
+            "ns": 0,
+            "title": "Deep neural networks"
+          },
+          {
+            "ns": 0,
+            "title": "Dennis Ritchie"
+          },
+          {
+            "ns": 0,
+            "title": "Denotational semantics"
+          },
+          {
+            "ns": 0,
+            "title": "Design Automation Conference"
+          },
+          {
+            "ns": 0,
+            "title": "Digital Equipment Corporation"
+          },
+          {
+            "ns": 0,
+            "title": "Distributed computing"
+          },
+          {
+            "ns": 0,
+            "title": "Doi (identifier)"
+          },
+          {
+            "ns": 0,
+            "title": "Donald Knuth"
+          },
+          {
+            "ns": 0,
+            "title": "Douglas Engelbart"
+          },
+          {
+            "ns": 0,
+            "title": "E. Allen Emerson"
+          },
+          {
+            "ns": 0,
+            "title": "EDSAC"
+          },
+          {
+            "ns": 0,
+            "title": "Eckert–Mauchly Award"
+          },
+          {
+            "ns": 0,
+            "title": "Edgar F. Codd"
+          },
+          {
+            "ns": 0,
+            "title": "Edmund M. Clarke"
+          },
+          {
+            "ns": 0,
+            "title": "Edsger W. Dijkstra"
+          },
+          {
+            "ns": 0,
+            "title": "Edward Feigenbaum"
+          },
+          {
+            "ns": 0,
+            "title": "Edwin Catmull"
+          },
+          {
+            "ns": 0,
+            "title": "Eindhoven University of Technology"
+          },
+          {
+            "ns": 0,
+            "title": "Encyclopedia Britannica"
+          },
+          {
+            "ns": 0,
+            "title": "Enigma cipher"
+          },
+          {
+            "ns": 0,
+            "title": "Error detection and correction"
+          },
+          {
+            "ns": 0,
+            "title": "Ethernet"
+          },
+          {
+            "ns": 0,
+            "title": "Euler (programming language)"
+          },
+          {
+            "ns": 0,
+            "title": "FORTRAN"
+          },
+          {
+            "ns": 0,
+            "title": "Fault tolerance"
+          },
+          {
+            "ns": 0,
+            "title": "Federated Computing Research Conference"
+          },
+          {
+            "ns": 0,
+            "title": "Fernando J. Corbató"
+          },
+          {
+            "ns": 0,
+            "title": "Fields Medal"
+          },
+          {
+            "ns": 0,
+            "title": "Finite Automata"
+          },
+          {
+            "ns": 0,
+            "title": "Floating-point arithmetic"
+          },
+          {
+            "ns": 0,
+            "title": "Formal verification"
+          },
+          {
+            "ns": 0,
+            "title": "Frances Allen"
+          },
+          {
+            "ns": 0,
+            "title": "Fred Brooks"
+          },
+          {
+            "ns": 0,
+            "title": "Genetic and Evolutionary Computation Conference"
+          },
+          {
+            "ns": 0,
+            "title": "Geoffrey Hinton"
+          },
+          {
+            "ns": 0,
+            "title": "Gilles Brassard"
+          },
+          {
+            "ns": 0,
+            "title": "Google"
+          },
+          {
+            "ns": 0,
+            "title": "Google Brain"
+          },
+          {
+            "ns": 0,
+            "title": "Gordon Bell Prize"
+          },
+          {
+            "ns": 0,
+            "title": "Grace Hopper Celebration of Women in Computing"
+          },
+          {
+            "ns": 0,
+            "title": "Grace Murray Hopper Award"
+          },
+          {
+            "ns": 0,
+            "title": "Groupe Bull"
+          },
+          {
+            "ns": 0,
+            "title": "Gödel Prize"
+          },
+          {
+            "ns": 0,
+            "title": "HP Inc."
+          },
+          {
+            "ns": 0,
+            "title": "HP Labs"
+          },
+          {
+            "ns": 0,
+            "title": "Harvard University"
+          },
+          {
+            "ns": 0,
+            "title": "Herbert A. Simon"
+          },
+          {
+            "ns": 0,
+            "title": "History of Programming Languages (conference)"
+          },
+          {
+            "ns": 0,
+            "title": "Hot Chips (symposium)"
+          },
+          {
+            "ns": 0,
+            "title": "IBM Research"
+          },
+          {
+            "ns": 0,
+            "title": "IEEE John von Neumann Medal"
+          },
+          {
+            "ns": 0,
+            "title": "ISBN (identifier)"
+          },
+          {
+            "ns": 0,
+            "title": "Institute for Advanced Study"
+          },
+          {
+            "ns": 0,
+            "title": "Intel"
+          },
+          {
+            "ns": 0,
+            "title": "International Collegiate Programming Contest"
+          },
+          {
+            "ns": 0,
+            "title": "International Conference on Architectural Support for Programming Languages and Operating Systems"
+          },
+          {
+            "ns": 0,
+            "title": "International Conference on Functional Programming"
+          },
+          {
+            "ns": 0,
+            "title": "International Conference on Mobile Computing and Networking"
+          },
+          {
+            "ns": 0,
+            "title": "International Conference on User Modeling, Adaptation, and Personalization"
+          },
+          {
+            "ns": 0,
+            "title": "International Symposium on Computer Architecture"
+          },
+          {
+            "ns": 0,
+            "title": "International Symposium on Memory Management"
+          },
+          {
+            "ns": 0,
+            "title": "International Symposium on Microarchitecture"
+          },
+          {
+            "ns": 0,
+            "title": "International Symposium on Physical Design"
+          },
+          {
+            "ns": 0,
+            "title": "International Symposium on Symbolic and Algebraic Computation"
+          },
+          {
+            "ns": 0,
+            "title": "Internetworking"
+          },
+          {
+            "ns": 0,
+            "title": "Ivan Sutherland"
+          },
+          {
+            "ns": 0,
+            "title": "J. C. Shaw"
+          },
+          {
+            "ns": 0,
+            "title": "JSTOR (identifier)"
+          },
+          {
+            "ns": 0,
+            "title": "Jack Copeland"
+          },
+          {
+            "ns": 0,
+            "title": "Jack Dongarra"
+          },
+          {
+            "ns": 0,
+            "title": "James H. Wilkinson"
+          },
+          {
+            "ns": 0,
+            "title": "Jeffrey Ullman"
+          },
+          {
+            "ns": 0,
+            "title": "Jim Gray (computer scientist)"
+          },
+          {
+            "ns": 0,
+            "title": "John Backus"
+          },
+          {
+            "ns": 0,
+            "title": "John Cocke (computer scientist)"
+          },
+          {
+            "ns": 0,
+            "title": "John Hopcroft"
+          },
+          {
+            "ns": 0,
+            "title": "John L. Hennessy"
+          },
+          {
+            "ns": 0,
+            "title": "John McCarthy (computer scientist)"
+          },
+          {
+            "ns": 0,
+            "title": "Joint Conference on Digital Libraries"
+          },
+          {
+            "ns": 0,
+            "title": "Joseph Sifakis"
+          },
+          {
+            "ns": 0,
+            "title": "Journal of the ACM"
+          },
+          {
+            "ns": 0,
+            "title": "Judea Pearl"
+          },
+          {
+            "ns": 0,
+            "title": "Juris Hartmanis"
+          },
+          {
+            "ns": 0,
+            "title": "Ken Kennedy Award"
+          },
+          {
+            "ns": 0,
+            "title": "Ken Thompson"
+          },
+          {
+            "ns": 0,
+            "title": "Ken Thompson (computer programmer)"
+          },
+          {
+            "ns": 0,
+            "title": "Kenneth E. Iverson"
+          },
+          {
+            "ns": 0,
+            "title": "Knuth Prize"
+          },
+          {
+            "ns": 0,
+            "title": "Kristen Nygaard"
+          },
+          {
+            "ns": 0,
+            "title": "Leonard Adleman"
+          },
+          {
+            "ns": 0,
+            "title": "Leslie Lamport"
+          },
+          {
+            "ns": 0,
+            "title": "Leslie Valiant"
+          },
+          {
+            "ns": 0,
+            "title": "Linear algebra"
+          },
+          {
+            "ns": 0,
+            "title": "List of awards considered the highest in a field"
+          },
+          {
+            "ns": 0,
+            "title": "List of awards named after people"
+          },
+          {
+            "ns": 0,
+            "title": "List of computer-related awards"
+          },
+          {
+            "ns": 0,
+            "title": "List of computer science awards"
+          },
+          {
+            "ns": 0,
+            "title": "List of pioneers in computer science"
+          },
+          {
+            "ns": 0,
+            "title": "List of prizes known as the Nobel or the highest honors of a field"
+          },
+          {
+            "ns": 0,
+            "title": "List processing"
+          },
+          {
+            "ns": 0,
+            "title": "Local area network"
+          },
+          {
+            "ns": 0,
+            "title": "Logic of Computable Functions"
+          },
+          {
+            "ns": 0,
+            "title": "Logical clock"
+          },
+          {
+            "ns": 0,
+            "title": "MCI Communications"
+          },
+          {
+            "ns": 0,
+            "title": "ML (programming language)"
+          },
+          {
+            "ns": 0,
+            "title": "Manuel Blum"
+          },
+          {
+            "ns": 0,
+            "title": "Martin Hellman"
+          },
+          {
+            "ns": 0,
+            "title": "Marvin Minsky"
+          },
+          {
+            "ns": 0,
+            "title": "Massachusetts Institute of Technology"
+          },
+          {
+            "ns": 0,
+            "title": "Maurice Wilkes"
+          },
+          {
+            "ns": 0,
+            "title": "McGraw-Hill"
+          },
+          {
+            "ns": 0,
+            "title": "Meta AI"
+          },
+          {
+            "ns": 0,
+            "title": "Michael O. Rabin"
+          },
+          {
+            "ns": 0,
+            "title": "Michael Stonebraker"
+          },
+          {
+            "ns": 0,
+            "title": "Microprocessor"
+          },
+          {
+            "ns": 0,
+            "title": "Microsoft"
+          },
+          {
+            "ns": 0,
+            "title": "Microsoft Research"
+          },
+          {
+            "ns": 0,
+            "title": "Mila (research institute)"
+          },
+          {
+            "ns": 0,
+            "title": "Model checking"
+          },
+          {
+            "ns": 0,
+            "title": "Modula"
+          },
+          {
+            "ns": 0,
+            "title": "Multics"
+          },
+          {
+            "ns": 0,
+            "title": "NP-completeness"
+          },
+          {
+            "ns": 0,
+            "title": "National Physical Laboratory (United Kingdom)"
+          },
+          {
+            "ns": 0,
+            "title": "Network World"
+          },
+          {
+            "ns": 0,
+            "title": "Network flow problem"
+          },
+          {
+            "ns": 0,
+            "title": "New York University"
+          },
+          {
+            "ns": 0,
+            "title": "Niklaus Wirth"
+          },
+          {
+            "ns": 0,
+            "title": "Nokia Bell Labs"
+          },
+          {
+            "ns": 0,
+            "title": "Nondeterministic finite automaton"
+          },
+          {
+            "ns": 0,
+            "title": "Norwegian Computing Center"
+          },
+          {
+            "ns": 0,
+            "title": "Numerical analysis"
+          },
+          {
+            "ns": 0,
+            "title": "Numerical method"
+          },
+          {
+            "ns": 0,
+            "title": "Oak Ridge National Laboratory"
+          },
+          {
+            "ns": 0,
+            "title": "Object-oriented programming"
+          },
+          {
+            "ns": 0,
+            "title": "Ole-Johan Dahl"
+          },
+          {
+            "ns": 0,
+            "title": "Operating system"
+          },
+          {
+            "ns": 0,
+            "title": "Operational semantics"
+          },
+          {
+            "ns": 0,
+            "title": "Optimizing compiler"
+          },
+          {
+            "ns": 0,
+            "title": "P (complexity)"
+          },
+          {
+            "ns": 0,
+            "title": "Paris Kanellakis Award"
+          },
+          {
+            "ns": 0,
+            "title": "Parsing"
+          },
+          {
+            "ns": 0,
+            "title": "Pascal (programming language)"
+          },
+          {
+            "ns": 0,
+            "title": "Pat Hanrahan"
+          },
+          {
+            "ns": 0,
+            "title": "Peter Naur"
+          },
+          {
+            "ns": 0,
+            "title": "Pixar"
+          },
+          {
+            "ns": 0,
+            "title": "Princeton University"
+          },
+          {
+            "ns": 0,
+            "title": "Probably approximately correct learning"
+          },
+          {
+            "ns": 0,
+            "title": "Program libraries"
+          },
+          {
+            "ns": 0,
+            "title": "Program verification"
+          },
+          {
+            "ns": 0,
+            "title": "Programming Language Design and Implementation"
+          },
+          {
+            "ns": 0,
+            "title": "Programming language"
+          },
+          {
+            "ns": 0,
+            "title": "Pseudorandom number generator"
+          },
+          {
+            "ns": 0,
+            "title": "Public-key cryptography"
+          },
+          {
+            "ns": 0,
+            "title": "RAND Corporation"
+          },
+          {
+            "ns": 0,
+            "title": "RISKS Digest"
+          },
+          {
+            "ns": 0,
+            "title": "RSA cryptosystem"
+          },
+          {
+            "ns": 0,
+            "title": "Raj Reddy"
+          },
+          {
+            "ns": 0,
+            "title": "Reader (academic rank)"
+          },
+          {
+            "ns": 0,
+            "title": "Reduced instruction set computer"
+          },
+          {
+            "ns": 0,
+            "title": "Register allocation"
+          },
+          {
+            "ns": 0,
+            "title": "Reinforcement learning"
+          },
+          {
+            "ns": 0,
+            "title": "Replicated state machine"
+          },
+          {
+            "ns": 0,
+            "title": "Rice University"
+          },
+          {
+            "ns": 0,
+            "title": "Richard E. Stearns"
+          },
+          {
+            "ns": 0,
+            "title": "Richard Hamming"
+          },
+          {
+            "ns": 0,
+            "title": "Richard M. Karp"
+          },
+          {
+            "ns": 0,
+            "title": "Richard S. Sutton"
+          },
+          {
+            "ns": 0,
+            "title": "Richard Tapia Celebration of Diversity in Computing"
+          },
+          {
+            "ns": 0,
+            "title": "Robert Kahn"
+          },
+          {
+            "ns": 0,
+            "title": "Robert Kahn (computer scientist)"
+          },
+          {
+            "ns": 0,
+            "title": "Robert Metcalfe"
+          },
+          {
+            "ns": 0,
+            "title": "Robert Tarjan"
+          },
+          {
+            "ns": 0,
+            "title": "Robert W. Floyd"
+          },
+          {
+            "ns": 0,
+            "title": "Robin Milner"
+          },
+          {
+            "ns": 0,
+            "title": "Ron Rivest"
+          },
+          {
+            "ns": 0,
+            "title": "S2CID (identifier)"
+          },
+          {
+            "ns": 0,
+            "title": "SIAM/ACM Prize in Computational Science and Engineering"
+          },
+          {
+            "ns": 0,
+            "title": "SIGACCESS"
+          },
+          {
+            "ns": 0,
+            "title": "SIGAI"
+          },
+          {
+            "ns": 0,
+            "title": "SIGCHI"
+          },
+          {
+            "ns": 0,
+            "title": "SIGCOMM"
+          },
+          {
+            "ns": 0,
+            "title": "SIGCSE"
+          },
+          {
+            "ns": 0,
+            "title": "SIGCSE Technical Symposium on Computer Science Education"
+          },
+          {
+            "ns": 0,
+            "title": "SIGDOC"
+          },
+          {
+            "ns": 0,
+            "title": "SIGGRAPH"
+          },
+          {
+            "ns": 0,
+            "title": "SIGKDD"
+          },
+          {
+            "ns": 0,
+            "title": "SIGMETRICS"
+          },
+          {
+            "ns": 0,
+            "title": "SIGMM"
+          },
+          {
+            "ns": 0,
+            "title": "SIGMOBILE"
+          },
+          {
+            "ns": 0,
+            "title": "SIGMOD"
+          },
+          {
+            "ns": 0,
+            "title": "SIGPLAN"
+          },
+          {
+            "ns": 0,
+            "title": "SIGSAM"
+          },
+          {
+            "ns": 0,
+            "title": "SIGSOFT"
+          },
+          {
+            "ns": 0,
+            "title": "SIGUCCS"
+          },
+          {
+            "ns": 0,
+            "title": "SPLASH (conference)"
+          },
+          {
+            "ns": 0,
+            "title": "Safety and liveness properties"
+          },
+          {
+            "ns": 0,
+            "title": "Semantics"
+          },
+          {
+            "ns": 0,
+            "title": "Sequential consistency"
+          },
+          {
+            "ns": 0,
+            "title": "Shafi Goldwasser"
+          },
+          {
+            "ns": 0,
+            "title": "Silvio Micali"
+          },
+          {
+            "ns": 0,
+            "title": "Simula"
+          },
+          {
+            "ns": 0,
+            "title": "Sketchpad"
+          },
+          {
+            "ns": 0,
+            "title": "Smalltalk"
+          },
+          {
+            "ns": 0,
+            "title": "Special Interest Group on Design Automation"
+          },
+          {
+            "ns": 0,
+            "title": "Special Interest Group on Information Retrieval"
+          },
+          {
+            "ns": 0,
+            "title": "Stanford University"
+          },
+          {
+            "ns": 0,
+            "title": "Stanley Gill"
+          },
+          {
+            "ns": 0,
+            "title": "Stephen Cook"
+          },
+          {
+            "ns": 0,
+            "title": "Steven A. Coons Award"
+          },
+          {
+            "ns": 0,
+            "title": "Strength reduction"
+          },
+          {
+            "ns": 0,
+            "title": "Sun Microsystems"
+          },
+          {
+            "ns": 0,
+            "title": "Symposium on Computational Geometry"
+          },
+          {
+            "ns": 0,
+            "title": "Symposium on Discrete Algorithms"
+          },
+          {
+            "ns": 0,
+            "title": "Symposium on Operating Systems Principles"
+          },
+          {
+            "ns": 0,
+            "title": "Symposium on Parallelism in Algorithms and Architectures"
+          },
+          {
+            "ns": 0,
+            "title": "Symposium on Principles of Database Systems"
+          },
+          {
+            "ns": 0,
+            "title": "Symposium on Principles of Distributed Computing"
+          },
+          {
+            "ns": 0,
+            "title": "Symposium on Principles of Programming Languages"
+          },
+          {
+            "ns": 0,
+            "title": "Symposium on Theory of Computing"
+          },
+          {
+            "ns": 0,
+            "title": "TCP/IP"
+          },
+          {
+            "ns": 0,
+            "title": "Tablet computer"
+          },
+          {
+            "ns": 0,
+            "title": "Temporal logic"
+          },
+          {
+            "ns": 0,
+            "title": "The Art of Computer Programming"
+          },
+          {
+            "ns": 0,
+            "title": "Theoretical computer science"
+          },
+          {
+            "ns": 0,
+            "title": "Theory of computation"
+          },
+          {
+            "ns": 0,
+            "title": "Tim Berners-Lee"
+          },
+          {
+            "ns": 0,
+            "title": "Time-sharing"
+          },
+          {
+            "ns": 0,
+            "title": "Tony Hoare"
+          },
+          {
+            "ns": 0,
+            "title": "Transaction processing"
+          },
+          {
+            "ns": 0,
+            "title": "Transactions of the American Mathematical Society"
+          },
+          {
+            "ns": 0,
+            "title": "Type inference"
+          },
+          {
+            "ns": 0,
+            "title": "Type safety"
+          },
+          {
+            "ns": 0,
+            "title": "Umesh Vazirani"
+          },
+          {
+            "ns": 0,
+            "title": "University of Alberta"
+          },
+          {
+            "ns": 0,
+            "title": "University of California, Berkeley"
+          },
+          {
+            "ns": 0,
+            "title": "University of California, Los Angeles"
+          },
+          {
+            "ns": 0,
+            "title": "University of Cambridge"
+          },
+          {
+            "ns": 0,
+            "title": "University of Chicago"
+          },
+          {
+            "ns": 0,
+            "title": "University of Copenhagen"
+          },
+          {
+            "ns": 0,
+            "title": "University of Edinburgh"
+          },
+          {
+            "ns": 0,
+            "title": "University of Manchester"
+          },
+          {
+            "ns": 0,
+            "title": "University of Massachusetts Amherst"
+          },
+          {
+            "ns": 0,
+            "title": "University of North Carolina at Chapel Hill"
+          },
+          {
+            "ns": 0,
+            "title": "University of Oslo"
+          },
+          {
+            "ns": 0,
+            "title": "University of Oxford"
+          },
+          {
+            "ns": 0,
+            "title": "University of Southern California"
+          },
+          {
+            "ns": 0,
+            "title": "University of Tennessee"
+          },
+          {
+            "ns": 0,
+            "title": "University of Texas at Austin"
+          },
+          {
+            "ns": 0,
+            "title": "University of Toronto"
+          },
+          {
+            "ns": 0,
+            "title": "University of Zurich"
+          },
+          {
+            "ns": 0,
+            "title": "Université de Montréal"
+          },
+          {
+            "ns": 0,
+            "title": "Unix"
+          },
+          {
+            "ns": 0,
+            "title": "Upsilon Pi Epsilon"
+          },
+          {
+            "ns": 0,
+            "title": "Vint Cerf"
+          },
+          {
+            "ns": 0,
+            "title": "Web browser"
+          },
+          {
+            "ns": 0,
+            "title": "Weizmann Institute of Science"
+          },
+          {
+            "ns": 0,
+            "title": "Whitfield Diffie"
+          },
+          {
+            "ns": 0,
+            "title": "William Kahan"
+          },
+          {
+            "ns": 0,
+            "title": "Word processor"
+          },
+          {
+            "ns": 0,
+            "title": "Workstation"
+          },
+          {
+            "ns": 0,
+            "title": "World War II"
+          },
+          {
+            "ns": 0,
+            "title": "World Wide Web"
+          },
+          {
+            "ns": 0,
+            "title": "World Wide Web Consortium"
+          },
+          {
+            "ns": 0,
+            "title": "XRDS (magazine)"
+          },
+          {
+            "ns": 0,
+            "title": "Xerox Alto"
+          },
+          {
+            "ns": 0,
+            "title": "Yann LeCun"
+          },
+          {
+            "ns": 0,
+            "title": "Yoshua Bengio"
+          }
+        ],
+        "ns": 0,
+        "pageid": 31093,
+        "pagelanguage": "en",
+        "pagelanguagedir": "ltr",
+        "pagelanguagehtmlcode": "en",
+        "title": "Turing Award",
+        "touched": "2026-04-27T07:04:04Z"
+      }
+    ]
+  }
+}

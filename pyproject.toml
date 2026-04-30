@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 dependencies = [
   "PyYAML>=6.0",
   "requests>=2.31",
+  "pypdf>=5.5",
 ]
 
 [project.scripts]

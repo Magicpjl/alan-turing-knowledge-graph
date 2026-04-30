@@ -1,0 +1,1462 @@
+{
+  "allowed_domains": [
+    "awards.acm.org",
+    "bletchleypark.org.uk",
+    "britannica.com",
+    "computerhistory.org",
+    "en.wikipedia.org",
+    "kings.cam.ac.uk",
+    "manchester.ac.uk",
+    "npl.co.uk",
+    "turingarchive.kings.cam.ac.uk"
+  ],
+  "content_kind_counts": [
+    {
+      "content_kind": "wikipedia",
+      "count": 141
+    },
+    {
+      "content_kind": "html",
+      "count": 81
+    },
+    {
+      "content_kind": "seed",
+      "count": 23
+    }
+  ],
+  "discovered_page_count": 79,
+  "doc_count": 245,
+  "failure_count": 138,
+  "failures": [
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Ada Lovelace",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Universal Turing machine",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) Operation timed out after 25003 milliseconds with 10 bytes received",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Artificial intelligence",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:Wikipedia page not found for Intelligent Machinery",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Intelligent Machinery",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Manchester Mark 1",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:Wikipedia page not found for Delilah (cipher machine)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Delilah (cipher machine)",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Donald Davies",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "James H. Wilkinson",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Maurice Wilkes",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Newmanry",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Lorenz cipher",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Tunny",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Cryptanalysis",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Stored-program computer",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) Operation timed out after 25002 milliseconds with 10 bytes received",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Computer science",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Mathematical logic",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Computable function",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Recursive function",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Ferranti",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "discovery_seed_failed:curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Turing pattern",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "filtered_or_empty",
+      "source_type": "wikipedia",
+      "status": "skipped",
+      "title": "Hugh Alexander",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Ada Lovelace",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Universal Turing machine",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Artificial intelligence",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "Wikipedia page not found for Intelligent Machinery",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Intelligent Machinery",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Manchester Mark 1",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "Wikipedia page not found for Delilah (cipher machine)",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Delilah (cipher machine)",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Donald Davies",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "James H. Wilkinson",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Maurice Wilkes",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Newmanry",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Lorenz cipher",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Tunny",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Cryptanalysis",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Stored-program computer",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Computer science",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Mathematical logic",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) Operation timed out after 25001 milliseconds with 10 bytes received",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Computable function",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Recursive function",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Ferranti",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Turing pattern",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Systems of Logic Based on Ordinals",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Princeton.edu",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Systems of Logic Based on Ordinals",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Princeton, NJ",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Systems of Logic Based on Ordinals",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Princeton",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Systems of Logic Based on Ordinals",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Legacy of Alan Turing",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Systems of Logic Based on Ordinals",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Turing reduction",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Systems of Logic Based on Ordinals",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Turing degree",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Systems of Logic Based on Ordinals",
+      "provider": "wikipedia",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 10 bytes received",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Turing's proof",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Systems of Logic Based on Ordinals",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Ordinal logic",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Turing Award",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "ACM Symposium on User Interface Software and Technology",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Turing Award",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Alonzo Church Award",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Turing Award",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Alan Perlis",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Turing Award",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Alan Kay",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Turing Award",
+      "provider": "wikipedia",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Grace Hopper Celebration of Women in Computing",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Turing Award",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "IEEE John von Neumann Medal",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Turing Award",
+      "provider": "wikipedia",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 10 bytes received",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "Public-key cryptography",
+      "url": ""
+    },
+    {
+      "content_kind": "wikipedia",
+      "discovered_from": "Turing Award",
+      "provider": "wikipedia",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "wikipedia",
+      "status": "failed",
+      "title": "University of Cambridge",
+      "url": ""
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "official_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "ACM A.M. Turing Award",
+      "url": "https://awards.acm.org/turing"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "official_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "University of Manchester: Heritage Heroes",
+      "url": "https://www.manchester.ac.uk/about/heritage-and-history/heritage-heroes/alan-turing/"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: About the Archive",
+      "url": "https://turingarchive.kings.cam.ac.uk/about-the-archive"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Working Papers",
+      "url": "https://turingarchive.kings.cam.ac.uk/computer-design-and-intelligence"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Biographical and Personal Documents",
+      "url": "https://turingarchive.kings.cam.ac.uk/browse-biographical-and-personal-documents"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Publications, Lectures, and Talks",
+      "url": "https://turingarchive.kings.cam.ac.uk/browse-publications-lectures-and-talks"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Unpublished Manuscripts and Drafts",
+      "url": "https://turingarchive.kings.cam.ac.uk/browse-unpublished-manuscripts-and-drafts"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Correspondence",
+      "url": "https://turingarchive.kings.cam.ac.uk/browse-correspondence"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Morphogenesis Notes",
+      "url": "https://turingarchive.kings.cam.ac.uk/material-given-kings-college-cambridge-1960-amtk/amt-k-3"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Lecture Notes",
+      "url": "https://turingarchive.kings.cam.ac.uk/publications-lectures-and-talks-amtb/amt-b-5"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Quoted Lecture",
+      "url": "https://turingarchive.kings.cam.ac.uk/publications-lectures-and-talks-amtb/amt-b-19"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Correspondence Sample",
+      "url": "https://turingarchive.kings.cam.ac.uk/correspondence-amtd/amt-d-4"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Alan Turing as Computer Designer",
+      "url": "https://www.britannica.com/biography/Alan-Turing/Computer-designer"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Alan Turing Summary",
+      "url": "https://www.britannica.com/summary/Alan-Turing"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Turing Test",
+      "url": "https://www.britannica.com/technology/Turing-test"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Computability",
+      "url": "https://www.britannica.com/topic/computability"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Morphogenesis",
+      "url": "https://www.britannica.com/science/morphogenesis"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "discovery_seed_failed:curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Bletchley Park",
+      "url": "https://www.britannica.com/place/Bletchley-Park"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "discovery_seed_failed:curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Enigma Machine",
+      "url": "https://www.britannica.com/topic/Enigma-German-code-device"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "discovery_seed_failed:curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: University of Cambridge",
+      "url": "https://www.britannica.com/topic/University-of-Cambridge"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "discovery_seed_failed:curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Princeton University",
+      "url": "https://www.britannica.com/topic/Princeton-University"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "official_page",
+      "reason": "curl: (28) Operation timed out after 25003 milliseconds with 0 bytes received",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "ACM A.M. Turing Award",
+      "url": "https://awards.acm.org/turing"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "official_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "University of Manchester: Heritage Heroes",
+      "url": "https://www.manchester.ac.uk/about/heritage-and-history/heritage-heroes/alan-turing/"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "King's College: Alan Mathison Turing",
+      "provider": "official_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "GTF - King's Summer Research Programme 2026",
+      "url": "https://www.kings.cam.ac.uk/research/research-opportunities/global-talent-fund-kings-college-summer-research-programme-2026"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "King's College: Alan Mathison Turing",
+      "provider": "official_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Filming and photography enquiries",
+      "url": "https://www.kings.cam.ac.uk/filming-and-photography-kings-college"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "King's College: Alan Mathison Turing",
+      "provider": "official_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "The Chapel podcast",
+      "url": "https://www.kings.cam.ac.uk/encounters-kings-college-chapel-podcast"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "King's College: Alan Mathison Turing",
+      "provider": "official_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Chapel",
+      "url": "https://www.kings.cam.ac.uk/kings-college-chapel"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "King's College: Alan Mathison Turing",
+      "provider": "official_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Choir",
+      "url": "https://www.kings.cam.ac.uk/kings-college-choir"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "King's College: Alan Mathison Turing",
+      "provider": "official_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Computing & Society",
+      "url": "https://www.kings.cam.ac.uk/research/computing-society"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "King's College: Alan Mathison Turing",
+      "provider": "official_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Leave a Legacy",
+      "url": "https://www.kings.cam.ac.uk/alumni/supporting-kings/leave-legacy"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "King's College: Alan Mathison Turing",
+      "provider": "official_page",
+      "reason": "curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to www.kings.cam.ac.uk:443",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Archives",
+      "url": "https://www.kings.cam.ac.uk/research/archives"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "NPL: Donald Davies",
+      "provider": "official_page",
+      "reason": "filtered_or_empty",
+      "source_type": "official_page",
+      "status": "skipped",
+      "title": "The measure of us",
+      "url": "https://www.npl.co.uk/careers/the-measure-of-us"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: About the Archive",
+      "url": "https://turingarchive.kings.cam.ac.uk/about-the-archive"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Working Papers",
+      "url": "https://turingarchive.kings.cam.ac.uk/computer-design-and-intelligence"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Biographical and Personal Documents",
+      "url": "https://turingarchive.kings.cam.ac.uk/browse-biographical-and-personal-documents"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Publications, Lectures, and Talks",
+      "url": "https://turingarchive.kings.cam.ac.uk/browse-publications-lectures-and-talks"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Unpublished Manuscripts and Drafts",
+      "url": "https://turingarchive.kings.cam.ac.uk/browse-unpublished-manuscripts-and-drafts"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Correspondence",
+      "url": "https://turingarchive.kings.cam.ac.uk/browse-correspondence"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Morphogenesis Notes",
+      "url": "https://turingarchive.kings.cam.ac.uk/material-given-kings-college-cambridge-1960-amtk/amt-k-3"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Lecture Notes",
+      "url": "https://turingarchive.kings.cam.ac.uk/publications-lectures-and-talks-amtb/amt-b-5"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Quoted Lecture",
+      "url": "https://turingarchive.kings.cam.ac.uk/publications-lectures-and-talks-amtb/amt-b-19"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Digital Archive: Correspondence Sample",
+      "url": "https://turingarchive.kings.cam.ac.uk/correspondence-amtd/amt-d-4"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Turing Digital Archive",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Turing Celebration Day, Cambridge, 1 Oct. 1997 - AMT/E Videos of lectures and talks given on this day, and a copy of a lecture given by Professor Robin Milner. These items are held in the King's College Archive Centre and are not available online. arrow_forward_ios Read more",
+      "url": "https://turingarchive.kings.cam.ac.uk/browse-turing-celebration-day-cambridge-1-oct-1997"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Turing Digital Archive",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Nicholas Furbank - AMT/F Papers received from Philip Nicholas Furbank (1920-2014), one of Turing's friends and executors. arrow_forward_ios Read more",
+      "url": "https://turingarchive.kings.cam.ac.uk/taxonomy/term/309"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Turing Digital Archive",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Hanslope Park Delilah Papers - AMT/H Papers related to AMT's Delilah project at Hanslope Park. arrow_forward_ios Read more",
+      "url": "https://turingarchive.kings.cam.ac.uk/taxonomy/term/311"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Turing Digital Archive",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "reorder Use the archive index",
+      "url": "https://turingarchive.kings.cam.ac.uk/archive-index"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Turing Digital Archive",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "search Search the archive",
+      "url": "https://turingarchive.kings.cam.ac.uk/search"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Turing Digital Archive",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "About the Archive",
+      "url": "https://turingarchive.kings.cam.ac.uk/about-archive"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Turing Digital Archive",
+      "provider": "archive_page",
+      "reason": "curl: (3) URL rejected: Malformed input to a URL function",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "Material given to Kings College, Cambridge, in 1960 - AMT/K Includes more of Turing's letters to his mother, diagrams relating to morphogenesis, press articles and obituaries, a précis of Einstein's Theory of Relativity, and photographs of Turing. arrow_forward_ios Read more",
+      "url": "https://turingarchive.kings.cam.ac.uk/browse-material-given-to-kings College-cambridge-in-1960"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Turing Digital Archive: About Alan Turing",
+      "provider": "archive_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "archive_page",
+      "status": "failed",
+      "title": "here",
+      "url": "https://turingarchive.kings.cam.ac.uk/turing-quotes"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Alan Turing as Computer Designer",
+      "url": "https://www.britannica.com/biography/Alan-Turing/Computer-designer"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Alan Turing Summary",
+      "url": "https://www.britannica.com/summary/Alan-Turing"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 5467 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Turing Test",
+      "url": "https://www.britannica.com/technology/Turing-test"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Computability",
+      "url": "https://www.britannica.com/topic/computability"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Morphogenesis",
+      "url": "https://www.britannica.com/science/morphogenesis"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Bletchley Park",
+      "url": "https://www.britannica.com/place/Bletchley-Park"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Enigma Machine",
+      "url": "https://www.britannica.com/topic/Enigma-German-code-device"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "curl: (28) Operation timed out after 25003 milliseconds with 0 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: University of Cambridge",
+      "url": "https://www.britannica.com/topic/University-of-Cambridge"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Britannica: Princeton University",
+      "url": "https://www.britannica.com/topic/Princeton-University"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Alan Turing",
+      "provider": "reference_page",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Artificial intelligence pioneer",
+      "url": "https://www.britannica.com/biography/Alan-Turing/Computer-designer#ref214879"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Alan Turing",
+      "provider": "reference_page",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "See all videos for this article",
+      "url": "https://www.britannica.com/biography/Alan-Turing/images-videos"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Alan Turing",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Quick Facts & Related Topics",
+      "url": "https://www.britannica.com/facts/Alan-Turing"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Alan Turing",
+      "provider": "reference_page",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "References & Edit History",
+      "url": "https://www.britannica.com/biography/Alan-Turing/additional-info"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Alan Turing",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "The Entscheidungsproblem",
+      "url": "https://www.britannica.com/biography/Alan-Turing#ref330984"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Alan Turing",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "The Church-Turing thesis",
+      "url": "https://www.britannica.com/biography/Alan-Turing#ref330985"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Alan Turing",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Early life and career",
+      "url": "https://www.britannica.com/biography/Alan-Turing#ref214876"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Alan Turing",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "computer science",
+      "url": "https://www.britannica.com/science/computer-science"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Turing Machine",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "References & Edit History",
+      "url": "https://www.britannica.com/technology/Turing-machine/additional-info"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Turing Machine",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "See all related content",
+      "url": "https://www.britannica.com/facts/Turing-machine"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Turing Machine",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "Turing computability",
+      "url": "https://www.britannica.com/topic/Turing-computability"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Turing Machine",
+      "provider": "reference_page",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "History",
+      "url": "https://www.britannica.com/technology/Turing-machine/additional-info#history"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Turing Machine",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "History & Society",
+      "url": "https://www.britannica.com/History-Society"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Turing Machine",
+      "provider": "reference_page",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "digital computers",
+      "url": "https://www.britannica.com/technology/digital-computer"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Turing Machine",
+      "provider": "reference_page",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "World History",
+      "url": "https://www.britannica.com/browse/World-History"
+    },
+    {
+      "content_kind": "html",
+      "discovered_from": "Britannica: Turing Machine",
+      "provider": "reference_page",
+      "reason": "curl: (28) Operation timed out after 25002 milliseconds with 0 bytes received",
+      "source_type": "reference_page",
+      "status": "failed",
+      "title": "memory",
+      "url": "https://www.britannica.com/technology/computer-memory"
+    },
+    {
+      "content_kind": "pdf",
+      "discovered_from": "",
+      "provider": "official_pdf",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL PDF: ACE Proposal",
+      "url": "https://www.npl.co.uk/getattachment/ea5c6585-0929-4713-962c-2306f8dcf1f2/turing-proposal-Alan-LR.pdf?lang=en-US"
+    },
+    {
+      "content_kind": "pdf",
+      "discovered_from": "",
+      "provider": "official_pdf",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL PDF: Intelligent Machinery",
+      "url": "https://www.npl.co.uk/getattachment/84156b8e-1b00-45b7-9f5e-3179cfa458c5/80916595-Intelligent-Machinery.pdf?lang=en-US"
+    },
+    {
+      "content_kind": "pdf",
+      "discovered_from": "",
+      "provider": "official_pdf",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL PDF: Turing Note",
+      "url": "https://www.npl.co.uk/getattachment/2b63a607-8c20-4e25-82dc-b945c6cbca9f/83329862-Turing-Note.pdf?lang=en-US"
+    },
+    {
+      "content_kind": "pdf",
+      "discovered_from": "",
+      "provider": "official_pdf",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL PDF: Progress Report on the ACE",
+      "url": "https://www.npl.co.uk/getattachment/9ca58e00-339b-4e0c-b2a4-7c4d1c937e7c/100510714-Progress-Report-on-the-ACE.pdf?lang=en-US"
+    },
+    {
+      "content_kind": "pdf",
+      "discovered_from": "",
+      "provider": "official_pdf",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "NPL PDF: ACE Press Coverage",
+      "url": "https://www.npl.co.uk/getattachment/f3796e80-b190-414d-82d8-4ff505e90e14/Newspaper-reports-from-1950-about-the-ACE-computer.pdf?lang=en-US"
+    },
+    {
+      "content_kind": "pdf",
+      "discovered_from": "NPL: Donald Davies",
+      "provider": "official_pdf",
+      "reason": "curl: (28) SSL connection timeout",
+      "source_type": "official_page",
+      "status": "failed",
+      "title": "Packet Switching: The first steps on the road to the information society",
+      "url": "https://www.npl.co.uk/getattachment/de2d9db5-999d-4a75-99ce-6730b8c204a6/UK-role-in-Packet-Switching-(1).pdf?lang=en-US"
+    }
+  ],
+  "generated_at": "2026-04-29T17:03:57.921175+00:00",
+  "output_path": "data/runtime/turing_corpus_large.jsonl",
+  "profile": "large",
+  "provider_counts": [
+    {
+      "count": 141,
+      "provider": "wikipedia"
+    },
+    {
+      "count": 62,
+      "provider": "official_page"
+    },
+    {
+      "count": 23,
+      "provider": "local_seed"
+    },
+    {
+      "count": 13,
+      "provider": "reference_page"
+    },
+    {
+      "count": 6,
+      "provider": "archive_page"
+    }
+  ],
+  "remote_doc_count": 224,
+  "seed_only": false,
+  "skipped_page_count": 2,
+  "source_type_counts": [
+    {
+      "count": 141,
+      "source_type": "wikipedia"
+    },
+    {
+      "count": 62,
+      "source_type": "official_page"
+    },
+    {
+      "count": 23,
+      "source_type": "local_seed"
+    },
+    {
+      "count": 13,
+      "source_type": "reference_page"
+    },
+    {
+      "count": 6,
+      "source_type": "archive_page"
+    }
+  ]
+}

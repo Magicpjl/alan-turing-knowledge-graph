@@ -30,19 +30,23 @@ root_paths:
 
 remote_sources:
   wikidata:
-    enabled_by_default: false
+    enabled_by_default: true
     endpoint: "https://query.wikidata.org/sparql"
     seed_qids: ["Q7251"]
   dbpedia:
     enabled_by_default: false
     endpoint: "https://dbpedia.org/sparql"
   wikipedia:
-    enabled_by_default: false
+    enabled_by_default: true
     api: "https://en.wikipedia.org/w/api.php"
     pages: ["Alan Turing", "Turing machine", "Automatic Computing Engine", "Bletchley Park"]
   turing_digital_archive:
-    enabled_by_default: false
+    enabled_by_default: true
     base_url: "https://turingarchive.kings.cam.ac.uk/"
+    seed_items:
+      - title: "Turing Digital Archive"
+        path: ""
+        type: "ArchiveItem"
 
 index:
   vector_dimensions: 256

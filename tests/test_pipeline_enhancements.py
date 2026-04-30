@@ -10,9 +10,10 @@ from turing_kg.entity_linking import CandidateGenerator, CollectiveLinker, LLMRe
 from turing_kg.extraction import ConstrainedExtractor
 from turing_kg.fusion import DerivedFactBuilder, SameAsMatcher
 from turing_kg.io_utils import stable_id
-from turing_kg.models import FactCandidate, SourceDoc
+from turing_kg.models import FactCandidate, SourceDoc, TaxonomyNode
 from turing_kg.taxonomy.index import TaxonomyIndex
 from turing_kg.taxonomy.sources import LocalSeedSource
+from turing_kg.validation import OntologyValidator
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,6 +154,487 @@ class PipelineEnhancementTests(unittest.TestCase):
 
         self.assertNotIn("Automatic Computing Engine", person_mentions)
         self.assertNotIn("National Physical Laboratory", person_mentions)
+
+    def test_rule_extractor_filters_noisy_heuristic_person_and_org_mentions(self) -> None:
+        extractor = ConstrainedExtractor(self.schema, self.taxonomy)
+        doc = SourceDoc(
+            id="test-doc-005a",
+            title="Noisy heuristic mentions doc",
+            text=(
+                "Government Code influenced Manchester Mark during wartime. "
+                "The Turing Digital preserved papers for the British Empire. "
+                "Alan Turing later lectured at The University."
+            ),
+        )
+
+        _, context = extractor.extract_document(doc)
+        unresolved = {
+            (row["text"], row["expected_type"], row["detected_by"])
+            for row in context["unresolved_mentions"]
+        }
+
+        self.assertNotIn(("Government Code", "Person", "heuristic_person"), unresolved)
+        self.assertNotIn(("Manchester Mark", "Person", "heuristic_person"), unresolved)
+        self.assertNotIn(("The Turing Digital", "Person", "heuristic_person"), unresolved)
+        self.assertNotIn(("British Empire", "Person", "heuristic_person"), unresolved)
+        self.assertNotIn(("The University", "Organization", "heuristic_organization"), unresolved)
+
+    def test_rule_extractor_prefers_person_type_for_archive_mentions_alan_turing(self) -> None:
+        taxonomy = TaxonomyIndex(
+            [
+                *self.taxonomy.nodes,
+                TaxonomyNode(
+                    canonical_name="Alan Turing",
+                    aliases=["Alan Turing"],
+                    type="ArchiveItem",
+                    parent_path=["Alan Turing KG", "Archive Items", "Synthetic"],
+                    description="Synthetic archive record used for regression testing.",
+                    source_ids={"local_seed": "local:synthetic_archive_alan_turing"},
+                    node_id="ent_archive_alan_turing",
+                ),
+            ]
+        )
+        extractor = ConstrainedExtractor(self.schema, taxonomy)
+        doc = SourceDoc(
+            id="test-doc-005b",
+            title="Archive mention doc",
+            text="Turing Digital Archive mentions Alan Turing and documents the Automatic Computing Engine.",
+        )
+
+        facts, context = extractor.extract_document(doc)
+        mention_pairs = {(row["text"], row["expected_type"]) for row in context["mentions"]}
+
+        self.assertIn(("Alan Turing", "Person"), mention_pairs)
+        self.assertNotIn(("Alan Turing", "ArchiveItem"), mention_pairs)
+        self.assertTrue(
+            any(
+                fact.relation == "mentions"
+                and fact.subject == "Turing Digital Archive"
+                and fact.object == "Alan Turing"
+                and fact.object_type == "Person"
+                for fact in facts
+            )
+        )
+
+    def test_rule_extractor_requires_explicit_located_in_assertions(self) -> None:
+        extractor = ConstrainedExtractor(self.schema, self.taxonomy)
+        doc = SourceDoc(
+            id="test-doc-005c",
+            title="Location assertion doc",
+            text=(
+                "Alan Turing was educated at Sherborne School. "
+                "Alan Turing studied at King's College, Cambridge. "
+                "The University of Manchester is located in Manchester."
+            ),
+        )
+
+        facts, _ = extractor.extract_document(doc)
+        located_in_facts = [
+            (fact.subject, fact.object)
+            for fact in facts
+            if fact.relation == "located_in"
+        ]
+
+        self.assertIn(("University of Manchester", "Manchester"), located_in_facts)
+        self.assertNotIn(("Sherborne School", "Sherborne"), located_in_facts)
+        self.assertFalse(
+            any(subject in {"King's College, Cambridge", "King's College"} for subject, _ in located_in_facts)
+        )
+
+    def test_rule_extractor_uses_page_title_subject_for_named_after_and_collaboration(self) -> None:
+        extractor = ConstrainedExtractor(self.schema, self.taxonomy)
+        named_after_doc = SourceDoc(
+            id="test-doc-005d",
+            title="Alan Turing Institute / 简介",
+            text="It is named after Alan Turing, the British mathematician and computing pioneer.",
+            metadata={"page_title": "Alan Turing Institute"},
+        )
+        collaboration_doc = SourceDoc(
+            id="test-doc-005e",
+            title="I. J. Good / 补充 1",
+            text="was a British mathematician who worked as a cryptologist at Bletchley Park with Alan Turing.",
+            metadata={"page_title": "I. J. Good"},
+        )
+
+        named_after_facts, _ = extractor.extract_document(named_after_doc)
+        collaboration_facts, _ = extractor.extract_document(collaboration_doc)
+
+        self.assertTrue(
+            any(
+                fact.relation == "related_to"
+                and fact.subject == "Alan Turing Institute"
+                and fact.object == "Alan Turing"
+                for fact in named_after_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "collaborated_with"
+                and fact.subject == "Alan Turing"
+                and fact.object == "I. J. Good"
+                for fact in collaboration_facts
+            )
+        )
+
+    def test_rule_extractor_extracts_written_by_joined_and_developed_concept_patterns(self) -> None:
+        extractor = ConstrainedExtractor(self.schema, self.taxonomy)
+        authored_doc = SourceDoc(
+            id="test-doc-005f",
+            title="The Chemical Basis of Morphogenesis / 简介",
+            text='"The Chemical Basis of Morphogenesis" is an article that the English mathematician Alan Turing wrote in 1952.',
+            metadata={"page_title": "The Chemical Basis of Morphogenesis"},
+        )
+        joined_doc = SourceDoc(
+            id="test-doc-005g",
+            title="Alan Turing / 补充 1",
+            text="In 1948, Turing joined Max Newman's Computing Machine Laboratory at the University of Manchester.",
+            metadata={"page_title": "Alan Turing"},
+        )
+        developed_doc = SourceDoc(
+            id="test-doc-005h",
+            title="Banburismus / 简介",
+            text="Banburismus was a cryptanalytic process developed by Alan Turing at Bletchley Park in Britain during the Second World War.",
+            metadata={"page_title": "Banburismus"},
+        )
+        noise_doc = SourceDoc(
+            id="test-doc-005h-noise",
+            title="Noise control doc",
+            text=(
+                "Alan Turing developed the Automatic Computing Engine at the National Physical Laboratory from 1945 to 1947. "
+                "Turing joined Kilburn and Williams to work on Baby's successor, the Manchester Mark I."
+            ),
+            metadata={"page_title": "Alan Turing"},
+        )
+
+        authored_facts, _ = extractor.extract_document(authored_doc)
+        joined_facts, _ = extractor.extract_document(joined_doc)
+        developed_facts, _ = extractor.extract_document(developed_doc)
+        noise_facts, _ = extractor.extract_document(noise_doc)
+
+        self.assertTrue(
+            any(
+                fact.relation == "authored"
+                and fact.subject == "Alan Turing"
+                and fact.object == "The Chemical Basis of Morphogenesis"
+                for fact in authored_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "worked_at"
+                and fact.subject == "Alan Turing"
+                and fact.object == "Max Newman's Computing Machine Laboratory"
+                for fact in joined_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "developed"
+                and fact.subject == "Alan Turing"
+                and fact.object == "Banburismus"
+                and fact.object_type == "Concept"
+                for fact in developed_facts
+            )
+        )
+        self.assertFalse(any(fact.object == "II" for fact in developed_facts))
+        self.assertFalse(any(fact.relation == "developed" and fact.object == "computer science" for fact in noise_facts))
+        self.assertFalse(any(fact.relation == "worked_at" and fact.object == "Kilburn" for fact in noise_facts))
+
+    def test_rule_extractor_extracts_enigma_as_machine_work_target(self) -> None:
+        extractor = ConstrainedExtractor(self.schema, self.taxonomy)
+        doc = SourceDoc(
+            id="test-doc-005i",
+            title="Enigma work doc",
+            text="Turing is often credited as a key contributor to the Allied cryptanalysis of the Enigma cipher during World War II.",
+            metadata={"page_title": "Alan Turing"},
+        )
+
+        facts, _ = extractor.extract_document(doc)
+
+        self.assertTrue(
+            any(
+                fact.relation == "worked_on"
+                and fact.subject == "Alan Turing"
+                and fact.object == "Enigma machine"
+                for fact in facts
+            )
+        )
+
+    def test_validator_uses_page_title_context_for_page_subject_and_partner(self) -> None:
+        validator = OntologyValidator(self.schema, self.taxonomy)
+        collaboration_evidence = "was a British mathematician who worked as a cryptologist at Bletchley Park with Alan Turing."
+        collaboration_doc = SourceDoc(
+            id="test-doc-005j",
+            title="I. J. Good / 补充 1",
+            text=collaboration_evidence,
+            metadata={"page_title": "I. J. Good"},
+        )
+        named_after_evidence = "It is named after Alan Turing, the British mathematician and computing pioneer."
+        named_after_doc = SourceDoc(
+            id="test-doc-005k",
+            title="Alan Turing Institute / 简介",
+            text=named_after_evidence,
+            metadata={"page_title": "Alan Turing Institute"},
+        )
+
+        collaboration_fact = FactCandidate(
+            subject="Alan Turing",
+            relation="collaborated_with",
+            object="I. J. Good",
+            qualifiers=[{"name": "place", "value": "Bletchley"}],
+            subject_type="Person",
+            object_type="Person",
+            evidence_span=collaboration_evidence,
+            source_doc=collaboration_doc.id,
+            confidence=0.78,
+            provenance=[collaboration_doc.provenance(collaboration_evidence)],
+            subject_surface="Alan Turing",
+            object_surface="I. J. Good",
+        )
+        named_after_fact = FactCandidate(
+            subject="Alan Turing Institute",
+            relation="related_to",
+            object="Alan Turing",
+            qualifiers=[],
+            subject_type="Organization",
+            object_type="Person",
+            evidence_span=named_after_evidence,
+            source_doc=named_after_doc.id,
+            confidence=0.82,
+            provenance=[named_after_doc.provenance(named_after_evidence)],
+            subject_surface="Alan Turing Institute",
+            object_surface="Alan Turing",
+        )
+
+        collaboration_ok, collaboration_validation = validator.validate(collaboration_fact)
+        named_after_ok, named_after_validation = validator.validate(named_after_fact)
+
+        self.assertTrue(collaboration_ok, collaboration_validation)
+        self.assertTrue(named_after_ok, named_after_validation)
+
+    def test_validator_accepts_founder_of_ai_as_influence_grounding(self) -> None:
+        validator = OntologyValidator(self.schema, self.taxonomy)
+        evidence = (
+            "Turing is often credited as being the founder of theoretical computer science and artificial intelligence, "
+            "and a key contributor to the Allied cryptanalysis of the Enigma cipher during World War II."
+        )
+        doc = SourceDoc(
+            id="test-doc-005j-ai",
+            title="Turing Award / 补充 1",
+            text=evidence,
+            metadata={"page_title": "Turing Award"},
+        )
+        fact = FactCandidate(
+            subject="Alan Turing",
+            relation="influenced",
+            object="artificial intelligence",
+            qualifiers=[],
+            subject_type="Person",
+            object_type="Concept",
+            evidence_span=evidence,
+            source_doc=doc.id,
+            confidence=0.76,
+            provenance=[doc.provenance(evidence)],
+            subject_surface="Turing",
+            object_surface="artificial intelligence",
+        )
+
+        ok, validation = validator.validate(fact)
+
+        self.assertTrue(ok, validation)
+
+    def test_rule_extractor_extracts_hut8_turing_test_and_page_person_links(self) -> None:
+        extractor = ConstrainedExtractor(self.schema, self.taxonomy)
+        hut_doc = SourceDoc(
+            id="test-doc-005l",
+            title="Hut 8 / 简介",
+            text="Hut 8 was a section in the Government Code and Cypher School at Bletchley Park tasked with solving German naval Enigma messages. The section was led initially by Alan Turing.",
+            metadata={"page_title": "Hut 8"},
+        )
+        max_newman_doc = SourceDoc(
+            id="test-doc-005m",
+            title="Max Newman / Computing Machine Laboratory",
+            text="After the Automatic Computing Engine suffered delays and set backs, Turing accepted Newman's offer and joined the Computer Machine Laboratory in May 1948 as deputy director.",
+            metadata={"page_title": "Max Newman"},
+        )
+        welchman_doc = SourceDoc(
+            id="test-doc-005n",
+            title="Gordon Welchman / Bletchley Park",
+            text="Welchman was one of four early recruits to Bletchley, the others being Alan Turing, Hugh Alexander and Stuart Milner-Barry.",
+            metadata={"page_title": "Gordon Welchman"},
+        )
+        flowers_doc = SourceDoc(
+            id="test-doc-005o",
+            title="Colossus computer / Design and construction",
+            text="He was recommended to Max Newman by Alan Turing, who had been impressed by his work on the Bombes.",
+            metadata={"page_title": "Tommy Flowers"},
+        )
+        colossus_doc = SourceDoc(
+            id="test-doc-005o-colossus",
+            title="Colossus computer / Design and construction",
+            text=(
+                "Tommy Flowers MBE was a senior electrical engineer. "
+                "Prior to his work on Colossus, he had been involved with GC&CS at Bletchley Park from February 1941 "
+                "in an attempt to improve the Bombes that were used in the cryptanalysis of the German Enigma cipher machine. "
+                "He was recommended to Max Newman by Alan Turing, who had been impressed by his work on the Bombes."
+            ),
+            metadata={"page_title": "Colossus computer"},
+        )
+        colossus_design_doc = SourceDoc(
+            id="test-doc-005o-design",
+            title="Colossus computer / 补充 2",
+            text="Colossus was designed by General Post Office (GPO) research telephone engineer Tommy Flowers based on plans developed by mathematician Max Newman at the Government Code and Cypher School at Bletchley Park.",
+            metadata={"page_title": "Colossus computer"},
+        )
+        turing_test_doc = SourceDoc(
+            id="test-doc-005p",
+            title="Turing test / 简介",
+            text="The Turing test, originally called the imitation game by Alan Turing in 1949, is a test of a machine's ability to exhibit intelligent behaviour equivalent to that of a human.",
+            metadata={"page_title": "Turing test"},
+        )
+        ai_doc = SourceDoc(
+            id="test-doc-005q",
+            title="Turing Award / 补充 1",
+            text="Turing is often credited as being the founder of theoretical computer science and artificial intelligence, and a key contributor to the Allied cryptanalysis of the Enigma cipher during World War II.",
+            metadata={"page_title": "Turing Award"},
+        )
+
+        hut_facts, _ = extractor.extract_document(hut_doc)
+        max_newman_facts, _ = extractor.extract_document(max_newman_doc)
+        welchman_facts, _ = extractor.extract_document(welchman_doc)
+        flowers_facts, _ = extractor.extract_document(flowers_doc)
+        colossus_facts, _ = extractor.extract_document(colossus_doc)
+        colossus_design_facts, _ = extractor.extract_document(colossus_design_doc)
+        turing_test_facts, _ = extractor.extract_document(turing_test_doc)
+        ai_facts, _ = extractor.extract_document(ai_doc)
+
+        self.assertTrue(
+            any(
+                fact.relation == "worked_at"
+                and fact.subject == "Alan Turing"
+                and fact.object == "Hut 8"
+                for fact in hut_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "worked_on"
+                and fact.subject == "Hut 8"
+                and fact.object == "Enigma machine"
+                for fact in hut_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "related_to"
+                and fact.subject == "Alan Turing"
+                and fact.object == "Max Newman"
+                for fact in max_newman_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "related_to"
+                and fact.subject == "Alan Turing"
+                and fact.object == "Gordon Welchman"
+                for fact in welchman_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "related_to"
+                and fact.subject == "Alan Turing"
+                and fact.object == "Tommy Flowers"
+                for fact in flowers_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "related_to"
+                and fact.subject == "Alan Turing"
+                and fact.object == "Tommy Flowers"
+                for fact in colossus_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "worked_at"
+                and fact.subject == "Tommy Flowers"
+                and fact.object == "Government Code and Cypher School"
+                for fact in colossus_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "worked_on"
+                and fact.subject == "Tommy Flowers"
+                and fact.object == "Bombe"
+                for fact in colossus_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "developed"
+                and fact.subject == "Tommy Flowers"
+                and fact.object == "Colossus computer"
+                for fact in colossus_design_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "proposed"
+                and fact.subject == "Alan Turing"
+                and fact.object == "Turing test"
+                for fact in turing_test_facts
+            )
+        )
+        self.assertTrue(
+            any(
+                fact.relation == "influenced"
+                and fact.subject == "Alan Turing"
+                and fact.object == "artificial intelligence"
+                for fact in ai_facts
+            )
+        )
+
+    def test_collective_linker_compares_candidate_clusters_not_duplicate_alias_rows(self) -> None:
+        enriched_taxonomy = TaxonomyIndex(
+            [
+                TaxonomyNode.from_dict(
+                    {
+                        **node.to_dict(),
+                        "authority_score": 0.9 if node.source_ids.get("wikidata") == "Q230899" else node.authority_score,
+                    }
+                )
+                for node in self.taxonomy.nodes
+            ]
+        )
+        generator = CandidateGenerator(enriched_taxonomy, top_k=5)
+        linker = CollectiveLinker(generator, LLMReranker(), top_k=5)
+        fact = FactCandidate(
+            subject="Alan Turing",
+            relation="worked_at",
+            object="The University of Manchester",
+            qualifiers=[],
+            subject_type="Person",
+            object_type="Organization",
+            evidence_span="Alan Turing worked at the University of Manchester.",
+            source_doc="test-doc-005d",
+            confidence=0.86,
+            subject_surface="Alan Turing",
+            object_surface="The University of Manchester",
+        )
+
+        linked_rows, _, _ = linker.link_facts([fact])
+        object_link = linked_rows[0]["object_linking"]
+
+        self.assertEqual(object_link["link_status"], "linked")
+        self.assertEqual(object_link["final_link"]["source_ids"].get("wikidata"), "Q230899")
+        self.assertTrue(
+            {"University of Manchester", "Manchester University"}.issubset(
+                {candidate["canonical_name"] for candidate in object_link["top_k_candidates"]}
+            )
+        )
 
     def test_derived_builder_materializes_role_time_inverse_and_sameas(self) -> None:
         builder = DerivedFactBuilder(self.schema)

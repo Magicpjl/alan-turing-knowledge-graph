@@ -1,0 +1,23 @@
+{
+  "batchcomplete": true,
+  "limits": {
+    "categories": 500,
+    "links": 500
+  },
+  "query": {
+    "pages": [
+      {
+        "canonicalurl": "https://en.wikipedia.org/wiki/Delilah_(cipher_machine)",
+        "contentmodel": "wikitext",
+        "editurl": "https://en.wikipedia.org/w/index.php?title=Delilah_(cipher_machine)&action=edit",
+        "fullurl": "https://en.wikipedia.org/wiki/Delilah_(cipher_machine)",
+        "missing": true,
+        "ns": 0,
+        "pagelanguage": "en",
+        "pagelanguagedir": "ltr",
+        "pagelanguagehtmlcode": "en",
+        "title": "Delilah (cipher machine)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,221 @@
+metadata:
+  name: turing_corpus_sources_standard
+  profile: "standard"
+  version: "2026-04-28"
+  description: "Stable whitelisted remote corpus sources for the Alan Turing KG demo."
+  allowed_domains:
+    - "en.wikipedia.org"
+    - "awards.acm.org"
+    - "npl.co.uk"
+    - "manchester.ac.uk"
+    - "kings.cam.ac.uk"
+    - "turingarchive.kings.cam.ac.uk"
+    - "bletchleypark.org.uk"
+    - "britannica.com"
+    - "computerhistory.org"
+  discovery:
+    enabled: false
+
+wikipedia:
+  api: "https://en.wikipedia.org/w/api.php"
+  pages:
+    - title: "Alan Turing"
+      focus_terms: ["Bletchley Park", "Princeton", "Manchester", "morphogenesis", "Automatic Computing Engine"]
+      section_keywords: ["Early life", "Cryptanalysis", "Computer design", "Artificial intelligence", "Biology"]
+      max_snippets: 4
+    - title: "Joan Clarke"
+      focus_terms: ["Bletchley Park", "codebreaking", "cryptanalyst"]
+      section_keywords: ["Bletchley Park", "Second World War"]
+      max_snippets: 2
+    - title: "Alonzo Church"
+      focus_terms: ["logic", "lambda calculus", "Princeton"]
+      section_keywords: ["Career", "Logic", "Princeton"]
+      max_snippets: 2
+    - title: "Max Newman"
+      focus_terms: ["Bletchley Park", "Manchester", "computing"]
+      section_keywords: ["War work", "Manchester", "Computing"]
+      max_snippets: 2
+    - title: "Gordon Welchman"
+      focus_terms: ["Bletchley Park", "Hut 6", "cryptanalysis"]
+      section_keywords: ["Bletchley Park", "Codebreaking"]
+      max_snippets: 2
+    - title: "Dilly Knox"
+      focus_terms: ["codebreaking", "Government Code and Cypher School"]
+      section_keywords: ["Career", "Bletchley Park"]
+      max_snippets: 2
+    - title: "Tommy Flowers"
+      focus_terms: ["Colossus", "Bletchley Park", "electronics"]
+      section_keywords: ["War work", "Colossus"]
+      max_snippets: 2
+    - title: "William Tutte"
+      focus_terms: ["codebreaking", "Lorenz cipher", "Bletchley Park"]
+      section_keywords: ["War work", "Cryptanalysis"]
+      max_snippets: 2
+    - title: "Donald Michie"
+      focus_terms: ["Bletchley Park", "artificial intelligence", "Manchester"]
+      section_keywords: ["Wartime", "Artificial intelligence"]
+      max_snippets: 2
+    - title: "I. J. Good"
+      focus_terms: ["Bletchley Park", "statistics", "codebreaking"]
+      section_keywords: ["War work", "Statistics"]
+      max_snippets: 2
+    - title: "Bletchley Park"
+      focus_terms: ["codebreaking", "Second World War", "Government Code and Cypher School"]
+      section_keywords: ["History", "Codebreaking", "Huts"]
+      max_snippets: 2
+    - title: "Government Code and Cypher School"
+      focus_terms: ["Bletchley Park", "Second World War", "codebreaking"]
+      section_keywords: ["History", "Second World War"]
+      max_snippets: 2
+    - title: "National Physical Laboratory (United Kingdom)"
+      focus_terms: ["ACE", "computer", "research"]
+      section_keywords: ["History", "Computing", "Research"]
+      max_snippets: 2
+    - title: "University of Manchester"
+      focus_terms: ["Manchester", "computer", "research"]
+      section_keywords: ["History", "Computer science", "Notable people"]
+      max_snippets: 2
+    - title: "King's College, Cambridge"
+      focus_terms: ["Alan Turing", "mathematics", "Cambridge"]
+      section_keywords: ["History", "Alumni", "Science"]
+      max_snippets: 2
+    - title: "Princeton University"
+      focus_terms: ["Alan Turing", "Church", "mathematics"]
+      section_keywords: ["History", "Academics", "Notable alumni"]
+      max_snippets: 2
+    - title: "Sherborne School"
+      focus_terms: ["Alan Turing", "education", "school"]
+      section_keywords: ["History", "Notable alumni"]
+      max_snippets: 2
+    - title: "Hut 8"
+      focus_terms: ["Bletchley Park", "Alan Turing", "Enigma"]
+      section_keywords: ["History", "Enigma", "Personnel"]
+      max_snippets: 2
+    - title: "Turing machine"
+      focus_terms: ["computation", "algorithm", "state machine"]
+      section_keywords: ["Definition", "History", "Formalism"]
+      max_snippets: 2
+    - title: "On Computable Numbers, with an Application to the Entscheidungsproblem"
+      focus_terms: ["1936", "computability", "decision problem"]
+      section_keywords: ["Summary", "Publication", "Impact"]
+      max_snippets: 2
+    - title: "Computing Machinery and Intelligence"
+      focus_terms: ["imitation game", "1950", "machine intelligence"]
+      section_keywords: ["Summary", "Turing test", "Reception"]
+      max_snippets: 2
+    - title: "Automatic Computing Engine"
+      focus_terms: ["National Physical Laboratory", "computer", "design"]
+      section_keywords: ["History", "Design", "Construction"]
+      max_snippets: 2
+    - title: "Pilot ACE"
+      focus_terms: ["ACE", "National Physical Laboratory", "computer"]
+      section_keywords: ["History", "Design"]
+      max_snippets: 2
+    - title: "Manchester Mark 1"
+      focus_terms: ["stored-program", "computer", "Manchester"]
+      section_keywords: ["History", "Development"]
+      max_snippets: 2
+    - title: "Colossus computer"
+      focus_terms: ["Bletchley Park", "Tommy Flowers", "codebreaking"]
+      section_keywords: ["History", "Development"]
+      max_snippets: 2
+    - title: "Enigma machine"
+      focus_terms: ["codebreaking", "Bletchley Park", "cryptography"]
+      section_keywords: ["History", "Cryptanalysis"]
+      max_snippets: 2
+    - title: "Banburismus"
+      focus_terms: ["Hut 8", "Bletchley Park", "cryptanalysis"]
+      section_keywords: ["Method", "History"]
+      max_snippets: 2
+    - title: "Entscheidungsproblem"
+      focus_terms: ["logic", "decision problem", "Turing"]
+      section_keywords: ["Background", "Computability"]
+      max_snippets: 2
+    - title: "Artificial intelligence"
+      focus_terms: ["machine intelligence", "Turing test", "history"]
+      section_keywords: ["History", "Goals", "Foundations"]
+      max_snippets: 2
+    - title: "The Chemical Basis of Morphogenesis"
+      focus_terms: ["morphogenesis", "biology", "reaction-diffusion"]
+      section_keywords: ["Summary", "Impact"]
+      max_snippets: 2
+    - title: "Turing Award"
+      focus_terms: ["computer science", "Alan Turing", "ACM"]
+      section_keywords: ["History", "Recipients"]
+      max_snippets: 2
+
+official_pages:
+  - title: "ACM A.M. Turing Award"
+    url: "https://awards.acm.org/turing"
+    focus_terms: ["Alan Turing", "computer science", "award"]
+    section_keywords: ["About", "History", "Significance"]
+    max_snippets: 2
+  - title: "NPL: Alan Turing and ACE"
+    url: "https://www.npl.co.uk/about-us/history/famous/alan-turing"
+    focus_terms: ["ACE", "National Physical Laboratory", "computer"]
+    section_keywords: ["History", "Pilot ACE", "ACE"]
+    max_snippets: 2
+  - title: "NPL: Pilot ACE"
+    url: "https://www.npl.co.uk/news/alan-turing-npls-pilot-ace-new-50-note"
+    focus_terms: ["Pilot ACE", "Alan Turing", "computer"]
+    section_keywords: ["Pilot ACE", "ACE", "Alan Turing"]
+    max_snippets: 1
+  - title: "University of Manchester: Heritage Heroes"
+    url: "https://www.manchester.ac.uk/about/heritage-and-history/heritage-heroes/alan-turing/"
+    focus_terms: ["Alan Turing", "Manchester", "computer"]
+    section_keywords: ["Manchester", "Legacy", "Research"]
+    max_snippets: 2
+  - title: "University of Manchester: Turing Test 75th Anniversary"
+    url: "https://www.manchester.ac.uk/about/news/turing-test-university-of-manchester-75-anniversary/"
+    focus_terms: ["Turing test", "artificial intelligence", "Manchester"]
+    section_keywords: ["Anniversary", "Artificial intelligence"]
+    max_snippets: 1
+  - title: "Bletchley Park: 10 Things to Know About Alan Turing"
+    url: "https://www.bletchleypark.org.uk/our-story/10-things-to-know-about-alan-turing/"
+    focus_terms: ["Alan Turing", "Bletchley Park", "codebreaking"]
+    section_keywords: ["Alan Turing", "Codebreaking", "Bletchley Park"]
+    max_snippets: 2
+  - title: "Bletchley Park: Who Were the Codebreakers?"
+    url: "https://www.bletchleypark.org.uk/our-story/who-were-the-codebreakers/"
+    focus_terms: ["codebreakers", "Bletchley Park", "Hut 8"]
+    section_keywords: ["Codebreakers", "Bletchley Park"]
+    max_snippets: 1
+  - title: "King's College: Alan Mathison Turing"
+    url: "https://www.kings.cam.ac.uk/alan-mathison-turing-1912-54"
+    focus_terms: ["Alan Turing", "King's College", "Cambridge"]
+    section_keywords: ["Biography", "Cambridge", "Legacy"]
+    max_snippets: 2
+
+archive_pages:
+  - title: "Turing Digital Archive"
+    url: "https://turingarchive.kings.cam.ac.uk/"
+    focus_terms: ["Alan Turing", "archive", "papers"]
+    section_keywords: ["Archive", "Collection", "Turing"]
+    max_snippets: 2
+  - title: "Turing Digital Archive: About Alan Turing"
+    url: "https://turingarchive.kings.cam.ac.uk/about-alan-turing"
+    focus_terms: ["Alan Turing", "biography", "Cambridge", "Manchester"]
+    section_keywords: ["Biography", "Life", "Career"]
+    max_snippets: 2
+  - title: "Turing Digital Archive: About the Archive"
+    url: "https://turingarchive.kings.cam.ac.uk/about-the-archive"
+    focus_terms: ["archive", "letters", "manuscripts"]
+    section_keywords: ["Archive", "Collection", "Materials"]
+    max_snippets: 1
+
+reference_pages:
+  - title: "Britannica: Alan Turing"
+    url: "https://www.britannica.com/biography/Alan-Turing"
+    focus_terms: ["Alan Turing", "cryptanalysis", "computer science"]
+    section_keywords: ["Biography", "Contributions", "Legacy"]
+    max_snippets: 2
+  - title: "Britannica: Turing Machine"
+    url: "https://www.britannica.com/technology/Turing-machine"
+    focus_terms: ["Turing machine", "computability", "algorithm"]
+    section_keywords: ["Definition", "History", "Computability"]
+    max_snippets: 1
+  - title: "Computer History Museum: Alan Turing"
+    url: "https://www.computerhistory.org/revolution/birth-of-the-computer/4/96/379"
+    focus_terms: ["Alan Turing", "computer", "history"]
+    section_keywords: ["Biography", "Computing", "Legacy"]
+    max_snippets: 1

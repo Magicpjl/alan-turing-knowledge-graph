@@ -1,0 +1,26 @@
+{
+  "batchcomplete": true,
+  "query": {
+    "pages": [
+      {
+        "canonicalurl": "https://en.wikipedia.org/wiki/Hugh_Alexander",
+        "contentmodel": "wikitext",
+        "editurl": "https://en.wikipedia.org/w/index.php?title=Hugh_Alexander&action=edit",
+        "extract": "Hugh Alexander may refer to:\n\nHugh E. Alexander (1884–1957), Scottish minister\nHugh Quincy Alexander (1911–1989), Democratic U.S. Representative from North Carolina\nConel Hugh O'Donel Alexander (1909–1974), British chess player and cryptanalyst\nHugh Alexander (baseball) (1917–2000), American baseball outfielder and scout",
+        "fullurl": "https://en.wikipedia.org/wiki/Hugh_Alexander",
+        "lastrevid": 1318418893,
+        "length": 387,
+        "ns": 0,
+        "pageid": 1199558,
+        "pagelanguage": "en",
+        "pagelanguagedir": "ltr",
+        "pagelanguagehtmlcode": "en",
+        "pageprops": {
+          "disambiguation": ""
+        },
+        "title": "Hugh Alexander",
+        "touched": "2026-04-12T19:34:17Z"
+      }
+    ]
+  }
+}
